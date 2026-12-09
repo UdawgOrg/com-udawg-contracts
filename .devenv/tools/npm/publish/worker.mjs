@@ -8,9 +8,9 @@
  * exact spec is absent from the registry. Resolves an apt dist-tag
  * from registry state (or `NPM_DIST_TAG`) so lower versions never
  * fail npm's implicit `latest` rule. Adds `--provenance` on
- * GitHub Actions unless `REPO_PRIVATE=true`: npm refuses
- * provenance from a private repository, so a private repo
- * publishes through Trusted Publishing without it. Safe to re-run:
+ * GitHub Actions only for a public package (`publishConfig.access`)
+ * from a public repository (`REPO_PRIVATE` not `true`), because npm
+ * refuses provenance otherwise. Safe to re-run:
  * already-published versions skip.
  * A `"private": true` package (a template repo) is never published:
  * the worker logs a skip and exits 0, so the GitHub Release in
@@ -54,6 +54,7 @@ import {
 } from "../../../lib/tool-lib.mjs";
 import { listPublishedVersions } from "../listPublishedVersions.mjs";
 import { resolvePublishDistTag } from "../resolvePublishDistTag.mjs";
+import { publishAccess } from "./access.mjs";
 
 /**
  * Publishes the current package.json version when missing from the registry.
@@ -82,12 +83,18 @@ function main() {
   const resolved = resolvePublishDistTag(version, published);
   logInfo(`Dist-tag: ${resolved.tag} (${resolved.reason})`);
 
+  const access = publishAccess(manifest);
   const privateRepo = process.env.REPO_PRIVATE === "true";
-  if (privateRepo) logSkip("Private repository: npm refuses provenance, so publishing without it.");
-  const provenance = process.env.GITHUB_ACTIONS && !privateRepo ? " --provenance" : "";
+  if (access === "restricted" || privateRepo) {
+    logSkip(
+      `Access ${access}${privateRepo ? " from a private repository" : ""}: npm allows provenance only for a public package from a public repository, so publishing without it.`,
+    );
+  }
+  const provenance =
+    process.env.GITHUB_ACTIONS && access === "public" && !privateRepo ? " --provenance" : "";
   const tagFlag = ` --tag ${resolved.tag}`;
   logGo(`Publishing ${spec}${provenance ? " with provenance" : ""} as ${resolved.tag}…`);
-  run(`npm publish --access public${provenance}${tagFlag}`);
+  run(`npm publish --access ${access}${provenance}${tagFlag}`);
   logOk(`Published ${spec} (dist-tag ${resolved.tag}).`);
   boxDone("npm:publish:worker");
   process.exitCode = 0;

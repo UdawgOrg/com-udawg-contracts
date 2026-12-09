@@ -28,6 +28,8 @@
  * //   npm run npm:publish:local
  */
 
+import fs from "node:fs";
+import path from "node:path";
 import {
   askYesNo,
   boxBanner,
@@ -41,12 +43,14 @@ import {
   packageNameExistsOnRegistry,
   readPackageIdentity,
   readPublishedVersion,
+  repoRoot,
   requireNpmWhoami,
   run,
   waitForPackageNameOnRegistry,
 } from "../../../lib/tool-lib.mjs";
 import { listPublishedVersions } from "../listPublishedVersions.mjs";
 import { resolvePublishDistTag } from "../resolvePublishDistTag.mjs";
+import { publishAccess } from "./access.mjs";
 
 /**
  * Reserves the package name on the public npm registry when still free.
@@ -57,7 +61,11 @@ async function main() {
   const { name, version, spec } = readPackageIdentity();
   boxBanner(`▶️  npm:publish:local — ${name}@${version}`);
 
+  const access = publishAccess(
+    JSON.parse(fs.readFileSync(path.join(repoRoot, "package.json"), "utf8")),
+  );
   logInfo(`Package name: ${name}`);
+  logInfo(`Access: ${access}`);
   logInfo(`Local version: ${version}`);
   logInfo(`Publish spec: ${spec}`);
 
@@ -86,7 +94,7 @@ async function main() {
   }
 
   const confirmed = await askYesNo(
-    `Publish ${name}@${version} (${spec}) with --access public (no provenance) to reserve the name?`,
+    `Publish ${name}@${version} (${spec}) with --access ${access} (no provenance) to reserve the name?`,
     false,
   );
   if (!confirmed) {
@@ -103,7 +111,7 @@ async function main() {
   logInfo(`Dist-tag: ${resolved.tag} (${resolved.reason})`);
 
   logGo(`Publishing ${name}@${version} as ${resolved.tag}…`);
-  run(`npm publish --access public --tag ${resolved.tag}`);
+  run(`npm publish --access ${access} --tag ${resolved.tag}`);
 
   const after = await waitForPackageNameOnRegistry(name, {
     timeoutMs: 300_000,
