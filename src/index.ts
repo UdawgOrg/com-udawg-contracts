@@ -26,6 +26,7 @@ export { ContractCallError, NotDeployedError } from "./base/index.js";
 export * from "./builders.js";
 export * from "./reads.js";
 export type * from "./types/index.js";
+export * from "./udawg-v1/index.js";
 export {
   BPS,
   PRICE_UNIT,
