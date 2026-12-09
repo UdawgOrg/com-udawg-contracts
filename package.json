@@ -102,12 +102,19 @@
     "setup": "node .devenv/setup.mjs",
     "git:setup": "node .devenv/tools/git/setup.mjs",
     "git:tag:version": "node .devenv/tools/git/tag-version.mjs",
+    "git:template:sync": "node .devenv/tools/git/template/sync.mjs",
     "node:setup": "node .devenv/tools/node/setup.mjs",
     "npm:setup": "node .devenv/tools/npm/setup.mjs",
     "gf:setup": "node .devenv/tools/git-flow/setup.mjs",
     "gh:setup": "node .devenv/tools/gh/setup.mjs",
     "gh:label:sync": "node .devenv/tools/gh/label/sync.mjs",
     "gh:pr:assign": "node .devenv/tools/gh/pr/assign.mjs",
+    "gh:pr:edit": "node .devenv/tools/gh/pr/edit.mjs",
+    "gh:pr:checks": "node .devenv/tools/gh/pr/checks.mjs",
+    "gh:comment:create": "node .devenv/tools/gh/comment/create.mjs",
+    "gh:milestone:ensure": "node .devenv/tools/gh/milestone/ensure.mjs",
+    "gh:run:watch": "node .devenv/tools/gh/run/watch.mjs",
+    "gf:release:backmerge": "node .devenv/tools/git-flow/release/backmerge.mjs",
     "gh:project:status": "node .devenv/tools/gh/project/status.mjs",
     "gf:feature:start": "node .devenv/tools/git-flow/feature/start.mjs",
     "gf:feature:publish": "node .devenv/tools/git-flow/feature/publish.mjs",
@@ -178,7 +185,7 @@
   "lint-staged": {
     "*.{ts,js,mjs,cjs,json,md,yml,yaml}": "prettier --config configs/.prettierrc.json --ignore-path configs/prettierignore --write",
     "*.ts": "eslint --config configs/eslint.config.js --fix",
-    "*.sol": "prettier --config configs/.prettierrc.json --plugin=prettier-plugin-solidity --write"
+    "*.sol": "prettier --config configs/.prettierrc.json --ignore-path configs/prettierignore --plugin=prettier-plugin-solidity --write"
   },
   "private": true,
   "githubProject": {

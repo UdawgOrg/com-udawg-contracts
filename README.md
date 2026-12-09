@@ -36,7 +36,14 @@ flowchart LR
   class pkg,dapps green
 ```
 
-The design is locked in `com-udawg-infra` as decision D17. Read `TOKEN-AND-CONTRACTS.md` §6 to §9 there before changing a contract.
+It ships two sample suites, so every repo made from it starts with a real multi-contract layout:
+
+| Suite                 | Status                            | Compiler                       | What it is                                                                                                                                                                                  |
+| :-------------------- | :-------------------------------- | :----------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `contracts/udawg-v1/` | 🟢 **Live on mainnet**, immutable | tron-solc 0.5.18, optimizer on | The exact UDAWG v1 source behind [`TFLBD1LgA9aqeJqiiUnHAd9q3CUpqvop3k`](https://tronscan.org/#/contract/TFLBD1LgA9aqeJqiiUnHAd9q3CUpqvop3k/code), byte for byte, with its package functions |
+| `contracts/udawg-v2/` | 🟡 **Sample**, not locked         | tron-solc 0.8.26, viaIR        | My working draft of UDAWG v2. D17 is still pending in `com-udawg-infra` `ARCHITECTURE.md` §1, so v2 is not a deployable release                                                             |
+
+Read `TOKEN-AND-CONTRACTS.md` §1 (v1) and §6 to §9 (v2 draft) in `com-udawg-infra` before changing a contract.
 
 ---
 
@@ -45,6 +52,9 @@ The design is locked in `com-udawg-infra` as decision D17. Read `TOKEN-AND-CONTR
 - [⛓️ UpDawg Contracts Template (`com-udawg-tpl-contracts`)](#️-updawg-contracts-template-com-udawg-tpl-contracts)
   - [📑 Table of Contents](#-table-of-contents)
   - [🧱 1. Contracts](#-1-contracts)
+    - [🐶 1.1 UDAWG v1 (live, exact source)](#-11-udawg-v1-live-exact-source)
+    - [🧱 1.2 UDAWG v2 (sample, D17 pending)](#-12-udawg-v2-sample-d17-pending)
+    - [➕ 1.3 Adding a suite](#-13-adding-a-suite)
   - [💸 2. Money Flows](#-2-money-flows)
   - [🔒 3. Security Boundaries](#-3-security-boundaries)
   - [🚚 4. Migrations](#-4-migrations)
@@ -58,6 +68,50 @@ The design is locked in `com-udawg-infra` as decision D17. Read `TOKEN-AND-CONTR
 ---
 
 ## 🧱 1. Contracts
+
+### 🐶 1.1 UDAWG v1 (live, exact source)
+
+`contracts/udawg-v1/` holds the nine files of [`UdawgDAO/UpDawg-Smart-Contract`](https://github.com/UdawgDAO/UpDawg-Smart-Contract) at commit `c4f660c`, unchanged. They are the same source Tronscan verified for `TFLBD1LgA9aqeJqiiUnHAd9q3CUpqvop3k` (`tron_0.5.18`, optimizer on); the two differ only in blank lines. [`SOURCE.md`](contracts/udawg-v1/SOURCE.md) lists every file's SHA-256 and the live constructor arguments. Never edit these files: v1 is immutable on chain, and the copy here must stay the code that runs there.
+
+```mermaid
+%%{init: {"theme": "base"}}%%
+flowchart TB
+  subgraph v1["🐶 contracts/udawg-v1 · tron-solc 0.5.18"]
+    updawg["🪙 UpDawg (Token.sol)<br/>UDAWG · 6 decimals"]
+    por["🏦 POR.sol<br/>TRX reserve · fee tiers · launch time"]
+    hodl["🎁 TRC20Hodl.sol<br/>holder reward pool"]
+    trc20["📄 TRC20 · TRC20Detailed · Ownable<br/>Context · SafeMath · ITRC20"]
+  end
+  user(["👤 holder"]) -->|"buy() + TRX"| updawg
+  user -->|"sell · claimReward · donateReward · burn"| updawg
+  updawg --- por
+  updawg --- hodl
+  updawg --- trc20
+  owner(["👑 owner"]) -.->|"3/5 of every fee"| updawg
+  classDef tok fill:#8b5cf6,stroke:#5b21b6,color:#fff
+  classDef res fill:#f59e0b,stroke:#b45309,color:#1f2937
+  classDef pool fill:#10b981,stroke:#047857,color:#fff
+  classDef base fill:#e2e8f0,stroke:#64748b,color:#1f2937
+  classDef who fill:#0ea5e9,stroke:#0369a1,color:#fff
+  class updawg tok
+  class por res
+  class hodl pool
+  class trc20 base
+  class user,owner who
+```
+
+- **Buy.** `buy()` mints `supply × (reserve + trx) / reserve − supply` less the buy fee. A buy of an exact multiple of 108 TRX gets 1% more. Of the fee, 3/5 goes to the owner, 1/5 to the holder pool, and 1/5 is never minted.
+- **Sell.** `sell(amount)` burns the amount less the sell fee and pays TRX so the reserve keeps the same ratio to supply. Of the fee, 3/5 goes to the owner, 1/5 to the pool and 2/5 is burnt.
+- **Fees.** Eleven tiers by reserve size, from 1% buy / 10% sell under 1 TRX down to 0.09% / 0.9% from 1,000,000,000 TRX. Recalibrated after every trade.
+- **Holder rewards.** Every transfer, buy, sell and burn first pays the caller `time × balance × pool / claimPeriod / totalSupply` from the pool, plus 0.01% inflation.
+- **Launchpad.** Before the launch time, `airDropClaim()` mints 21,000,000 UDAWG per call and trading is closed.
+
+v1 has no migration: it is already live, and `deployments/mainnet.json` records its address. The tests deploy it on the local node with the live constructor arguments.
+
+### 🧱 1.2 UDAWG v2 (sample, D17 pending)
+
+> [!WARNING]
+> v2 is a sample suite. D17 is still pending in `com-udawg-infra`, so these contracts, their migrations (001 to 005) and their Nile and mainnet params stay drafts until I lock D17 and the audit is done. Nothing here proposes v2 to Nile or mainnet while the params are `null`.
 
 Three addresses carry v2. Each holds one asset and talks to the others through a small interface. Dependencies are constructor arguments, never hardcoded addresses.
 
@@ -100,7 +154,31 @@ flowchart LR
 - **Batch.** Anyone may call `batch()` once every 12 hours. It withdraws unfreezes the network reports as expired, freezes toward the staked share within the 20% liquid floor or queues one unfreeze slot (at most 30 of TRON's 32), and pays the caller 1% of the stakers' rental share, capped at `bountyCapSun` (10 TRX) worth of UDAWG.
 - **Locker.** `stake`, `stakeWithPermit`, `requestUnstake`, `claimUnstake` after 15 days (principal and rewards together), `claimRewards`, and `harvest`. No admin.
 
-A new suite (such as `udawg-v3`) gets its own folder under `contracts/` and its own numbered migrations after the last one.
+### ➕ 1.3 Adding a suite
+
+A new suite (for example `udawg-v3`) gets its own folder with its own `interfaces/` and `mocks/`, and its own numbered migrations after the last one. `@openzeppelin/hardhat-tron` runs one tron-solc version per Hardhat run, so a suite on another compiler gets its own profile, the way `udawg-v1` does:
+
+```mermaid
+%%{init: {"theme": "base"}}%%
+flowchart LR
+  compile(["⚙️ npm run hardhat:compile"])
+  compile --> p1["hardhat.config.cjs<br/>tron-solc 0.8.26<br/>contracts/ minus udawg-v1"]
+  compile --> p2["hardhat.v1.config.cjs<br/>tron-solc 0.5.18<br/>contracts/udawg-v1"]
+  p1 --> a1[("artifacts/ · types/typechain/")]
+  p2 --> a2[("artifacts-v1/ · types/typechain-v1/")]
+  a1 --> abi["🧬 abi:generate<br/>src/abi/*.ts"]
+  a2 --> abi
+  classDef run fill:#6d28d9,stroke:#4c1d95,color:#fff
+  classDef cfg fill:#0ea5e9,stroke:#0369a1,color:#fff
+  classDef out fill:#f59e0b,stroke:#b45309,color:#1f2937
+  classDef gen fill:#10b981,stroke:#047857,color:#fff
+  class compile run
+  class p1,p2 cfg
+  class a1,a2 out
+  class abi gen
+```
+
+`npm run hardhat:test` runs `tests/hardhat/` under the first profile and `tests/hardhat-v1/` under the second, on the same `udawg-tre` node.
 
 ## 💸 2. Money Flows
 
@@ -292,6 +370,36 @@ const unsigned = await buildBuy(tronWeb, "mainnet", from, 25_000_000n, (out * 99
 // TronLink signs and broadcasts `unsigned`.
 ```
 
+For v1, the package mirrors the contract's integer math, so a quote is exact to the base unit. `tests/hardhat-v1/` checks every function against the deployed bytecode.
+
+```ts
+import {
+  readUdawgV1State,
+  readUdawgV1Account,
+  udawgV1SupplyAfterClaim,
+  udawgV1QuoteBuy,
+  buildUdawgV1Buy,
+} from "@udawgorg/contracts";
+
+const state = await readUdawgV1State(tronWeb, "mainnet");
+const me = await readUdawgV1Account(tronWeb, "mainnet", from);
+const now = BigInt(Math.floor(Date.now() / 1000));
+const totalSupply = udawgV1SupplyAfterClaim(state, me, now); // buy() claims first
+const { out, tax } = udawgV1QuoteBuy({ ...state, totalSupply }, 108_000_000n);
+const unsigned = await buildUdawgV1Buy(tronWeb, "mainnet", from, 108_000_000n);
+```
+
+| v1 function                                                                                                    | Kind     | Mirrors          |
+| :------------------------------------------------------------------------------------------------------------- | :------- | :--------------- |
+| `udawgV1FeeTier(reserve)`                                                                                      | math     | `_calibrateFees` |
+| `udawgV1PendingReward(state, account, now)` · `udawgV1SupplyAfterClaim`                                        | math     | `_claimReward`   |
+| `udawgV1QuoteBuy(state, trxSun)` · `udawgV1QuoteSell(state, amount)`                                           | math     | `_buy` · `_sell` |
+| `udawgV1ExchangeValue(state, trxSun)`                                                                          | math     | `exchangeValue`  |
+| `readUdawgV1State` · `readUdawgV1Account` · `readUdawgV1ExchangeValue`                                         | reads    | the v1 views     |
+| `buildUdawgV1Buy` · `Sell` · `ClaimReward` · `DonateReward` · `Burn` · `AirDropClaim` · `Transfer` · `Approve` | builders | the v1 writes    |
+
+v1 has no slippage argument: `buy()` and `sell()` take what the curve gives, so I quote right before signing.
+
 Reads return `bigint`. Builders return an unsigned transaction. TronWeb takes `callValue` as a JavaScript number, so `toCallValue` refuses any amount above `Number.MAX_SAFE_INTEGER` sun instead of rounding it. `addressOf` throws `NotDeployedError` instead of guessing. The `.sol` sources ship under `@udawgorg/contracts/contracts/*` and the address book under `@udawgorg/contracts/deployments/*.json`.
 
 ## 🧭 7. Scripts
@@ -411,7 +519,8 @@ flowchart TB
 
 ```text
 contracts/            # Solidity, one folder per suite, shipped in the package
-└── udawg-v2/         # UdawgV2, UdawgRewards, TronStakeV2, TRC20Stakeable
+├── udawg-v1/         # exact live v1 source (tron-solc 0.5.18) and SOURCE.md: never edited
+└── udawg-v2/         # sample: UdawgV2, UdawgRewards, TronStakeV2, TRC20Stakeable (D17 pending)
     ├── interfaces/   # IUdawgV2, IUdawgRewards, IStakedSupply, IProofOfReserve, ITronStakeV2, ITRC20Stakeable
     └── mocks/        # test harnesses only: never deployed, never shipped
 migrations/           # NNN-suite-step.ts, run in order; params/<network>.json
@@ -419,8 +528,11 @@ scripts/migrate/      # the migration runner (catalog, book, live and propose ex
 deployments/          # nile.json and mainnet.json: addresses and applied migrations; null means not deployed
 proposals/            # unsigned multisig steps written by migrate:propose
 energy/               # sponsorship.json, the single source for energy settings (D15)
-src/                  # @udawgorg/contracts: abi/, addresses, reads, builders, units
+src/                  # @udawgorg/contracts: abi/, addresses, reads, builders, units, udawg-v1/
+hardhat.config.cjs    # tron-solc 0.8.26 profile (everything but udawg-v1)
+hardhat.v1.config.cjs # tron-solc 0.5.18 profile for udawg-v1
 tests/hardhat/        # contract tests on the local TRON node
+tests/hardhat-v1/     # v1 bytecode against the v1 package math
 tests/unit/           # package tests (vitest)
 ```
 

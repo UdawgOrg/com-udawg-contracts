@@ -18,3 +18,7 @@ export type { ReserveSnapshot } from "./reserve-snapshot.js";
 export type { StakePosition } from "./stake-position.js";
 export type { TronParameter } from "./tron-parameter.js";
 export type { TronWebLike } from "./tron-web-like.js";
+export type { UdawgV1Account } from "./udawg-v1-account.js";
+export type { UdawgV1Fees } from "./udawg-v1-fees.js";
+export type { UdawgV1Reward } from "./udawg-v1-reward.js";
+export type { UdawgV1State } from "./udawg-v1-state.js";

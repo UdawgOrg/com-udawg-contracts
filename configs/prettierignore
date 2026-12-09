@@ -5,3 +5,8 @@ node_modules/
 artifacts/
 cache/
 **/types/typechain/
+artifacts-v1/
+cache-v1/
+**/types/typechain-v1/
+# The exact v1 source, byte for byte as deployed: never reformat it.
+**/contracts/udawg-v1/*.sol
