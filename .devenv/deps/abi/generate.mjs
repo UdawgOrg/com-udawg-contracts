@@ -5,7 +5,8 @@
  * ---------------------------------------------------------------
  * Reads the Hardhat artifacts of the shipped contracts and writes
  * src/abi/<name>Abi.ts as `export const <name>Abi = [...] as const`,
- * then writes src/abi/deployments.ts from deployments/*.json, so
+ * then writes src/abi/deployments.ts from deployments/*.json and
+ * src/abi/sponsorship.ts from energy/sponsorship.json, so
  * the package never copies an ABI or an address by hand. Run
  * npm run hardhat:compile first. udawgV1Abi comes from the exact
  * v1 source in contracts/udawg-v1/, built into artifacts-v1/.
@@ -112,13 +113,21 @@ await write(
   `${header("Address book")}\n/** deployments/*.json, typed as const. null means not deployed. */\nexport const deployments = ${JSON.stringify(books)} as const;\n`,
 );
 
+const sponsorship = JSON.parse(
+  fs.readFileSync(path.join(repoRoot, "energy", "sponsorship.json"), "utf8"),
+);
+await write(
+  "sponsorship.ts",
+  `${header("Energy sponsorship")}\n/** energy/sponsorship.json, typed as const. Read it through parseSponsorship. */\nexport const sponsorship = ${JSON.stringify(sponsorship)} as const;\n`,
+);
+
 const exports = SHIPPED.map(([, , , exportName]) => exportName)
   .sort()
   .map((exportName) => `export { ${exportName} } from "./${exportName}.js";`)
   .join("\n");
 await write(
   "index.ts",
-  `${header("ABIs")}\n${exports}\nexport { deployments } from "./deployments.js";\n`,
+  `${header("ABIs")}\n${exports}\nexport { deployments } from "./deployments.js";\nexport { sponsorship } from "./sponsorship.js";\n`,
 );
 
 boxDone("abi:generate");
