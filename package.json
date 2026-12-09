@@ -166,7 +166,7 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.6",
     "ethers": "^6.17.0",
-    "hardhat": "^2.30.0",
+    "hardhat": "^3.24.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.3",
     "prettier": "^3.10.2",
