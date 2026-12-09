@@ -523,7 +523,7 @@ gitGraph
 4. On `main`, `npm run git:tag:version -- --push` pushes `v0.1.0`, and `release.yml` runs `check`, `npm:release` and the GitHub Release.
 5. Open the back-merge PR from `main` into `develop` so the version bump and `CHANGELOG.md` reach `develop`. `gf:release:finish` reminds me.
 
-This repo is not `"private"`, so `npm:publish:worker` publishes `@udawgorg/contracts` with provenance through npm Trusted Publishing, bound to `release.yml`. Before the first tag I set it up once, by hand, from my own npm login: `npm run npm:publish:local` reserves the name with `0.0.0`, then `npm run npm:trust` binds `release.yml`. After `v0.1.0` is out, `npm run npm:deprecate:reservation` marks `0.0.0` deprecated. A release publishes the package and never deploys a contract. `git:tag:version` makes the tag.
+`package.json` is not `"private"`, so `npm:publish:worker` publishes the public package `@udawgorg/contracts` through npm Trusted Publishing, bound to `release.yml`. The GitHub repository itself stays private for now, and npm refuses provenance from a private repository, so `release.yml` passes `REPO_PRIVATE` and the worker publishes without `--provenance` until the repository is public. Before the first tag I set it up once, by hand, from my own npm login: `npm run npm:publish:local` reserves the name with `0.0.0`, then `npm run npm:trust` binds `release.yml`. After `v0.1.0` is out, `npm run npm:deprecate:reservation` marks `0.0.0` deprecated. A release publishes the package and never deploys a contract. `git:tag:version` makes the tag.
 
 ## 📁 10. Layout
 
