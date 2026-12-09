@@ -18,7 +18,7 @@ import { Buffer } from "node:buffer";
 import { createHash } from "node:crypto";
 import type { HardhatRuntimeEnvironment } from "hardhat/types";
 import { isBase58 } from "./tron-address.js";
-import type { Executor, ProposalStep, StepArg } from "./types.js";
+import type { DeployEnergy, Executor, ProposalStep, StepArg } from "./types.js";
 
 const show = (arg: StepArg): string => (typeof arg === "bigint" ? arg.toString() : String(arg));
 
@@ -28,10 +28,18 @@ export const bytecodeSha256 = (hex: string): string =>
     .update(Buffer.from(hex.replace(/^0x/, ""), "hex"))
     .digest("hex")}`;
 
+/** Users pay all energy and nobody is named: the setting for a contract with no row. */
+const NO_SPONSORSHIP: DeployEnergy = {
+  deployer: null,
+  consumeUserResourcePercent: 100,
+  originEnergyLimit: null,
+};
+
 /** An executor that collects proposal steps into `steps`. */
 export const proposeExecutor = (
   hre: HardhatRuntimeEnvironment | null,
   steps: ProposalStep[],
+  energyOf: (contract: string) => DeployEnergy = () => NO_SPONSORSHIP,
 ): Executor => ({
   async deploy(contract, args, valueSun) {
     let artifact = `<${contract}>`;
@@ -48,6 +56,7 @@ export const proposeExecutor = (
       bytecodeSha256: sha,
       args: args.map(show),
       callValueSun: valueSun.toString(),
+      energy: energyOf(contract),
     });
     return `<${contract}>`;
   },

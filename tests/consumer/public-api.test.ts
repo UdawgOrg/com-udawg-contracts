@@ -50,6 +50,15 @@ describe("public API", () => {
       "buildBatch",
       "toCallValue",
       "NotDeployedError",
+      "sponsorship",
+      "parseSponsorship",
+      "planEnergyUpdate",
+      "buildEnergyUpdate",
+      "readEnergyMetrics",
+      "readEnergyTotals",
+      "stakeSunFor",
+      "ENERGY_METRICS",
+      "SponsorshipConfigError",
     ]) {
       expect(api).toHaveProperty(name);
     }
