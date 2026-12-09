@@ -3,9 +3,9 @@
  SPDX-License-Identifier: Apache-2.0
 -->
 
-# ⛓️ UpDawg Contracts Template (`com-udawg-tpl-contracts`)
+# ⛓️ UpDawg Contracts (`com-udawg-contracts`)
 
-This is the GitHub template I use to create `com-udawg-contracts`. It is derived from [`itsaorg/ts-blueprint`](https://github.com/itsaorg/ts-blueprint) and keeps its `.devenv`, Husky, Changesets, Git Flow scripts and `npm run check`. It has two outputs from one repo:
+This repo holds every UpDawg TRON contract and publishes `@udawgorg/contracts`. I made it from the GitHub template [`com-udawg-tpl-contracts`](https://github.com/UdawgOrg/com-udawg-tpl-contracts) (`npm run git:template:sync` brings later template changes in), which comes from [`itsaorg/ts-blueprint`](https://github.com/itsaorg/ts-blueprint) and keeps its `.devenv`, Husky, Changesets, Git Flow scripts and `npm run check`. It has two outputs from one repo:
 
 1. **Contracts.** Every UpDawg contract, current and future, lives here: one folder per suite under `contracts/`. The numbered files in `migrations/` deploy them in order, tronbox-style. On the local node they run live; on Nile and mainnet they become unsigned proposals that the timelocked multisig executes after the tests pass and the audit is done.
 2. **npm package.** The same repo publishes `@udawgorg/contracts`: typed ABIs, the per-network address book, `bigint` reads, and unsigned transaction builders. It holds no key and signs nothing.
@@ -13,7 +13,7 @@ This is the GitHub template I use to create `com-udawg-contracts`. It is derived
 ```mermaid
 %%{init: {"theme": "base"}}%%
 flowchart LR
-  repo["⛓️ com-udawg-tpl-contracts"]
+  repo["⛓️ com-udawg-contracts"]
   suite["🧱 contracts/&lt;suite&gt;"]
   mig["🚚 migrations/NNN-*.ts"]
   tre["🐳 udawg-tre (local node)"]
@@ -36,12 +36,12 @@ flowchart LR
   class pkg,dapps green
 ```
 
-It ships two sample suites, so every repo made from it starts with a real multi-contract layout:
+It has two suites:
 
-| Suite                 | Status                            | Compiler                       | What it is                                                                                                                                                                                  |
-| :-------------------- | :-------------------------------- | :----------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `contracts/udawg-v1/` | 🟢 **Live on mainnet**, immutable | tron-solc 0.5.18, optimizer on | The exact UDAWG v1 source behind [`TFLBD1LgA9aqeJqiiUnHAd9q3CUpqvop3k`](https://tronscan.org/#/contract/TFLBD1LgA9aqeJqiiUnHAd9q3CUpqvop3k/code), byte for byte, with its package functions |
-| `contracts/udawg-v2/` | 🟡 **Sample**, not locked         | tron-solc 0.8.26, viaIR        | My working draft of UDAWG v2. D17 is still pending in `com-udawg-infra` `ARCHITECTURE.md` §1, so v2 is not a deployable release                                                             |
+| Suite                 | Status                             | Compiler                       | What it is                                                                                                                                                                                  |
+| :-------------------- | :--------------------------------- | :----------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `contracts/udawg-v1/` | 🟢 **Live on mainnet**, immutable  | tron-solc 0.5.18, optimizer on | The exact UDAWG v1 source behind [`TFLBD1LgA9aqeJqiiUnHAd9q3CUpqvop3k`](https://tronscan.org/#/contract/TFLBD1LgA9aqeJqiiUnHAd9q3CUpqvop3k/code), byte for byte, with its package functions |
+| `contracts/udawg-v2/` | 🟡 **Design locked, not deployed** | tron-solc 0.8.26, viaIR        | UDAWG v2 as locked in D17 (`com-udawg-infra` `ARCHITECTURE.md` §1). It is not deployed: CONTRACTS-03 tests it and CONTRACTS-02 audits it before the multisig proposal                       |
 
 Read `TOKEN-AND-CONTRACTS.md` §1 (v1) and §6 to §9 (v2 draft) in `com-udawg-infra` before changing a contract.
 
@@ -49,11 +49,11 @@ Read `TOKEN-AND-CONTRACTS.md` §1 (v1) and §6 to §9 (v2 draft) in `com-udawg-i
 
 ## 📑 Table of Contents
 
-- [⛓️ UpDawg Contracts Template (`com-udawg-tpl-contracts`)](#️-updawg-contracts-template-com-udawg-tpl-contracts)
+- [⛓️ UpDawg Contracts (`com-udawg-contracts`)](#️-updawg-contracts-com-udawg-contracts)
   - [📑 Table of Contents](#-table-of-contents)
   - [🧱 1. Contracts](#-1-contracts)
     - [🐶 1.1 UDAWG v1 (live, exact source)](#-11-udawg-v1-live-exact-source)
-    - [🧱 1.2 UDAWG v2 (sample, D17 pending)](#-12-udawg-v2-sample-d17-pending)
+    - [🧱 1.2 UDAWG v2 (D17 locked, not deployed)](#-12-udawg-v2-d17-locked-not-deployed)
     - [➕ 1.3 Adding a suite](#-13-adding-a-suite)
   - [💸 2. Money Flows](#-2-money-flows)
   - [🔒 3. Security Boundaries](#-3-security-boundaries)
@@ -109,10 +109,10 @@ flowchart TB
 
 v1 has no migration: it is already live, and `deployments/mainnet.json` records its address. The tests deploy it on the local node with the live constructor arguments.
 
-### 🧱 1.2 UDAWG v2 (sample, D17 pending)
+### 🧱 1.2 UDAWG v2 (D17 locked, not deployed)
 
 > [!WARNING]
-> v2 is a sample suite. D17 is still pending in `com-udawg-infra`, so these contracts, their migrations (001 to 005) and their Nile and mainnet params stay drafts until I lock D17 and the audit is done. Nothing here proposes v2 to Nile or mainnet while the params are `null`.
+> D17 locks the v2 design, but these contracts are not deployed. CONTRACTS-03 finishes their tests and CONTRACTS-02 audits them before the multisig proposal. Nothing here proposes v2 to Nile or mainnet while the params are `null`, and pause (D22) and `EpochSettlement` (D16) stay unbuilt until those decisions are locked.
 
 Three addresses carry v2. Each holds one asset and talks to the others through a small interface. Dependencies are constructor arguments, never hardcoded addresses.
 
@@ -523,7 +523,7 @@ gitGraph
 4. On `main`, `npm run git:tag:version -- --push` pushes `v0.1.0`, and `release.yml` runs `check`, `npm:release` and the GitHub Release.
 5. Open the back-merge PR from `main` into `develop` so the version bump and `CHANGELOG.md` reach `develop`. `gf:release:finish` reminds me.
 
-The template stays `"private": true`, so `npm:publish:worker` skips npm and the GitHub Release still goes out. `.changeset/config.json` versions the private template (`privatePackages.version: true`) without a tag from Changesets; `git:tag:version` makes the tag. `com-udawg-contracts` sets `"private": false` and publishes `@udawgorg/contracts` through npm Trusted Publishing.
+`package.json` is not `"private"`, so `npm:publish:worker` publishes the public package `@udawgorg/contracts` through npm Trusted Publishing, bound to `release.yml`. The GitHub repository itself stays private for now, and npm refuses provenance from a private repository, so `release.yml` passes `REPO_PRIVATE` and the worker publishes without `--provenance` until the repository is public. Before the first tag I set it up once, by hand, from my own npm login: `npm run npm:publish:local` reserves the name with `0.0.0`, then `npm run npm:trust` binds `release.yml`. After `v0.1.0` is out, `npm run npm:deprecate:reservation` marks `0.0.0` deprecated. A release publishes the package and never deploys a contract. `git:tag:version` makes the tag.
 
 ## 📁 10. Layout
 
@@ -551,7 +551,7 @@ flowchart TB
 ```text
 contracts/            # Solidity, one folder per suite, shipped in the package
 ├── udawg-v1/         # exact live v1 source (tron-solc 0.5.18) and SOURCE.md: never edited
-└── udawg-v2/         # sample: UdawgV2, UdawgRewards, TronStakeV2, TRC20Stakeable (D17 pending)
+└── udawg-v2/         # UdawgV2, UdawgRewards, TronStakeV2, TRC20Stakeable (D17 locked, not deployed)
     ├── interfaces/   # IUdawgV2, IUdawgRewards, IStakedSupply, IProofOfReserve, ITronStakeV2, ITRC20Stakeable
     └── mocks/        # test harnesses only: never deployed, never shipped
 migrations/           # NNN-suite-step.ts, run in order; params/<network>.json
@@ -567,4 +567,4 @@ tests/hardhat-v1/     # v1 bytecode against the v1 package math
 tests/unit/           # package tests (vitest)
 ```
 
-The template stays `"private": true`. `com-udawg-contracts` sets `"name": "@udawgorg/contracts"` and `"private": false`.
+`package.json` names the package `@udawgorg/contracts` and is not private. Its `files` list ships `dist/`, `contracts/` without `mocks/`, `deployments/` and `energy/`.

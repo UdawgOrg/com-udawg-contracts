@@ -8,7 +8,10 @@
  * exact spec is absent from the registry. Resolves an apt dist-tag
  * from registry state (or `NPM_DIST_TAG`) so lower versions never
  * fail npm's implicit `latest` rule. Adds `--provenance` on
- * GitHub Actions. Safe to re-run: already-published versions skip.
+ * GitHub Actions unless `REPO_PRIVATE=true`: npm refuses
+ * provenance from a private repository, so a private repo
+ * publishes through Trusted Publishing without it. Safe to re-run:
+ * already-published versions skip.
  * A `"private": true` package (a template repo) is never published:
  * the worker logs a skip and exits 0, so the GitHub Release in
  * release.yml still goes out green.
@@ -79,7 +82,9 @@ function main() {
   const resolved = resolvePublishDistTag(version, published);
   logInfo(`Dist-tag: ${resolved.tag} (${resolved.reason})`);
 
-  const provenance = process.env.GITHUB_ACTIONS ? " --provenance" : "";
+  const privateRepo = process.env.REPO_PRIVATE === "true";
+  if (privateRepo) logSkip("Private repository: npm refuses provenance, so publishing without it.");
+  const provenance = process.env.GITHUB_ACTIONS && !privateRepo ? " --provenance" : "";
   const tagFlag = ` --tag ${resolved.tag}`;
   logGo(`Publishing ${spec}${provenance ? " with provenance" : ""} as ${resolved.tag}…`);
   run(`npm publish --access public${provenance}${tagFlag}`);
