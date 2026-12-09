@@ -221,7 +221,7 @@ describe("Migrations", () => {
       ]);
       const reserve = JSON.parse(String(first["003-udawg-v2-reserve.json"])) as {
         compiler: { viaIR: boolean; evmVersion: string };
-        steps: { artifact: string; bytecodeSha256: string; args: string[] }[];
+        steps: { artifact: string; bytecodeSha256: string; args: string[]; energy: unknown }[];
       };
       expect(reserve.compiler.viaIR).to.equal(true);
       expect(reserve.compiler.evmVersion).to.equal("cancun");
@@ -233,11 +233,57 @@ describe("Migrations", () => {
         params.accounts.timelock,
         RENT_BPS_PER_DAY.toString(),
       ]);
+      expect(reserve.steps[0]?.energy).to.deep.equal({
+        deployer: null,
+        consumeUserResourcePercent: 100,
+        originEnergyLimit: null,
+      });
       const open = JSON.parse(String(first["005-udawg-v2-open.json"])) as {
         steps: { signature: string; callValueSun: string }[];
       };
       expect(open.steps[0]?.signature).to.equal("open(uint256)");
       expect(open.steps[0]?.callValueSun).to.equal(OPENING_TRX.toString());
+    });
+
+    it("deploys from the sponsor account with the energy settings in energy/sponsorship.json", async () => {
+      const params = await proposalParams();
+      const { bob } = await actors();
+      const sponsor = toBase58(bob.address);
+      const row = (percent: number, limit: string) => ({
+        address: null,
+        signer: "sponsor",
+        consumeUserResourcePercent: percent,
+        originEnergyLimit: limit,
+      });
+      const { proposals } = await runMigrations({
+        network: "mainnet",
+        hre,
+        params,
+        to: "003",
+        sponsorship: {
+          mainnet: {
+            sponsorAccount: sponsor,
+            dailyBudgetEnergy: "0",
+            contracts: { TronStakeV2: row(20, "400000"), UdawgV2: row(100, "0") },
+          },
+        },
+        bookFile: null,
+        proposalsDir: tempDir(),
+        log: quiet,
+      });
+      const energyOf = (file: string): unknown =>
+        (JSON.parse(fs.readFileSync(file, "utf8")) as { steps: { energy: unknown }[] }).steps[0]
+          ?.energy;
+      expect(energyOf(String(proposals[0]))).to.deep.equal({
+        deployer: sponsor,
+        consumeUserResourcePercent: 100,
+        originEnergyLimit: null,
+      });
+      expect(energyOf(String(proposals[2]))).to.deep.equal({
+        deployer: sponsor,
+        consumeUserResourcePercent: 20,
+        originEnergyLimit: "400000",
+      });
     });
 
     it("refuses to propose with an undecided timelock or amount", async () => {

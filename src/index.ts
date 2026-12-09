@@ -22,8 +22,9 @@
  */
 export * from "./abi/index.js";
 export { addressBook, addressOf } from "./addresses.js";
-export { ContractCallError, NotDeployedError } from "./base/index.js";
+export { ContractCallError, NotDeployedError, SponsorshipConfigError } from "./base/index.js";
 export * from "./builders.js";
+export * from "./energy/index.js";
 export * from "./reads.js";
 export type * from "./types/index.js";
 export * from "./udawg-v1/index.js";

@@ -11,3 +11,4 @@
 
 export { ContractCallError } from "./contract-call-error.js";
 export { NotDeployedError } from "./not-deployed-error.js";
+export { SponsorshipConfigError } from "./sponsorship-config-error.js";

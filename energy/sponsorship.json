@@ -28,5 +28,29 @@
         "originEnergyLimit": "0"
       }
     }
+  },
+  "nile": {
+    "sponsorAccount": null,
+    "dailyBudgetEnergy": "0",
+    "contracts": {
+      "UdawgV2": {
+        "address": null,
+        "signer": "sponsor",
+        "consumeUserResourcePercent": 100,
+        "originEnergyLimit": "0"
+      },
+      "TronStakeV2": {
+        "address": null,
+        "signer": "sponsor",
+        "consumeUserResourcePercent": 100,
+        "originEnergyLimit": "0"
+      },
+      "TRC20Stakeable": {
+        "address": null,
+        "signer": "sponsor",
+        "consumeUserResourcePercent": 100,
+        "originEnergyLimit": "0"
+      }
+    }
   }
 }

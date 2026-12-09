@@ -139,6 +139,9 @@
     "migrate:up": "node .devenv/deps/hardhat/migrate.mjs up",
     "migrate:propose": "node .devenv/deps/hardhat/migrate.mjs propose",
     "migrate:record": "node .devenv/deps/hardhat/migrate.mjs record",
+    "contracts:energy": "node .devenv/tools/contracts/energy.mjs propose",
+    "contracts:energy:udawg-v1": "node .devenv/tools/contracts/energy.mjs propose UdawgV1 mainnet --signer creator",
+    "contracts:energy:estimate": "node .devenv/tools/contracts/energy.mjs estimate",
     "contracts:verify": "npm run hardhat:compile && node .devenv/tools/contracts/verify.mjs",
     "tron:node:start": "node .devenv/deps/tron/node.mjs start",
     "tron:node:stop": "node .devenv/deps/tron/node.mjs stop"
