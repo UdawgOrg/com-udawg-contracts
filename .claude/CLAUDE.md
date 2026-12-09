@@ -52,7 +52,7 @@ Copyright 2026 Astitv Singh <https://github.com/astitvsingh>.
 SPDX-License-Identifier: Apache-2.0
 ```
 
-## 🎯 This Repository: `com-udawg-tpl-contracts`
+## 🎯 This Repository: `com-udawg-contracts`
 
 ```mermaid
 %%{init: {"theme": "base"}}%%

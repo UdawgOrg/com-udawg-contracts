@@ -1,7 +1,7 @@
 {
-  "name": "com-udawg-tpl-contracts",
+  "name": "@udawgorg/contracts",
   "description": "UpDawg TRON contracts: every suite (UdawgV2, TronStakeV2, TRC20Stakeable, and the ones after) for tron-solc 0.8.26, deployed in order by numbered migrations, plus the @udawgorg/contracts package (typed ABIs, address book, bigint reads, unsigned transaction builders)",
-  "version": "0.1.0",
+  "version": "0.0.0",
   "author": {
     "name": "Astitv Singh",
     "url": "https://github.com/astitvsingh"
@@ -27,10 +27,10 @@
   "types": "dist/index.d.ts",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/UdawgOrg/com-udawg-tpl-contracts.git"
+    "url": "git+https://github.com/UdawgOrg/com-udawg-contracts.git"
   },
-  "bugs": "https://github.com/UdawgOrg/com-udawg-tpl-contracts/issues",
-  "homepage": "https://github.com/UdawgOrg/com-udawg-tpl-contracts#readme",
+  "bugs": "https://github.com/UdawgOrg/com-udawg-contracts/issues",
+  "homepage": "https://github.com/UdawgOrg/com-udawg-contracts#readme",
   "engines": {
     "node": ">=26.0.0 <27.0.0"
   },
@@ -187,7 +187,6 @@
     "*.ts": "eslint --config configs/eslint.config.js --fix",
     "*.sol": "prettier --config configs/.prettierrc.json --ignore-path configs/prettierignore --plugin=prettier-plugin-solidity --write"
   },
-  "private": true,
   "githubProject": {
     "owner": "UdawgOrg",
     "number": 1,

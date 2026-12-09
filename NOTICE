@@ -1,4 +1,4 @@
-@udawgorg/contracts (template: com-udawg-tpl-contracts)
+@udawgorg/contracts (com-udawg-contracts, made from com-udawg-tpl-contracts)
 UpDawg TRON contracts and their typed npm package.
 
 Copyright © 2026 Astitv Singh
