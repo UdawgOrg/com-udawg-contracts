@@ -1,0 +1,10 @@
+{
+  "accounts": {
+    "timelock": "signer:1"
+  },
+  "amounts": {
+    "rentBpsPerDay": "10",
+    "openingMint": "1000000000000",
+    "openingTrxSun": "1000000000"
+  }
+}

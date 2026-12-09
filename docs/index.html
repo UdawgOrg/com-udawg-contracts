@@ -1,0 +1,505 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="./"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>@udawgorg/contracts</title><meta name="description" content="Documentation for @udawgorg/contracts"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="assets/style.css"/><link rel="stylesheet" href="assets/highlight.css"/><script defer src="assets/main.js"></script><script async src="assets/icons.js" id="tsd-icons-script"></script><script async src="assets/search.js" id="tsd-search-script"></script><script async src="assets/navigation.js" id="tsd-nav-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="index.html" class="title">@udawgorg/contracts</a>
+<div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<h1>@udawgorg/contracts</h1></div>
+<div class="tsd-panel tsd-typography"><!--
+ Copyright 2026 Astitv Singh <https://github.com/astitvsingh>.
+ SPDX-License-Identifier: Apache-2.0
+-->
+<h1 id="⛓️-updawg-contracts-template-" class="tsd-anchor-link">⛓️ UpDawg Contracts Template (<code>com-udawg-tpl-contracts</code>)<a href="#⛓️-updawg-contracts-template-" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p>This is the GitHub template I use to create <code>com-udawg-contracts</code>. It is derived from <a href="https://github.com/itsaorg/ts-blueprint"><code>itsaorg/ts-blueprint</code></a> and keeps its <code>.devenv</code>, Husky, Changesets, Git Flow scripts and <code>npm run check</code>. It has two outputs from one repo:</p>
+<ol>
+<li><strong>Contracts.</strong> Every UpDawg contract, current and future, lives here: one folder per suite under <code>contracts/</code>. The numbered files in <code>migrations/</code> deploy them in order, tronbox-style. On the local node they run live; on Nile and mainnet they become unsigned proposals that the timelocked multisig executes after the tests pass and the audit is done.</li>
+<li><strong>npm package.</strong> The same repo publishes <code>@udawgorg/contracts</code>: typed ABIs, the per-network address book, <code>bigint</code> reads, and unsigned transaction builders. It holds no key and signs nothing.</li>
+</ol>
+<pre><code class="mermaid">%%{init: {"theme": "base"}}%%
+flowchart LR
+  repo["⛓️ com-udawg-tpl-contracts"]
+  suite["🧱 contracts/&lt;suite&gt;"]
+  mig["🚚 migrations/NNN-*.ts"]
+  tre["🐳 udawg-tre (local node)"]
+  msig["🔐 timelocked multisig (Nile, mainnet)"]
+  pkg["📦 @udawgorg/contracts"]
+  dapps["🌐 dapps"]
+  repo --> suite --> mig
+  mig -- "npm run migrate:up" --> tre
+  mig -- "npm run migrate:propose" --> msig
+  repo --> pkg --> dapps
+  classDef purple fill:#6d28d9,stroke:#4c1d95,color:#ffffff
+  classDef sky fill:#38bdf8,stroke:#0369a1,color:#0c1a2b
+  classDef amber fill:#f59e0b,stroke:#b45309,color:#1c1917
+  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
+  classDef red fill:#ef4444,stroke:#b91c1c,color:#ffffff
+  class repo purple
+  class suite,mig sky
+  class tre amber
+  class msig red
+  class pkg,dapps green
+</code><button type="button">Copy</button></pre>
+
+<p>The design is locked in <code>com-udawg-infra</code> as decision D17. Read <code>TOKEN-AND-CONTRACTS.md</code> §6 to §9 there before changing a contract.</p>
+<hr>
+<h2 id="📑-table-of-contents" class="tsd-anchor-link">📑 Table of Contents<a href="#📑-table-of-contents" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li><a href="#%EF%B8%8F-updawg-contracts-template-com-udawg-tpl-contracts">⛓️ UpDawg Contracts Template (<code>com-udawg-tpl-contracts</code>)</a>
+<ul>
+<li><a href="#-table-of-contents">📑 Table of Contents</a></li>
+<li><a href="#-1-contracts">🧱 1. Contracts</a></li>
+<li><a href="#-2-money-flows">💸 2. Money Flows</a></li>
+<li><a href="#-3-security-boundaries">🔒 3. Security Boundaries</a></li>
+<li><a href="#-4-migrations">🚚 4. Migrations</a></li>
+<li><a href="#-5-local-node-in-docker-desktop">🐳 5. Local Node in Docker Desktop</a></li>
+<li><a href="#-6-package">📦 6. Package</a></li>
+<li><a href="#-7-scripts">🧭 7. Scripts</a></li>
+<li><a href="#-8-quality-gate">✅ 8. Quality Gate</a></li>
+<li><a href="#-9-release-flow">🚀 9. Release Flow</a></li>
+<li><a href="#-10-layout">📁 10. Layout</a></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="🧱-1-contracts" class="tsd-anchor-link">🧱 1. Contracts<a href="#🧱-1-contracts" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Three addresses carry v2. Each holds one asset and talks to the others through a small interface. Dependencies are constructor arguments, never hardcoded addresses.</p>
+<pre><code class="mermaid">%%{init: {"theme": "base"}}%%
+flowchart LR
+  token["🪙 UdawgV2&lt;br/&gt;balances, tax, rewards"]
+  reserve["🏦 TronStakeV2&lt;br/&gt;TRX reserve, rentals"]
+  locker["🔒 TRC20Stakeable&lt;br/&gt;staked UDAWG"]
+  holder["👛 holder"]
+  timelock["⏳ timelock"]
+  reserve -- "mint / burn" --> token
+  reserve -- "creditReward" --> token
+  reserve -- "stakedSupply" --> locker
+  locker -- "transferFrom" --> token
+  holder -- "claim" --> token
+  timelock -.-> token
+  timelock -.-> reserve
+  classDef purple fill:#6d28d9,stroke:#4c1d95,color:#ffffff
+  classDef sky fill:#38bdf8,stroke:#0369a1,color:#0c1a2b
+  classDef amber fill:#f59e0b,stroke:#b45309,color:#1c1917
+  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
+  classDef red fill:#ef4444,stroke:#b91c1c,color:#ffffff
+  class token purple
+  class reserve sky
+  class locker green
+  class holder amber
+  class timelock red
+</code><button type="button">Copy</button></pre>
+
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Contract</th>
+<th style="text-align:left">Holds</th>
+<th style="text-align:left">Interfaces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>UdawgV2</code></td>
+<td style="text-align:left">Token balances, the 0.1% tax, the fair reward index, <code>permit</code>. No TRX.</td>
+<td style="text-align:left"><code>IUdawgV2</code>, <code>IUdawgRewards</code>, TRC-20, metadata (6 decimals), TIP-2612, TRC-5267, TRC-165, burn</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>TronStakeV2</code></td>
+<td style="text-align:left">The TRX reserve: liquid, frozen (delegated included) and unfreezing. Rentals, 30 slots</td>
+<td style="text-align:left"><code>ITronStakeV2</code>, <code>IProofOfReserve</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>TRC20Stakeable</code></td>
+<td style="text-align:left">One staked TRC20 (<code>UdawgV2</code> here), pending unstakes and rewards owed. No TRX.</td>
+<td style="text-align:left"><code>ITRC20Stakeable</code>, <code>IStakedSupply</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Token.</strong> <code>UpDawg</code> / <code>UDAWG</code>, 6 decimals. A wallet-to-wallet transfer withholds <code>taxBps</code> (10, so 0.1%) into the reward pool. A buy and a sell are taxed once inside <code>TronStakeV2</code>. Rewards are paid only by <code>claim()</code>, and equal balances over the same period earn the same amount. The pool's own balance never earns. Any holder may <code>burn</code> their own tokens.</li>
+<li><strong>Reserve.</strong> <code>open(openingMint)</code> runs once, from the deployer, with the opening TRX: price = TRX ÷ mint, and the 0.1% tax applies to that mint. Later trades use <code>reserve() / totalSupply()</code>. <code>sell</code> pays from liquid TRX only.</li>
+<li><strong>Rental.</strong> <code>rent(receiver, amountSun, days)</code> costs exactly <code>rentCost(amountSun, days)</code>. The TRX stays in the reserve. At that moment it is priced in UDAWG: 80% is minted to the locker for stakers (less the batch bounty) and 20% is never minted, so the price rises. TRX is never burnt.</li>
+<li><strong>Batch.</strong> Anyone may call <code>batch()</code> once every 12 hours. It withdraws unfreezes the network reports as expired, freezes toward the staked share within the 20% liquid floor or queues one unfreeze slot (at most 30 of TRON's 32), and pays the caller 1% of the stakers' rental share, capped at <code>bountyCapSun</code> (10 TRX) worth of UDAWG.</li>
+<li><strong>Locker.</strong> <code>stake</code>, <code>stakeWithPermit</code>, <code>requestUnstake</code>, <code>claimUnstake</code> after 15 days (principal and rewards together), <code>claimRewards</code>, and <code>harvest</code>. No admin.</li>
+</ul>
+<p>A new suite (such as <code>udawg-v3</code>) gets its own folder under <code>contracts/</code> and its own numbered migrations after the last one.</p>
+<h2 id="💸-2-money-flows" class="tsd-anchor-link">💸 2. Money Flows<a href="#💸-2-money-flows" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Every trade moves TRX into or out of <code>TronStakeV2</code>, and every UDAWG mint or burn goes through it.</p>
+<pre><code class="mermaid">%%{init: {"theme": "base", "themeVariables": {"actorBkg": "#6d28d9", "actorTextColor": "#ffffff", "actorBorder": "#4c1d95", "signalColor": "#0ea5e9", "signalTextColor": "#1e1b4b", "noteBkgColor": "#f59e0b", "noteTextColor": "#1c1917", "noteBorderColor": "#b45309"}}}%%
+sequenceDiagram
+  autonumber
+  actor U as 👛 Holder
+  participant R as 🏦 TronStakeV2
+  participant T as 🪙 UdawgV2
+  participant L as 🔒 TRC20Stakeable
+  actor K as 🤖 Keeper
+  rect rgba(34, 197, 94, 0.18)
+    U->>R: buy(minOut) with TRX
+    R->>T: mint UDAWG, less the 0.1% tax
+    T-->>U: UDAWG
+  end
+  rect rgba(239, 68, 68, 0.15)
+    U->>R: sell(amount, minTrxOut)
+    R->>T: burn UDAWG
+    R-->>U: TRX from liquid only
+  end
+  rect rgba(14, 165, 233, 0.15)
+    U->>R: rent(receiver, amountSun, days) with TRX
+    R->>T: mint the stakers' share to the locker
+    T-->>L: rewards for stakers
+    Note over R: 20% never minted, so the price rises
+  end
+  rect rgba(245, 158, 11, 0.18)
+    K->>R: batch() every 12 hours
+    R->>R: withdraw expired, freeze or queue one slot
+    R->>T: mint the bounty (capped at 10 TRX)
+    T-->>K: UDAWG bounty
+  end
+</code><button type="button">Copy</button></pre>
+
+<p>The value of a rental splits like this:</p>
+<pre><code class="mermaid">%%{init: {"theme": "base", "themeVariables": {"pie1": "#6d28d9", "pie2": "#f59e0b", "pie3": "#22c55e", "pieSectionTextColor": "#ffffff", "pieTitleTextColor": "#1e1b4b", "pieStrokeColor": "#ffffff"}}}%%
+pie showData
+  title 🏠 Rental value (%)
+  "👥 Stakers" : 79.2
+  "🤖 Batch bounty" : 0.8
+  "🚫 Never minted" : 20
+</code><button type="button">Copy</button></pre>
+
+<h2 id="🔒-3-security-boundaries" class="tsd-anchor-link">🔒 3. Security Boundaries<a href="#🔒-3-security-boundaries" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="mermaid">%%{init: {"theme": "base"}}%%
+flowchart LR
+  deployer["🧑‍💻 deployer"]
+  timelock["⏳ timelock"]
+  bound["🏦 bound TronStakeV2"]
+  anyone["🌍 anyone"]
+  bind["UdawgV2.bindStake (once)"]
+  open["TronStakeV2.open (once)"]
+  params["setLiquidFloorBps, setNeverMintBps,&lt;br/&gt;setBountyBps, setBountyCapSun,&lt;br/&gt;setRentBpsPerDay, tax"]
+  mint["UdawgV2.mint / burn / creditReward"]
+  pub["buy, sell, rent, batch, claim,&lt;br/&gt;stake, requestUnstake, claimUnstake"]
+  deployer --> bind
+  deployer --> open
+  timelock --> params
+  bound --> mint
+  anyone --> pub
+  classDef purple fill:#6d28d9,stroke:#4c1d95,color:#ffffff
+  classDef red fill:#ef4444,stroke:#b91c1c,color:#ffffff
+  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
+  class deployer,timelock,bound,anyone purple
+  class bind,open,params,mint red
+  class pub green
+</code><button type="button">Copy</button></pre>
+
+<ul>
+<li><code>UdawgV2.bindStake</code> runs once, from the deployer only, so nobody can bind first. Only the bound <code>TronStakeV2</code> may <code>mint</code>, <code>burn</code> and <code>creditReward</code>, and <code>creditReward</code> reverts unless the tokens are already in the pool.</li>
+<li><code>TronStakeV2</code> is the only caller of the Stake 2.0 builtins. It has no public freeze, delegate, undelegate, unfreeze or link function: the tests assert its exact list of entry points.</li>
+<li>The tax, liquid floor, <code>neverMintBps</code> (at least 10%), <code>bountyBps</code> (at most 2%), <code>bountyCapSun</code> and <code>rentBpsPerDay</code> change only through the timelock.</li>
+<li>A reentrancy guard covers every function that moves TRX or tokens. <code>buy(minOut)</code> and <code>sell(amount, minTrxOut)</code> revert past the caller's limit. Custom errors name the failing check.</li>
+<li>TRON lets anyone send plain TRX to any contract without running its code. On <code>TronStakeV2</code> that is a donation that only lifts the price. <code>TRC20Stakeable</code> has no payable function, so no call carrying TRX can succeed.</li>
+<li>Nothing reaches Nile or mainnet from a single key.</li>
+</ul>
+<h2 id="🚚-4-migrations" class="tsd-anchor-link">🚚 4. Migrations<a href="#🚚-4-migrations" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Each file in <code>migrations/</code> is one ordered step, named <code>NNN-suite-step.ts</code> (001, 002, ... with no gap). It default-exports <code>defineMigration({ description, run })</code>, and <code>run</code> may only <code>deploy</code>, <code>call</code>, read an earlier <code>address</code>, and read an <code>account</code> or <code>amount</code> from <code>migrations/params/&lt;network&gt;.json</code>.</p>
+<pre><code class="mermaid">%%{init: {"theme": "base"}}%%
+flowchart LR
+  m1["001 🪙 udawg-v2-token"] --> m2["002 🔒 udawg-v2-locker"] --> m3["003 🏦 udawg-v2-reserve"] --> m4["004 🔗 udawg-v2-bind"] --> m5["005 🚀 udawg-v2-open"]
+  m5 -.-> m6["006 ✨ next suite"]
+  classDef sky fill:#38bdf8,stroke:#0369a1,color:#0c1a2b
+  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
+  classDef lilac fill:#a78bfa,stroke:#6d28d9,color:#1e1b4b
+  class m1,m2,m3,m4 sky
+  class m5 green
+  class m6 lilac
+</code><button type="button">Copy</button></pre>
+
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Network</th>
+<th style="text-align:left">How migrations run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>tre</code></td>
+<td style="text-align:left">Live, from the TRE dev key, on the <code>udawg-tre</code> container. Each migration is recorded in <code>deployments/tre.json</code> (git-ignored) before the next one starts.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>nile</code>, <code>mainnet</code></td>
+<td style="text-align:left"><code>migrate:propose</code> writes <code>proposals/&lt;network&gt;/NNN-name.json</code> with unsigned steps and bytecode hashes. After the multisig executes one, <code>migrate:record</code> adds it to <code>deployments/&lt;network&gt;.json</code>.</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="mermaid">%%{init: {"theme": "base", "themeVariables": {"actorBkg": "#0ea5e9", "actorTextColor": "#ffffff", "actorBorder": "#0369a1", "signalColor": "#6d28d9", "signalTextColor": "#1e1b4b", "noteBkgColor": "#f59e0b", "noteTextColor": "#1c1917", "noteBorderColor": "#b45309"}}}%%
+sequenceDiagram
+  actor M as 🧑‍💻 Maintainer
+  participant P as 📄 proposals/network
+  participant S as 🔐 Multisig + timelock
+  participant B as 📒 deployments/network.json
+  M->>P: npm run migrate:propose -- mainnet
+  P->>S: unsigned steps + bytecode sha256
+  Note over S: signers check the hashes, wait out the timelock
+  S-->>M: executed, addresses on chain
+  M->>B: npm run migrate:record -- mainnet NNN Name=T...
+</code><button type="button">Copy</button></pre>
+
+<pre><code class="mermaid">%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#a78bfa", "primaryTextColor": "#1e1b4b", "primaryBorderColor": "#6d28d9", "lineColor": "#0ea5e9"}}}%%
+stateDiagram-v2
+  [*] --> Pending
+  Pending --> Applied: migrate:up or migrate:record
+  Applied --> Refused: file edited (sha256 changed)
+  Refused --> Applied: revert the edit
+  classDef amber fill:#f59e0b,stroke:#b45309,color:#1c1917
+  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
+  classDef red fill:#ef4444,stroke:#b91c1c,color:#ffffff
+  class Pending amber
+  class Applied green
+  class Refused red
+</code><button type="button">Copy</button></pre>
+
+<p><code>deployments/&lt;network&gt;.json</code> keeps, like tronbox's Migrations contract, the list of applied migrations with the sha256 of each file. The runner refuses to go on when an applied file was edited: an applied migration is history, so a change is a new numbered file. A param that is not decided yet is <code>null</code>, and any migration that reads it stops, so a proposal never carries a guessed timelock or amount. The Hardhat tests deploy through the same migrations, so the deploy path is tested on every run.</p>
+<p>To add a contract: put it in <code>contracts/&lt;suite&gt;/</code> (test harnesses in <code>contracts/&lt;suite&gt;/mocks/</code>), run <code>npm run migrate:new -- &lt;suite&gt;-&lt;step&gt;</code>, fill in <code>run</code>, and add tests.</p>
+<h2 id="🐳-5-local-node-in-docker-desktop" class="tsd-anchor-link">🐳 5. Local Node in Docker Desktop<a href="#🐳-5-local-node-in-docker-desktop" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="mermaid">%%{init: {"theme": "base"}}%%
+flowchart LR
+  start["▶️ npm run tron:node:start"] --> node["🐳 udawg-tre&lt;br/&gt;port 9090"]
+  node --> up["🚚 migrate:up -- tre"]
+  node --> test["🧪 hardhat:test"]
+  node --> check["✅ check"]
+  stop["⏹️ npm run tron:node:stop"] -.-> node
+  classDef purple fill:#6d28d9,stroke:#4c1d95,color:#ffffff
+  classDef amber fill:#f59e0b,stroke:#b45309,color:#1c1917
+  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
+  classDef red fill:#ef4444,stroke:#b91c1c,color:#ffffff
+  class start purple
+  class node amber
+  class up,test,check green
+  class stop red
+</code><button type="button">Copy</button></pre>
+
+<p>The node runs as the <code>udawg-tre</code> container, so I can watch its logs in Docker Desktop. <code>hardhat:test</code>, <code>migrate:up</code> and <code>check</code> reuse it while it is up; without it, <code>hardhat:test</code> starts its own node and removes it after the run. The runner notices a reset node (its local book no longer matches the chain) and starts again from migration 001.</p>
+<h2 id="📦-6-package" class="tsd-anchor-link">📦 6. Package<a href="#📦-6-package" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="mermaid">%%{init: {"theme": "base"}}%%
+flowchart LR
+  dapp["🌐 dapp"] --> reads["📖 reads (bigint)"]
+  dapp --> builders["🛠️ builders (unsigned tx)"]
+  reads --> tw["⚙️ TronWeb"]
+  builders --> tw
+  tw --> tl["🦊 TronLink signs"]
+  book["📒 deployments/*.json"] --> reads
+  book --> builders
+  classDef purple fill:#6d28d9,stroke:#4c1d95,color:#ffffff
+  classDef sky fill:#38bdf8,stroke:#0369a1,color:#0c1a2b
+  classDef amber fill:#f59e0b,stroke:#b45309,color:#1c1917
+  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
+  class dapp purple
+  class reads,builders sky
+  class tw,tl green
+  class book amber
+</code><button type="button">Copy</button></pre>
+
+<pre><code class="ts"><span class="hl-0">import</span><span class="hl-1"> { </span><span class="hl-2">readReserve</span><span class="hl-1">, </span><span class="hl-2">quoteBuy</span><span class="hl-1">, </span><span class="hl-2">buildBuy</span><span class="hl-1"> } </span><span class="hl-0">from</span><span class="hl-1"> </span><span class="hl-3">&quot;@udawgorg/contracts&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-5">reserve</span><span class="hl-1"> = </span><span class="hl-0">await</span><span class="hl-1"> </span><span class="hl-6">readReserve</span><span class="hl-1">(</span><span class="hl-2">tronWeb</span><span class="hl-1">, </span><span class="hl-3">&quot;mainnet&quot;</span><span class="hl-1">); </span><span class="hl-7">// bigint sun</span><br/><span class="hl-4">const</span><span class="hl-1"> { </span><span class="hl-5">out</span><span class="hl-1"> } = </span><span class="hl-0">await</span><span class="hl-1"> </span><span class="hl-6">quoteBuy</span><span class="hl-1">(</span><span class="hl-2">tronWeb</span><span class="hl-1">, </span><span class="hl-3">&quot;mainnet&quot;</span><span class="hl-1">, </span><span class="hl-8">25_000_000</span><span class="hl-4">n</span><span class="hl-1">);</span><br/><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-5">unsigned</span><span class="hl-1"> = </span><span class="hl-0">await</span><span class="hl-1"> </span><span class="hl-6">buildBuy</span><span class="hl-1">(</span><span class="hl-2">tronWeb</span><span class="hl-1">, </span><span class="hl-3">&quot;mainnet&quot;</span><span class="hl-1">, </span><span class="hl-2">from</span><span class="hl-1">, </span><span class="hl-8">25_000_000</span><span class="hl-4">n</span><span class="hl-1">, (</span><span class="hl-2">out</span><span class="hl-1"> * </span><span class="hl-8">995</span><span class="hl-4">n</span><span class="hl-1">) / </span><span class="hl-8">1000</span><span class="hl-4">n</span><span class="hl-1">);</span><br/><span class="hl-7">// TronLink signs and broadcasts `unsigned`.</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Reads return <code>bigint</code>. Builders return an unsigned transaction. TronWeb takes <code>callValue</code> as a JavaScript number, so <code>toCallValue</code> refuses any amount above <code>Number.MAX_SAFE_INTEGER</code> sun instead of rounding it. <code>addressOf</code> throws <code>NotDeployedError</code> instead of guessing. The <code>.sol</code> sources ship under <code>@udawgorg/contracts/contracts/*</code> and the address book under <code>@udawgorg/contracts/deployments/*.json</code>.</p>
+<h2 id="🧭-7-scripts" class="tsd-anchor-link">🧭 7. Scripts<a href="#🧭-7-scripts" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="mermaid">%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#6d28d9", "primaryTextColor": "#ffffff", "secondaryColor": "#38bdf8", "tertiaryColor": "#f59e0b"}}}%%
+mindmap
+  root((🧭 npm run))
+    🛠️ Setup
+      setup
+      check
+    🧱 Contracts
+      hardhat:compile
+      hardhat:test
+      abi:generate
+      contracts:verify
+    🚚 Migrations
+      migrate:new
+      migrate:status
+      migrate:up
+      migrate:propose
+      migrate:record
+    🐳 Node
+      tron:node:start
+      tron:node:stop
+</code><button type="button">Copy</button></pre>
+
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Script</th>
+<th style="text-align:left">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>npm run setup</code></td>
+<td style="text-align:left"><code>npm clean-install</code>, hooks and Git Flow.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>npm run check</code></td>
+<td style="text-align:left">The full gate, same as CI: compile, ABIs, typecheck, format, lint, layout, unit, build, contract tests, pack.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>npm run hardhat:compile</code></td>
+<td style="text-align:left">tron-solc 0.8.26, optimizer 200, Cancun, <code>viaIR</code>, plus typechain typings.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>npm run hardhat:test</code></td>
+<td style="text-align:left">Contract tests on a local TRON node (TRE) in Docker.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>npm run abi:generate</code></td>
+<td style="text-align:left">Writes <code>src/abi/</code> from the artifacts and <code>deployments/*.json</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>npm run migrate:status -- &lt;network&gt;</code></td>
+<td style="text-align:left">Lists each migration as applied or pending on <code>tre</code>, <code>nile</code> or <code>mainnet</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>npm run migrate:up -- tre [--to NNN]</code></td>
+<td style="text-align:left">Runs the pending migrations on the local node, in order.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>npm run migrate:propose -- &lt;nile|mainnet&gt;</code></td>
+<td style="text-align:left">Writes the pending migrations as unsigned proposals. Same bytes every run.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>npm run migrate:record -- &lt;network&gt; NNN Name=T...</code></td>
+<td style="text-align:left">Records an executed proposal and the addresses it deployed.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>npm run migrate:new -- &lt;name&gt;</code></td>
+<td style="text-align:left">Writes the next numbered migration file.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>npm run contracts:verify -- &lt;nile|mainnet&gt;</code></td>
+<td style="text-align:left">Compiles, then writes the Tronscan bundle to <code>verification/&lt;network&gt;/&lt;Contract&gt;/</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>npm run tron:node:start</code> / <code>tron:node:stop</code></td>
+<td style="text-align:left">Starts or removes the <code>udawg-tre</code> node on port 9090. Leave it up to watch it in Docker Desktop.</td>
+</tr>
+</tbody>
+</table>
+<p>Docker must be running for <code>hardhat:test</code>, <code>migrate:up</code> and <code>check</code>. When <code>udawg-tre</code> is already up, <code>hardhat:test</code> reuses it instead of starting its own.</p>
+<h2 id="✅-8-quality-gate" class="tsd-anchor-link">✅ 8. Quality Gate<a href="#✅-8-quality-gate" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p><code>npm run check</code> runs the same ten steps as CI, in this order, and stops at the first failure.</p>
+<pre><code class="mermaid">%%{init: {"theme": "base"}}%%
+flowchart LR
+  s1["1 🧱 hardhat:compile"] --> s2["2 📜 abi:generate"] --> s3["3 🔎 tsc:typecheck"] --> s4["4 🎨 prettier:check"] --> s5["5 🧹 eslint:lint"]
+  s5 --> s6["6 📐 layout:check"] --> s7["7 🧪 vitest:run"] --> s8["8 🏗️ tsc:build"] --> s9["9 ⛓️ hardhat:test"] --> s10["10 📦 npm:pack:smoke"]
+  classDef purple fill:#6d28d9,stroke:#4c1d95,color:#ffffff
+  classDef sky fill:#38bdf8,stroke:#0369a1,color:#0c1a2b
+  classDef amber fill:#f59e0b,stroke:#b45309,color:#1c1917
+  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
+  class s1,s2 purple
+  class s3,s4,s5,s6 sky
+  class s7,s8 amber
+  class s9,s10 green
+</code><button type="button">Copy</button></pre>
+
+<h2 id="🚀-9-release-flow" class="tsd-anchor-link">🚀 9. Release Flow<a href="#🚀-9-release-flow" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="mermaid">%%{init: {"theme": "base", "themeVariables": {"git0": "#6d28d9", "git1": "#0ea5e9", "git2": "#22c55e", "git3": "#f59e0b", "gitBranchLabel0": "#ffffff", "gitBranchLabel1": "#ffffff", "gitBranchLabel2": "#052e16", "gitBranchLabel3": "#1c1917", "tagLabelBackground": "#ef4444", "tagLabelColor": "#ffffff"}}}%%
+gitGraph
+  commit id: "init"
+  branch develop
+  checkout develop
+  commit id: "develop"
+  branch feature/5-release-docs
+  checkout feature/5-release-docs
+  commit id: "feature work"
+  checkout develop
+  merge feature/5-release-docs
+  branch release/0.1.0
+  checkout release/0.1.0
+  commit id: "changeset:version"
+  checkout main
+  merge release/0.1.0 tag: "v0.1.0"
+  checkout develop
+  merge main id: "back-merge PR"
+</code><button type="button">Copy</button></pre>
+
+<ol>
+<li><code>npm run gf:release:start -- 0.1.0</code> from a synced <code>develop</code>, then <code>npm run changeset:version</code> to bump <code>package.json</code> and write <code>CHANGELOG.md</code>.</li>
+<li><code>npm run gf:release:publish</code> opens the release PR into <code>main</code>.</li>
+<li>After the PR merges, <code>npm run gf:release:finish</code> checks the version and deletes the branch.</li>
+<li>On <code>main</code>, <code>npm run git:tag:version -- --push</code> pushes <code>v0.1.0</code>, and <code>release.yml</code> runs <code>check</code>, <code>npm:release</code> and the GitHub Release.</li>
+<li>Open the back-merge PR from <code>main</code> into <code>develop</code> so the version bump and <code>CHANGELOG.md</code> reach <code>develop</code>. <code>gf:release:finish</code> reminds me.</li>
+</ol>
+<p>The template stays <code>&quot;private&quot;: true</code>, so <code>npm:publish:worker</code> skips npm and the GitHub Release still goes out. <code>.changeset/config.json</code> versions the private template (<code>privatePackages.version: true</code>) without a tag from Changesets; <code>git:tag:version</code> makes the tag. <code>com-udawg-contracts</code> sets <code>&quot;private&quot;: false</code> and publishes <code>@udawgorg/contracts</code> through npm Trusted Publishing.</p>
+<h2 id="📁-10-layout" class="tsd-anchor-link">📁 10. Layout<a href="#📁-10-layout" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="mermaid">%%{init: {"theme": "base"}}%%
+flowchart TB
+  root["📁 repo"] --> c["🧱 contracts/"]
+  root --> m["🚚 migrations/"]
+  root --> s["⚙️ scripts/migrate/"]
+  root --> d["📒 deployments/"]
+  root --> p["📄 proposals/"]
+  root --> e["⚡ energy/"]
+  root --> src["📦 src/"]
+  root --> t["🧪 tests/"]
+  classDef purple fill:#6d28d9,stroke:#4c1d95,color:#ffffff
+  classDef sky fill:#38bdf8,stroke:#0369a1,color:#0c1a2b
+  classDef amber fill:#f59e0b,stroke:#b45309,color:#1c1917
+  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
+  class root purple
+  class c,m,s sky
+  class d,p,e amber
+  class src,t green
+</code><button type="button">Copy</button></pre>
+
+<pre><code class="text">contracts/            # Solidity, one folder per suite, shipped in the package
+└── udawg-v2/         # UdawgV2, UdawgRewards, TronStakeV2, TRC20Stakeable
+    ├── interfaces/   # IUdawgV2, IUdawgRewards, IStakedSupply, IProofOfReserve, ITronStakeV2, ITRC20Stakeable
+    └── mocks/        # test harnesses only: never deployed, never shipped
+migrations/           # NNN-suite-step.ts, run in order; params/&lt;network&gt;.json
+scripts/migrate/      # the migration runner (catalog, book, live and propose executors)
+deployments/          # nile.json and mainnet.json: addresses and applied migrations; null means not deployed
+proposals/            # unsigned multisig steps written by migrate:propose
+energy/               # sponsorship.json, the single source for energy settings (D15)
+src/                  # @udawgorg/contracts: abi/, addresses, reads, builders, units
+tests/hardhat/        # contract tests on the local TRON node
+tests/unit/           # package tests (vitest)
+</code><button type="button">Copy</button></pre>
+
+<p>The template stays <code>&quot;private&quot;: true</code>. <code>com-udawg-contracts</code> sets <code>&quot;name&quot;: &quot;@udawgorg/contracts&quot;</code> and <code>&quot;private&quot;: false</code>.</p>
+</div></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details"><a href="#⛓️-updawg-contracts-template-"><span>⛓️ <wbr/>Up<wbr/>Dawg <wbr/>Contracts <wbr/>Template ()</span></a>
+<ul>
+<li><a href="#📑-table-of-contents"><span>📑 <wbr/>Table of <wbr/>Contents</span></a></li>
+<li><a href="#🧱-1-contracts"><span>🧱 1. <wbr/>Contracts</span></a></li>
+<li><a href="#💸-2-money-flows"><span>💸 2. <wbr/>Money <wbr/>Flows</span></a></li>
+<li><a href="#🔒-3-security-boundaries"><span>🔒 3. <wbr/>Security <wbr/>Boundaries</span></a></li>
+<li><a href="#🚚-4-migrations"><span>🚚 4. <wbr/>Migrations</span></a></li>
+<li><a href="#🐳-5-local-node-in-docker-desktop"><span>🐳 5. <wbr/>Local <wbr/>Node in <wbr/>Docker <wbr/>Desktop</span></a></li>
+<li><a href="#📦-6-package"><span>📦 6. <wbr/>Package</span></a></li>
+<li><a href="#🧭-7-scripts"><span>🧭 7. <wbr/>Scripts</span></a></li>
+<li><a href="#✅-8-quality-gate"><span>✅ 8. <wbr/>Quality <wbr/>Gate</span></a></li>
+<li><a href="#🚀-9-release-flow"><span>🚀 9. <wbr/>Release <wbr/>Flow</span></a></li>
+<li><a href="#📁-10-layout"><span>📁 10. <wbr/>Layout</span></a></li></ul></div></details></div>
+<div class="site-menu">
+<nav class="tsd-navigation"><a href="modules.html">@udawgorg/contracts</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>Loading...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
+<div class="overlay"></div></body></html>

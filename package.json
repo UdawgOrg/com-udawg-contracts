@@ -1,0 +1,201 @@
+{
+  "name": "com-udawg-tpl-contracts",
+  "description": "UpDawg TRON contracts: every suite (UdawgV2, TronStakeV2, TRC20Stakeable, and the ones after) for tron-solc 0.8.26, deployed in order by numbered migrations, plus the @udawgorg/contracts package (typed ABIs, address book, bigint reads, unsigned transaction builders)",
+  "version": "0.1.0",
+  "author": {
+    "name": "Astitv Singh",
+    "url": "https://github.com/astitvsingh"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/astitvsingh"
+  },
+  "keywords": [
+    "udawg",
+    "tron",
+    "tvm",
+    "trc20",
+    "solidity",
+    "hardhat",
+    "proof-of-reserve",
+    "stake-2.0"
+  ],
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/UdawgOrg/com-udawg-tpl-contracts.git"
+  },
+  "bugs": "https://github.com/UdawgOrg/com-udawg-tpl-contracts/issues",
+  "homepage": "https://github.com/UdawgOrg/com-udawg-tpl-contracts#readme",
+  "engines": {
+    "node": ">=26.0.0 <27.0.0"
+  },
+  "files": [
+    "dist/",
+    "contracts/",
+    "!contracts/*/mocks/",
+    "deployments/",
+    "energy/",
+    "package.json",
+    "CHANGELOG.md",
+    "NOTICE",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./deployments/*.json": "./deployments/*.json",
+    "./contracts/*": "./contracts/*"
+  },
+  "scripts": {
+    "prepare": "node .devenv/prepare.mjs",
+    "husky:prepare": "node .devenv/deps/husky/prepare.mjs",
+    "tsc:typecheck": "node .devenv/deps/tsc/typecheck.mjs",
+    "tsc:emit": "node .devenv/deps/tsc/emit.mjs",
+    "tsc:build": "node .devenv/deps/tsc/build.mjs",
+    "format": "npm run format:check && npm run format:fix",
+    "format:fix": "npm run prettier:write && npm run eslint:fix",
+    "format:write": "npm run prettier:write && npm run eslint:fix && npm run layout:check",
+    "format:check": "npm run prettier:check && npm run eslint:lint && npm run layout:check",
+    "prettier:write": "node .devenv/deps/prettier/write.mjs",
+    "prettier:check": "node .devenv/deps/prettier/check.mjs",
+    "eslint:lint": "node .devenv/deps/eslint/lint.mjs",
+    "eslint:fix": "node .devenv/deps/eslint/fix.mjs",
+    "layout:check": "node .devenv/deps/layout/check.mjs",
+    "vitest": "node .devenv/deps/vitest/watch.mjs",
+    "vitest:run": "node .devenv/deps/vitest/run.mjs",
+    "vitest:coverage": "node .devenv/deps/vitest/coverage.mjs",
+    "vitest:verbose": "node .devenv/deps/vitest/verbose.mjs",
+    "check": "node .devenv/deps/check/run.mjs",
+    "commitlint": "node .devenv/deps/commitlint/lint.mjs",
+    "lint-staged": "node .devenv/deps/lint-staged/run.mjs",
+    "clean:dist": "node .devenv/utils/clean.mjs --path dist --recursive",
+    "clean:coverage": "node .devenv/utils/clean.mjs --path coverage --recursive",
+    "clean:docs": "node .devenv/utils/clean.mjs --path docs --recursive",
+    "clean:modules": "node .devenv/utils/clean.mjs --path node_modules --recursive",
+    "clean:all": "npm run clean:dist && npm run clean:coverage && npm run clean:docs && npm run clean:modules",
+    "docify:typedoc": "npm run clean:docs && npm run typedoc:build",
+    "typedoc:build": "node .devenv/deps/typedoc/build.mjs",
+    "changeset:add": "node .devenv/deps/changeset/add.mjs",
+    "changeset:status": "node .devenv/deps/changeset/status.mjs",
+    "changeset:version": "node .devenv/deps/changeset/version.mjs",
+    "npm:publish:local": "node .devenv/tools/npm/publish/local.mjs",
+    "npm:publish:worker": "node .devenv/tools/npm/publish/worker.mjs",
+    "npm:trust": "node .devenv/tools/npm/publish/trust.mjs",
+    "npm:deprecate:reservation": "node .devenv/tools/npm/publish/deprecate-reservation.mjs",
+    "npm:release": "node .devenv/tools/npm/publish/release.mjs",
+    "npm:pack:smoke": "node .devenv/tools/npm/pack/smoke.mjs",
+    "npm:list-published-versions": "node .devenv/tools/npm/listPublishedVersions.mjs",
+    "npm:max-semver": "node .devenv/tools/npm/maxSemver.mjs",
+    "npm:resolve-publish-dist-tag": "node .devenv/tools/npm/resolvePublishDistTag.mjs",
+    "prepublishOnly": "npm run hardhat:compile && npm run abi:generate && npm run tsc:build",
+    "setup": "node .devenv/setup.mjs",
+    "git:setup": "node .devenv/tools/git/setup.mjs",
+    "git:tag:version": "node .devenv/tools/git/tag-version.mjs",
+    "node:setup": "node .devenv/tools/node/setup.mjs",
+    "npm:setup": "node .devenv/tools/npm/setup.mjs",
+    "gf:setup": "node .devenv/tools/git-flow/setup.mjs",
+    "gh:setup": "node .devenv/tools/gh/setup.mjs",
+    "gh:label:sync": "node .devenv/tools/gh/label/sync.mjs",
+    "gh:pr:assign": "node .devenv/tools/gh/pr/assign.mjs",
+    "gh:project:status": "node .devenv/tools/gh/project/status.mjs",
+    "gf:feature:start": "node .devenv/tools/git-flow/feature/start.mjs",
+    "gf:feature:publish": "node .devenv/tools/git-flow/feature/publish.mjs",
+    "gf:feature:finish": "node .devenv/tools/git-flow/feature/finish.mjs",
+    "gf:bugfix:start": "node .devenv/tools/git-flow/bugfix/start.mjs",
+    "gf:bugfix:publish": "node .devenv/tools/git-flow/bugfix/publish.mjs",
+    "gf:bugfix:finish": "node .devenv/tools/git-flow/bugfix/finish.mjs",
+    "gf:hotfix:start": "node .devenv/tools/git-flow/hotfix/start.mjs",
+    "gf:hotfix:publish": "node .devenv/tools/git-flow/hotfix/publish.mjs",
+    "gf:hotfix:finish": "node .devenv/tools/git-flow/hotfix/finish.mjs",
+    "gf:release:start": "node .devenv/tools/git-flow/release/start.mjs",
+    "gf:release:publish": "node .devenv/tools/git-flow/release/publish.mjs",
+    "gf:release:finish": "node .devenv/tools/git-flow/release/finish.mjs",
+    "gf:support:start": "node .devenv/tools/git-flow/support/start.mjs",
+    "gf:support:publish": "node .devenv/tools/git-flow/support/publish.mjs",
+    "gf:support:finish": "node .devenv/tools/git-flow/support/finish.mjs",
+    "hardhat:compile": "node .devenv/deps/hardhat/compile.mjs",
+    "hardhat:test": "node .devenv/deps/hardhat/test.mjs",
+    "abi:generate": "node .devenv/deps/abi/generate.mjs",
+    "migrate:new": "node .devenv/tools/contracts/new-migration.mjs",
+    "migrate:status": "node .devenv/deps/hardhat/migrate.mjs status",
+    "migrate:up": "node .devenv/deps/hardhat/migrate.mjs up",
+    "migrate:propose": "node .devenv/deps/hardhat/migrate.mjs propose",
+    "migrate:record": "node .devenv/deps/hardhat/migrate.mjs record",
+    "contracts:verify": "npm run hardhat:compile && node .devenv/tools/contracts/verify.mjs",
+    "tron:node:start": "node .devenv/deps/tron/node.mjs start",
+    "tron:node:stop": "node .devenv/deps/tron/node.mjs stop"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.1.0",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^10.0.1",
+    "@nomicfoundation/hardhat-chai-matchers": "^2.1.2",
+    "@nomicfoundation/hardhat-ethers": "^3.1.4",
+    "@openzeppelin/hardhat-tron": "^0.1.0",
+    "@openzeppelin/tron-contracts": "^5.6.0",
+    "@typechain/ethers-v6": "^0.5.1",
+    "@typechain/hardhat": "^9.1.0",
+    "@types/chai": "^4.3.20",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^26.6.5",
+    "@vitest/coverage-v8": "^5.0.3",
+    "chai": "^4.5.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.6",
+    "ethers": "^6.17.0",
+    "hardhat": "^2.30.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.2",
+    "prettier-plugin-solidity": "^2.5.0",
+    "tronweb": "^6.5.2",
+    "tsx": "^4.23.15",
+    "typechain": "^8.3.2",
+    "typedoc": "^0.28.20",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.71.1",
+    "vitest": "^5.0.3"
+  },
+  "overrides": {
+    "minimatch": "^11.0.1",
+    "typechain": {
+      "glob": "^13.0.7"
+    }
+  },
+  "lint-staged": {
+    "*.{ts,js,mjs,cjs,json,md,yml,yaml}": "prettier --config configs/.prettierrc.json --ignore-path configs/prettierignore --write",
+    "*.ts": "eslint --config configs/eslint.config.js --fix",
+    "*.sol": "prettier --config configs/.prettierrc.json --plugin=prettier-plugin-solidity --write"
+  },
+  "private": true,
+  "githubProject": {
+    "owner": "UdawgOrg",
+    "number": 1,
+    "statusField": "Status",
+    "statuses": {
+      "start": "🏗️ In Progress"
+    }
+  },
+  "peerDependencies": {
+    "tronweb": "^6.0.0",
+    "@openzeppelin/tron-contracts": "5.6.0"
+  },
+  "peerDependenciesMeta": {
+    "@openzeppelin/tron-contracts": {
+      "optional": true
+    }
+  }
+}

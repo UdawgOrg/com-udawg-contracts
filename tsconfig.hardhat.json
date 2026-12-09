@@ -1,0 +1,18 @@
+{
+  "extends": "./configs/tsconfig.json",
+  "compilerOptions": {
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "rootDir": ".",
+    "noEmit": true,
+    "declaration": false,
+    "declarationMap": false,
+    "types": ["node", "mocha"]
+  },
+  "include": [
+    "tests/hardhat/**/*.ts",
+    "migrations/**/*.ts",
+    "scripts/**/*.ts",
+    "types/typechain/**/*.ts"
+  ]
+}

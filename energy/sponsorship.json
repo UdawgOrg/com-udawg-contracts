@@ -1,0 +1,32 @@
+{
+  "mainnet": {
+    "sponsorAccount": null,
+    "dailyBudgetEnergy": "0",
+    "contracts": {
+      "UdawgV1": {
+        "address": "TFLBD1LgA9aqeJqiiUnHAd9q3CUpqvop3k",
+        "signer": "creator",
+        "consumeUserResourcePercent": 100,
+        "originEnergyLimit": "0"
+      },
+      "UdawgV2": {
+        "address": null,
+        "signer": "sponsor",
+        "consumeUserResourcePercent": 100,
+        "originEnergyLimit": "0"
+      },
+      "TronStakeV2": {
+        "address": null,
+        "signer": "sponsor",
+        "consumeUserResourcePercent": 100,
+        "originEnergyLimit": "0"
+      },
+      "TRC20Stakeable": {
+        "address": null,
+        "signer": "sponsor",
+        "consumeUserResourcePercent": 100,
+        "originEnergyLimit": "0"
+      }
+    }
+  }
+}

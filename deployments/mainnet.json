@@ -1,0 +1,11 @@
+{
+  "network": "mainnet",
+  "chainId": "0x2b6653dc",
+  "contracts": {
+    "UdawgV1": "TFLBD1LgA9aqeJqiiUnHAd9q3CUpqvop3k",
+    "UdawgV2": null,
+    "TronStakeV2": null,
+    "TRC20Stakeable": null
+  },
+  "migrations": []
+}

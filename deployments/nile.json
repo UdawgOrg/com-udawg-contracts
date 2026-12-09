@@ -1,0 +1,11 @@
+{
+  "network": "nile",
+  "chainId": "0xcd8690dc",
+  "contracts": {
+    "UdawgV1": null,
+    "UdawgV2": null,
+    "TronStakeV2": null,
+    "TRC20Stakeable": null
+  },
+  "migrations": []
+}

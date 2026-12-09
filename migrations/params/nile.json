@@ -1,0 +1,10 @@
+{
+  "accounts": {
+    "timelock": null
+  },
+  "amounts": {
+    "rentBpsPerDay": null,
+    "openingMint": null,
+    "openingTrxSun": null
+  }
+}
