@@ -94,4 +94,4 @@ flowchart LR
 - `contracts/<suite>/mocks/` holds test harnesses only. They are not shipped and never deployed.
 - The package holds no key. Every amount is a `bigint`, and `toCallValue` refuses values TronWeb cannot represent.
 - `npm run hardhat:test` needs Docker. It reuses the `udawg-tre` node when `npm run tron:node:start` has it up, and otherwise starts one and removes it after the run. The tests deploy through the real migrations.
-- `EpochSettlement` (D16) is not built until D16 is locked. Pause (CONTRACTS-02) is not built until I decide it.
+- `EpochSettlement` (D16) is not built until D16 is locked. No contract gets a pause function: D22 is locked as no pause.

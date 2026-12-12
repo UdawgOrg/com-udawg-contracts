@@ -112,7 +112,7 @@ v1 has no migration: it is already live, and `deployments/mainnet.json` records 
 ### 🧱 1.2 UDAWG v2 (D17 locked, not deployed)
 
 > [!WARNING]
-> D17 locks the v2 design, but these contracts are not deployed. CONTRACTS-03 finishes their tests and CONTRACTS-02 audits them before the multisig proposal. Nothing here proposes v2 to Nile or mainnet while the params are `null`, and pause (D22) and `EpochSettlement` (D16) stay unbuilt until those decisions are locked.
+> D17 locks the v2 design, but these contracts are not deployed. CONTRACTS-03 finishes their tests and CONTRACTS-02 audits them before the multisig proposal. Nothing here proposes v2 to Nile or mainnet while the params are `null`, no v2 contract has a pause function (D22, locked), and `EpochSettlement` stays unbuilt until D16 is locked.
 
 Three addresses carry v2. Each holds one asset and talks to the others through a small interface. Dependencies are constructor arguments, never hardcoded addresses.
 
