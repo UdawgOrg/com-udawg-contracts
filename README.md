@@ -455,23 +455,24 @@ mindmap
       tron:node:stop
 ```
 
-| Script                                                         | What it does                                                                                                  |
-| :------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------ |
-| `npm run setup`                                                | `npm clean-install`, hooks and Git Flow.                                                                      |
-| `npm run check`                                                | The full gate, same as CI: compile, ABIs, typecheck, format, lint, layout, unit, build, contract tests, pack. |
-| `npm run hardhat:compile`                                      | tron-solc 0.8.26, optimizer 200, Cancun, `viaIR`, plus typechain typings.                                     |
-| `npm run hardhat:test`                                         | Contract tests on a local TRON node (TRE) in Docker.                                                          |
-| `npm run abi:generate`                                         | Writes `src/abi/` from the artifacts and `deployments/*.json`.                                                |
-| `npm run migrate:status -- <network>`                          | Lists each migration as applied or pending on `tre`, `nile` or `mainnet`.                                     |
-| `npm run migrate:up -- tre [--to NNN]`                         | Runs the pending migrations on the local node, in order.                                                      |
-| `npm run migrate:propose -- <nile\|mainnet>`                   | Writes the pending migrations as unsigned proposals. Same bytes every run.                                    |
-| `npm run migrate:record -- <network> NNN Name=T...`            | Records an executed proposal and the addresses it deployed.                                                   |
-| `npm run migrate:new -- <name>`                                | Writes the next numbered migration file.                                                                      |
-| `npm run contracts:verify -- <nile\|mainnet>`                  | Compiles, then writes the Tronscan bundle to `verification/<network>/<Contract>/`.                            |
-| `npm run contracts:energy -- <Contract> <network>`             | Writes the unsigned energy settings proposal for the contract's owner from `energy/sponsorship.json`.         |
-| `npm run contracts:energy:udawg-v1`                            | The same for UDAWG v1 on mainnet, signed by the creator key.                                                  |
-| `npm run contracts:energy:estimate -- <network> [--from T...]` | Measures energy per method on `nile` or `mainnet` and writes `energy/estimate.json`.                          |
-| `npm run tron:node:start` / `tron:node:stop`                   | Starts or removes the `udawg-tre` node on port 9090. Leave it up to watch it in Docker Desktop.               |
+| Script                                                         | What it does                                                                                                              |
+| :------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------ |
+| `npm run setup`                                                | `npm clean-install`, hooks and Git Flow.                                                                                  |
+| `npm run check`                                                | The full gate, same as CI: compile, ABIs, typecheck, format, lint, layout, unit, build, contract tests, pack.             |
+| `npm run hardhat:compile`                                      | tron-solc 0.8.26, optimizer 200, Cancun, `viaIR`, plus typechain typings.                                                 |
+| `npm run hardhat:test`                                         | Contract tests on a local TRON node (TRE) in Docker.                                                                      |
+| `npm run abi:generate`                                         | Writes `src/abi/` from the artifacts and `deployments/*.json`.                                                            |
+| `npm run migrate:status -- <network>`                          | Lists each migration as applied or pending on `tre`, `nile` or `mainnet`.                                                 |
+| `npm run migrate:up -- tre [--to NNN]`                         | Runs the pending migrations on the local node, in order.                                                                  |
+| `npm run migrate:propose -- <nile\|mainnet>`                   | Writes the pending migrations as unsigned proposals. Same bytes every run.                                                |
+| `npm run migrate:record -- <network> NNN Name=T...`            | Records an executed proposal and the addresses it deployed.                                                               |
+| `npm run migrate:new -- <name>`                                | Writes the next numbered migration file.                                                                                  |
+| `npm run contracts:verify -- <nile\|mainnet>`                  | Compiles, then writes the Tronscan bundle to `verification/<network>/<Contract>/`.                                        |
+| `npm run contracts:verify:check -- <nile\|mainnet>`            | Fails unless Tronscan shows every deployed contract as verified; writes `result.json` (mainnet needs `TRON_PRO_API_KEY`). |
+| `npm run contracts:energy -- <Contract> <network>`             | Writes the unsigned energy settings proposal for the contract's owner from `energy/sponsorship.json`.                     |
+| `npm run contracts:energy:udawg-v1`                            | The same for UDAWG v1 on mainnet, signed by the creator key.                                                              |
+| `npm run contracts:energy:estimate -- <network> [--from T...]` | Measures energy per method on `nile` or `mainnet` and writes `energy/estimate.json`.                                      |
+| `npm run tron:node:start` / `tron:node:stop`                   | Starts or removes the `udawg-tre` node on port 9090. Leave it up to watch it in Docker Desktop.                           |
 
 Docker must be running for `hardhat:test`, `migrate:up` and `check`. When `udawg-tre` is already up, `hardhat:test` reuses it instead of starting its own.
 
