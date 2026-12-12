@@ -14,19 +14,14 @@
  * SPDX-License-Identifier: Apache-2.0
  * ============================================================== */
 
-import { Buffer } from "node:buffer";
-import { createHash } from "node:crypto";
 import type { HardhatRuntimeEnvironment } from "hardhat/types";
+import { bytecodeSha256 } from "./bytecode.js";
 import { isBase58 } from "./tron-address.js";
 import type { DeployEnergy, Executor, ProposalStep, StepArg } from "./types.js";
 
 const show = (arg: StepArg): string => (typeof arg === "bigint" ? arg.toString() : String(arg));
 
-/** sha256 of a 0x hex bytecode. */
-export const bytecodeSha256 = (hex: string): string =>
-  `0x${createHash("sha256")
-    .update(Buffer.from(hex.replace(/^0x/, ""), "hex"))
-    .digest("hex")}`;
+export { bytecodeSha256 } from "./bytecode.js";
 
 /** Users pay all energy and nobody is named: the setting for a contract with no row. */
 const NO_SPONSORSHIP: DeployEnergy = {
