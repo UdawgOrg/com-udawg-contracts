@@ -41,9 +41,9 @@ It has two suites:
 | Suite                 | Status                             | Compiler                       | What it is                                                                                                                                                                                  |
 | :-------------------- | :--------------------------------- | :----------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `contracts/udawg-v1/` | 🟢 **Live on mainnet**, immutable  | tron-solc 0.5.18, optimizer on | The exact UDAWG v1 source behind [`TFLBD1LgA9aqeJqiiUnHAd9q3CUpqvop3k`](https://tronscan.org/#/contract/TFLBD1LgA9aqeJqiiUnHAd9q3CUpqvop3k/code), byte for byte, with its package functions |
-| `contracts/udawg-v2/` | 🟡 **Design locked, not deployed** | tron-solc 0.8.26, viaIR        | UDAWG v2 as locked in D17 (`com-udawg-infra` `ARCHITECTURE.md` §1). It is not deployed: CONTRACTS-03 tests it and CONTRACTS-02 audits it before the multisig proposal                       |
+| `contracts/udawg-v2/` | 🟡 **Design locked, not deployed** | tron-solc 0.8.26, viaIR        | UDAWG v2 as locked in D17 (`com-udawg-infra` `manuals/ARCHITECTURE.md` §1). It is not deployed: CONTRACTS-03 tests it and CONTRACTS-02 audits it before the multisig proposal               |
 
-Read `TOKEN-AND-CONTRACTS.md` §1 (v1) and §6 to §9 (v2 draft) in `com-udawg-infra` before changing a contract.
+Read `manuals/TOKEN-AND-CONTRACTS.md` §1 (v1) and §6 to §9 (v2 draft) in `com-udawg-infra` before changing a contract.
 
 ---
 
