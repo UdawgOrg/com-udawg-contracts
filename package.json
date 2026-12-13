@@ -109,6 +109,7 @@
     "git:sync:base": "node .devenv/tools/git/sync-base.mjs",
     "git:upstream:set": "node .devenv/tools/git/upstream/set.mjs",
     "git:tag:verify": "node .devenv/tools/git/verify-tag.mjs",
+    "git:commit": "node .devenv/tools/git/commit.mjs",
     "node:setup": "node .devenv/tools/node/setup.mjs",
     "npm:setup": "node .devenv/tools/npm/setup.mjs",
     "npm:deps:add": "node .devenv/tools/npm/deps/add.mjs",

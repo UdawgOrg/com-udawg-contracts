@@ -49,6 +49,7 @@ const folderOf = (file) => path.normalize(file).split(path.sep)[1];
 const picked = forwardedArgs();
 
 process.env.NODE_OPTIONS = `${process.env.NODE_OPTIONS ?? ""} --import tsx`.trim();
+process.env.NO_PROXY = [process.env.NO_PROXY, "127.0.0.1", "localhost"].filter(Boolean).join(",");
 
 let code = 0;
 for (const [folder, config, what] of PROFILES) {
