@@ -199,7 +199,7 @@
     "typechain": "^8.3.2",
     "typedoc": "^0.28.20",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.71.1",
+    "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2"
   },
   "overrides": {
