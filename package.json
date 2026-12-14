@@ -1,7 +1,7 @@
 {
   "name": "@udawgorg/contracts",
   "description": "UpDawg TRON contracts: every suite (UdawgV2, TronStakeV2, TRC20Stakeable, and the ones after) for tron-solc 0.8.26, deployed in order by numbered migrations, plus the @udawgorg/contracts package (typed ABIs, address book, bigint reads, unsigned transaction builders)",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "author": {
     "name": "Astitv Singh",
     "url": "https://github.com/astitvsingh"
