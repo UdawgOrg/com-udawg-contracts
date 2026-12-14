@@ -6,5 +6,5 @@
     "types": ["node"]
   },
   "include": ["src/**/*.ts", "tests/**/*.ts", "configs/**/*.ts"],
-  "exclude": ["dist", "node_modules", "tests/hardhat/**"]
+  "exclude": ["dist", "node_modules", "tests/hardhat/**", "tests/hardhat-v1/**"]
 }

@@ -49,7 +49,7 @@ module.exports = {
     autoStart: true,
     image: process.env.TRE_IMAGE ?? "tronbox/tre:dev",
     containerName: "udawg-tre",
-    compiler: { target: "tron" },
+    compiler: { target: "tron", exclude: ["contracts/udawg-v1/**"] },
   },
   defaultNetwork: "tre",
   networks: {

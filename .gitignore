@@ -213,5 +213,10 @@ artifacts/
 cache/
 types/typechain/
 
+# ⛓️ UDAWG v1 build output (tron-solc 0.5.18, hardhat.v1.config.cjs).
+artifacts-v1/
+cache-v1/
+types/typechain-v1/
+
 # ⛓️ deployments/tre.json: the local node's book. The node starts empty each time.
 deployments/tre.json

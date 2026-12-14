@@ -77,8 +77,5 @@ if (isMain) {
     process.exit(1);
   }
   logInfo("On main: npm run git:tag:version -- --push so release.yml can publish.");
-  logInfo(
-    "Mandatory: open a PR from main into develop so the version bump and CHANGELOG reach develop.",
-  );
   boxDone("release finish");
 }

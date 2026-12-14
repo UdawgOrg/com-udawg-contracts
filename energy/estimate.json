@@ -1,0 +1,37 @@
+{
+  "mainnet": {
+    "measuredFrom": "TWKUfeAWJTsXjhoQx4p3spP3ySSsR2oZhd",
+    "network": {
+      "totalEnergyLimit": "180000000000",
+      "totalEnergyWeight": "18445251125"
+    },
+    "dailyBudgetEnergy": "0",
+    "stakeSunForBudget": null,
+    "contracts": {
+      "UdawgV1": {
+        "address": "TFLBD1LgA9aqeJqiiUnHAd9q3CUpqvop3k",
+        "methods": {
+          "transfer(address,uint256)": {
+            "energyUsed": "74952"
+          },
+          "approve(address,uint256)": {
+            "energyUsed": "22512"
+          },
+          "buy()": {
+            "energyUsed": "99846"
+          },
+          "sell(uint256)": {
+            "energyUsed": "107137"
+          },
+          "claimReward()": {
+            "energyUsed": "26839"
+          },
+          "burn(uint256)": {
+            "energyUsed": "39259"
+          }
+        },
+        "suggestedOriginEnergyLimit": "214274"
+      }
+    }
+  }
+}

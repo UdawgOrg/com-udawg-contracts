@@ -2,7 +2,8 @@
 # 🚀 release — publish to npm + GitHub Release on version tags
 # =============================================================================
 # 📌 Purpose: on `v*` tag push, `npm run check`, then `npm run npm:release`
-#    (tsc:build + npm:publish:worker with OIDC provenance), then
+#    (tsc:build + npm:publish:worker over OIDC, with provenance only when
+#    the repo is public), then
 #    `gh release create` with generated notes.
 # 🔐 Trusted Publishing binds to THIS filename (`release.yml`).
 # ▶️ Example trigger: `git push origin v0.1.0` after git-flow release finish.
@@ -44,6 +45,9 @@ jobs:
         run: npm run check
       # 🚢 npm:release: build + publish worker (registry-aware dist-tag)
       - id: publish
+        # 🔒 REPO_PRIVATE: npm refuses provenance from a private repo, so the worker skips it there
+        env:
+          REPO_PRIVATE: ${{ github.event.repository.private }}
         run: npm run npm:release
       # 📢 Create GitHub Release even when publish fails (after check passed)
       - name: Create GitHub Release

@@ -1,5 +1,5 @@
 {
-  "name": "com-udawg-tpl-contracts",
+  "name": "@udawgorg/contracts",
   "description": "UpDawg TRON contracts: every suite (UdawgV2, TronStakeV2, TRC20Stakeable, and the ones after) for tron-solc 0.8.26, deployed in order by numbered migrations, plus the @udawgorg/contracts package (typed ABIs, address book, bigint reads, unsigned transaction builders)",
   "version": "0.1.0",
   "author": {
@@ -27,13 +27,14 @@
   "types": "dist/index.d.ts",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/UdawgOrg/com-udawg-tpl-contracts.git"
+    "url": "git+https://github.com/UdawgOrg/com-udawg-contracts.git"
   },
-  "bugs": "https://github.com/UdawgOrg/com-udawg-tpl-contracts/issues",
-  "homepage": "https://github.com/UdawgOrg/com-udawg-tpl-contracts#readme",
+  "bugs": "https://github.com/UdawgOrg/com-udawg-contracts/issues",
+  "homepage": "https://github.com/UdawgOrg/com-udawg-contracts#readme",
   "engines": {
     "node": ">=26.0.0 <27.0.0"
   },
+  "packageManager": "npm@11.6.2",
   "files": [
     "dist/",
     "contracts/",
@@ -102,13 +103,38 @@
     "setup": "node .devenv/setup.mjs",
     "git:setup": "node .devenv/tools/git/setup.mjs",
     "git:tag:version": "node .devenv/tools/git/tag-version.mjs",
+    "git:template:sync": "node .devenv/tools/git/template/sync.mjs",
+    "git:pull": "node .devenv/tools/git/pull.mjs",
+    "git:switch": "node .devenv/tools/git/switch.mjs",
+    "git:sync:base": "node .devenv/tools/git/sync-base.mjs",
+    "git:upstream:set": "node .devenv/tools/git/upstream/set.mjs",
+    "git:tag:verify": "node .devenv/tools/git/verify-tag.mjs",
+    "git:commit": "node .devenv/tools/git/commit.mjs",
     "node:setup": "node .devenv/tools/node/setup.mjs",
     "npm:setup": "node .devenv/tools/npm/setup.mjs",
+    "npm:deps:add": "node .devenv/tools/npm/deps/add.mjs",
+    "npm:deps:outdated": "node .devenv/tools/npm/deps/outdated.mjs",
+    "npm:deps:update": "node .devenv/tools/npm/deps/update.mjs",
+    "npm:deps:remove": "node .devenv/tools/npm/deps/remove.mjs",
     "gf:setup": "node .devenv/tools/git-flow/setup.mjs",
     "gh:setup": "node .devenv/tools/gh/setup.mjs",
     "gh:label:sync": "node .devenv/tools/gh/label/sync.mjs",
     "gh:pr:assign": "node .devenv/tools/gh/pr/assign.mjs",
+    "gh:pr:edit": "node .devenv/tools/gh/pr/edit.mjs",
+    "gh:pr:dependabot": "node .devenv/tools/gh/pr/dependabot.mjs",
+    "gh:pr:checks": "node .devenv/tools/gh/pr/checks.mjs",
+    "gh:comment:create": "node .devenv/tools/gh/comment/create.mjs",
+    "gh:milestone:ensure": "node .devenv/tools/gh/milestone/ensure.mjs",
+    "gh:run:watch": "node .devenv/tools/gh/run/watch.mjs",
+    "gf:release:backmerge": "node .devenv/tools/git-flow/release/backmerge.mjs",
     "gh:project:status": "node .devenv/tools/gh/project/status.mjs",
+    "gh:issue:create": "node .devenv/tools/gh/issue/create.mjs",
+    "gh:issue:preview": "node .devenv/tools/gh/issue/preview.mjs",
+    "gh:release:status": "node .devenv/tools/gh/release/status.mjs",
+    "gh:run:logs": "node .devenv/tools/gh/run/logs.mjs",
+    "gh:run:rerun": "node .devenv/tools/gh/run/rerun.mjs",
+    "gh:tls:check": "node .devenv/tools/gh/tls/check.mjs",
+    "gh:cli:upgrade": "node .devenv/tools/gh/cli/upgrade.mjs",
     "gf:feature:start": "node .devenv/tools/git-flow/feature/start.mjs",
     "gf:feature:publish": "node .devenv/tools/git-flow/feature/publish.mjs",
     "gf:feature:finish": "node .devenv/tools/git-flow/feature/finish.mjs",
@@ -132,7 +158,14 @@
     "migrate:up": "node .devenv/deps/hardhat/migrate.mjs up",
     "migrate:propose": "node .devenv/deps/hardhat/migrate.mjs propose",
     "migrate:record": "node .devenv/deps/hardhat/migrate.mjs record",
+    "contracts:deploy": "node .devenv/deps/hardhat/migrate.mjs propose",
+    "contracts:proposal:sign": "node .devenv/tools/contracts/proposal.mjs sign",
+    "contracts:proposal:broadcast": "node .devenv/tools/contracts/proposal.mjs broadcast",
+    "contracts:energy": "node .devenv/tools/contracts/energy.mjs propose",
+    "contracts:energy:udawg-v1": "node .devenv/tools/contracts/energy.mjs propose UdawgV1 mainnet --signer creator",
+    "contracts:energy:estimate": "node .devenv/tools/contracts/energy.mjs estimate",
     "contracts:verify": "npm run hardhat:compile && node .devenv/tools/contracts/verify.mjs",
+    "contracts:verify:check": "node .devenv/tools/contracts/verify-check.mjs",
     "tron:node:start": "node .devenv/deps/tron/node.mjs start",
     "tron:node:stop": "node .devenv/deps/tron/node.mjs stop"
   },
@@ -150,7 +183,7 @@
     "@types/chai": "^4.3.20",
     "@types/mocha": "^10.0.10",
     "@types/node": "^26.6.5",
-    "@vitest/coverage-v8": "^5.0.3",
+    "@vitest/coverage-v8": "^5.1.2",
     "chai": "^4.5.0",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.8",
@@ -167,7 +200,7 @@
     "typedoc": "^0.28.20",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.71.1",
-    "vitest": "^5.0.3"
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "minimatch": "^11.0.1",
@@ -178,9 +211,8 @@
   "lint-staged": {
     "*.{ts,js,mjs,cjs,json,md,yml,yaml}": "prettier --config configs/.prettierrc.json --ignore-path configs/prettierignore --write",
     "*.ts": "eslint --config configs/eslint.config.js --fix",
-    "*.sol": "prettier --config configs/.prettierrc.json --plugin=prettier-plugin-solidity --write"
+    "*.sol": "prettier --config configs/.prettierrc.json --ignore-path configs/prettierignore --plugin=prettier-plugin-solidity --write"
   },
-  "private": true,
   "githubProject": {
     "owner": "UdawgOrg",
     "number": 1,

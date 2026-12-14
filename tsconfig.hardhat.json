@@ -11,8 +11,10 @@
   },
   "include": [
     "tests/hardhat/**/*.ts",
+    "tests/hardhat-v1/**/*.ts",
     "migrations/**/*.ts",
     "scripts/**/*.ts",
-    "types/typechain/**/*.ts"
+    "types/typechain/**/*.ts",
+    "types/typechain-v1/**/*.ts"
   ]
 }

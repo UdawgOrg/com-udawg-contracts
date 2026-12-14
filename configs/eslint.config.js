@@ -55,7 +55,11 @@ export default tseslint.config(
       "artifacts/**",
       "cache/**",
       "types/typechain/**",
+      "artifacts-v1/**",
+      "cache-v1/**",
+      "types/typechain-v1/**",
       "hardhat.config.cjs",
+      "hardhat.v1.config.cjs",
     ],
   },
 );

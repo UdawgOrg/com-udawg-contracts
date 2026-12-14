@@ -28,8 +28,11 @@ import { liveExecutor } from "./live-executor.js";
 import { amountOf, loadParams } from "./params.js";
 import { proposeExecutor } from "./propose-executor.js";
 import { isBase58 } from "./tron-address.js";
+import { parseSponsorship } from "../../src/energy/parse.js";
+import type { ContractName } from "../../src/types/contract-name.js";
 import type {
   Book,
+  DeployEnergy,
   Executor,
   LoadedMigration,
   MigrationContext,
@@ -57,6 +60,8 @@ export interface RunOptions {
   readonly root?: string;
   /** Params to use instead of migrations/params/<network>.json (tests). */
   readonly params?: NetworkParams;
+  /** JSON to use instead of energy/sponsorship.json (tests). */
+  readonly sponsorship?: unknown;
   readonly log?: (line: string) => void;
 }
 
@@ -179,6 +184,32 @@ export const pendingOf = (
 ): LoadedMigration[] =>
   catalog.slice(book.migrations.length).filter((entry) => to === undefined || entry.id <= to);
 
+/** The deploy energy settings energy/sponsorship.json gives each contract on a network (D15). */
+const deployEnergyOf = (
+  root: string,
+  network: MigrationNetwork,
+  override: unknown,
+): ((contract: string) => DeployEnergy) => {
+  if (network === "tre") {
+    return () => ({ deployer: null, consumeUserResourcePercent: 100, originEnergyLimit: null });
+  }
+  const json =
+    override ??
+    (JSON.parse(fs.readFileSync(path.join(root, "energy", "sponsorship.json"), "utf8")) as unknown);
+  const section = parseSponsorship(json)[network];
+  return (contract) => {
+    const setting = section?.contracts[contract as ContractName];
+    return {
+      deployer: section?.sponsorAccount ?? null,
+      consumeUserResourcePercent: setting?.consumeUserResourcePercent ?? 100,
+      originEnergyLimit:
+        setting === undefined || setting.originEnergyLimit === 0n
+          ? null
+          : setting.originEnergyLimit.toString(),
+    };
+  };
+};
+
 /** Runs every pending migration in order. */
 export const runMigrations = async (options: RunOptions): Promise<RunResult> => {
   const { network, hre } = options;
@@ -205,7 +236,7 @@ export const runMigrations = async (options: RunOptions): Promise<RunResult> => 
   const executor =
     mode === "live" && hre !== undefined
       ? liveExecutor(hre, options.substitutes)
-      : proposeExecutor(hre ?? null, steps);
+      : proposeExecutor(hre ?? null, steps, deployEnergyOf(root, network, options.sponsorship));
   if (mode === "live") book = await dropStaleLocalBook(book, executor, network, log);
   assertHistory(book, catalog);
 

@@ -15,10 +15,10 @@ authors:
     given-names: Astitv
     alias: astitvsingh
 license: Apache-2.0
-repository-code: "https://github.com/UdawgOrg/com-udawg-tpl-contracts"
-url: "https://github.com/UdawgOrg/com-udawg-tpl-contracts#readme"
+repository-code: "https://github.com/UdawgOrg/com-udawg-contracts"
+url: "https://github.com/UdawgOrg/com-udawg-contracts#readme"
 keywords:
   - typescript
   - library
-  - blueprint
-  - github-template
+  - tron
+  - smart-contracts

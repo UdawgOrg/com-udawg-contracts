@@ -103,6 +103,17 @@ export interface DeployStep {
   readonly bytecodeSha256: string;
   readonly args: readonly string[];
   readonly callValueSun: string;
+  /** Energy settings the CreateSmartContract carries, from energy/sponsorship.json (D15). */
+  readonly energy: DeployEnergy;
+}
+
+/** Who deploys a contract and what share of energy its callers pay. */
+export interface DeployEnergy {
+  /** The sponsor account that deploys and owns the energy settings, or null until decided. */
+  readonly deployer: string | null;
+  readonly consumeUserResourcePercent: number;
+  /** Decimal string, or null while no cap is set (only 100% allows that). */
+  readonly originEnergyLimit: string | null;
 }
 
 /** One unsigned call in a proposal. */

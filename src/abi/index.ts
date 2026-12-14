@@ -15,3 +15,4 @@ export { tronStakeV2Abi } from "./tronStakeV2Abi.js";
 export { udawgV1Abi } from "./udawgV1Abi.js";
 export { udawgV2Abi } from "./udawgV2Abi.js";
 export { deployments } from "./deployments.js";
+export { sponsorship } from "./sponsorship.js";
