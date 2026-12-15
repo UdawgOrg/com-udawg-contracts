@@ -26,7 +26,10 @@
  * @module contracts-proposal
  */
 
+import { loadEnv } from "../../lib/load-env.mjs";
 import { forwardedArgs, logError, runTool } from "../../lib/tool-lib.mjs";
+
+loadEnv();
 
 const command = process.argv[2] ?? "";
 if (command !== "sign" && command !== "broadcast") {

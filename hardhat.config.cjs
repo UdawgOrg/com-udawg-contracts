@@ -15,6 +15,10 @@
  * local node runs as the udawg-tre container, so a node started
  * with `npm run tron:node:start` is reused by the tests.
  *
+ * It loads `.envs/` first (see `.envs/.env.sample`): TRE_URL,
+ * TRE_IMAGE and TRE_PRIVATE_KEY apply to the local node only, and
+ * TRE_PRIVATE_KEY stays empty in every sample.
+ *
  * HOW TO RUN:
  *   npm run hardhat:compile
  *   npm run hardhat:test
@@ -25,6 +29,10 @@
  * Author: Astitv Singh <https://github.com/astitvsingh>
  * SPDX-License-Identifier: Apache-2.0
  * ============================================================== */
+
+// 📥 Load .envs/ first (Node's built-in process.loadEnvFile, no dotenv).
+// A value already set in the shell wins. Empty values fall back below.
+require("./.devenv/lib/load-env.mjs").loadEnv();
 
 require("@nomicfoundation/hardhat-ethers");
 require("@nomicfoundation/hardhat-chai-matchers");
@@ -47,16 +55,17 @@ module.exports = {
   },
   tre: {
     autoStart: true,
-    image: process.env.TRE_IMAGE ?? "tronbox/tre:dev",
+    image: process.env.TRE_IMAGE || "tronbox/tre:dev",
     containerName: "udawg-tre",
     compiler: { target: "tron", exclude: ["contracts/udawg-v1/**"] },
   },
   defaultNetwork: "tre",
   networks: {
     tre: {
-      url: process.env.TRE_URL ?? "http://127.0.0.1:9090/jsonrpc",
+      url: process.env.TRE_URL || "http://127.0.0.1:9090/jsonrpc",
       tron: true,
-      accounts: [process.env.TRE_PRIVATE_KEY ?? TRE_DEV_KEY],
+      // TRE only. Nile and mainnet deploy through the timelocked multisig proposal.
+      accounts: [process.env.TRE_PRIVATE_KEY || TRE_DEV_KEY],
     },
   },
   paths: {

@@ -7,9 +7,10 @@
  * generated from the artifacts, then keeps the blueprint order and
  * ends with the contract tests on a local TRON node and the pack
  * smoke test: `hardhat:compile`, `abi:generate`, `tsc:typecheck`,
- * `prettier:check`, `eslint:lint`, `layout:check`, `vitest:run`,
- * `tsc:build`, `hardhat:test`, `npm:pack:smoke`. Stops at the
- * first failure. Docker must be running for `hardhat:test`.
+ * `prettier:check`, `eslint:lint`, `layout:check`, `env:check`,
+ * `vitest:run`, `tsc:build`, `hardhat:test`, `npm:pack:smoke`.
+ * Stops at the first failure. Docker must be running for
+ * `hardhat:test`.
  *
  * HOW TO RUN:
  *   npm run check
@@ -48,6 +49,7 @@ const steps = [
   "prettier:check",
   "eslint:lint",
   "layout:check",
+  "env:check",
   "vitest:run",
   "tsc:build",
   "hardhat:test",

@@ -4,7 +4,8 @@
  * 🐶 Prepare lifecycle
  * ---------------------------------------------------------------
  * npm lifecycle hook after install (`prepare`). Wires Husky hooks,
- * then runs idempotent git / node / gh / npm / git-flow setups.
+ * then runs idempotent git / node / gh / npm / git-flow setups,
+ * and creates missing `.envs/` files from their samples.
  * Does not run `npm clean-install` or the CI `check` gate — use
  * `npm run setup` for a full post-clone bootstrap.
  *
@@ -25,7 +26,8 @@
  * Runs the npm prepare sequence for this repository.
  *
  * Order: husky → git setup → node setup → gh setup → npm setup →
- * git-flow setup. Each step logs with boxed banners from tool-lib.
+ * git-flow setup → typedoc patch → env:init. Each step logs with
+ * boxed banners from tool-lib.
  *
  * @module prepare
  *
@@ -88,6 +90,10 @@ export function runPrepare() {
     logError(error instanceof Error ? error.message : String(error));
     return 1;
   }
+
+  // Non-fatal: env:init never fails an install and never overwrites.
+  logGo("env:init");
+  runNpmScript("env:init", ["--quiet"]);
 
   boxDone("prepare");
   return 0;

@@ -73,6 +73,8 @@
     "eslint:lint": "node .devenv/deps/eslint/lint.mjs",
     "eslint:fix": "node .devenv/deps/eslint/fix.mjs",
     "layout:check": "node .devenv/deps/layout/check.mjs",
+    "env:init": "node .devenv/tools/env/init.mjs",
+    "env:check": "node .devenv/tools/env/check.mjs",
     "vitest": "node .devenv/deps/vitest/watch.mjs",
     "vitest:run": "node .devenv/deps/vitest/run.mjs",
     "vitest:coverage": "node .devenv/deps/vitest/coverage.mjs",
