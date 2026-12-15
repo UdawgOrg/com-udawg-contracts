@@ -31,7 +31,10 @@
  * @module hardhat-migrate
  */
 
+import { loadEnv } from "../../lib/load-env.mjs";
 import { logError, runTool } from "../../lib/tool-lib.mjs";
+
+loadEnv();
 
 const COMMANDS = ["status", "up", "propose", "record"];
 const command = process.argv[2] ?? "";
@@ -53,7 +56,7 @@ for (let index = 0; index < rest.length; index += 1) {
 }
 
 if (command === "up" && network === "tre") {
-  const url = process.env.TRE_URL ?? "http://127.0.0.1:9090/jsonrpc";
+  const url = process.env.TRE_URL || "http://127.0.0.1:9090/jsonrpc";
   const reachable = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

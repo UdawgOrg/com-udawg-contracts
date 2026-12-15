@@ -39,6 +39,7 @@ import {
   repoRoot,
   sleep,
 } from "../../lib/tool-lib.mjs";
+import { loadEnv } from "../../lib/load-env.mjs";
 import { networkArg, writeStableJson } from "./lib.mjs";
 
 /** Tronscan's contract API per network. */
@@ -118,6 +119,7 @@ async function fetchWithBackoff(url) {
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
+  loadEnv();
   const network = networkArg();
   boxBanner(`✅ contracts:verify:check — ${network}`);
   const book = JSON.parse(

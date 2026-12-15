@@ -59,6 +59,7 @@ Read `manuals/TOKEN-AND-CONTRACTS.md` §1 (v1) and §6 to §9 (v2 draft) in `com
   - [🔒 3. Security Boundaries](#-3-security-boundaries)
   - [🚚 4. Migrations](#-4-migrations)
   - [🐳 5. Local Node in Docker Desktop](#-5-local-node-in-docker-desktop)
+    - [🔐 5.1 Env Files](#-51-env-files)
   - [📦 6. Package](#-6-package)
     - [⚡ 6.1 Energy Sponsorship (D15)](#-61-energy-sponsorship-d15)
   - [🧭 7. Scripts](#-7-scripts)
@@ -351,6 +352,20 @@ flowchart LR
 
 The node runs as the `udawg-tre` container, so I can watch its logs in Docker Desktop. `hardhat:test`, `migrate:up` and `check` reuse it while it is up; without it, `hardhat:test` starts its own node and removes it after the run. The runner notices a reset node (its local book no longer matches the chain) and starts again from migration 001.
 
+### 🔐 5.1 Env Files
+
+I run `npm run setup`, then `npm run tron:node:start` and `npm run hardhat:test`. Env files live in `.envs/`: `npm run setup` (through `prepare`) creates the real files from the committed `*.sample` files, and `npm run env:check` (part of `npm run check`) keeps them documented and secret-free. `hardhat.config.cjs` and the `.devenv` scripts load them with Node's built-in `process.loadEnvFile`; a value already set in the shell wins. See `com-udawg-infra` `manuals/LOCAL-DEV-GUIDE.md` §3.
+
+| Variable                            | What it does                                                             |
+| :---------------------------------- | :----------------------------------------------------------------------- |
+| `TRE_URL`, `TRE_IMAGE`              | The local TRE node: JSON-RPC URL and Docker image.                       |
+| `TRE_PRIVATE_KEY`                   | Empty in every sample. TRE only; empty means the well-known TRE dev key. |
+| `TRON_NILE_URL`, `TRON_MAINNET_URL` | TronGrid full hosts for the energy and proposal scripts.                 |
+| `TRON_PRO_API_KEY`                  | Optional TronGrid rate-limit key, set only in `.envs/.env.local`.        |
+| `NPM_DIST_TAG`                      | Optional dist-tag override for `npm:release`.                            |
+
+No sample ever holds a private key or mnemonic: contracts deploy to nile and mainnet only through the timelocked multisig proposal, and keys never live in a file on a server.
+
 ## 📦 6. Package
 
 ```mermaid
@@ -472,7 +487,7 @@ mindmap
 | Script                                                                                  | What it does                                                                                                              |
 | :-------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------ |
 | `npm run setup`                                                                         | `npm clean-install`, hooks and Git Flow.                                                                                  |
-| `npm run check`                                                                         | The full gate, same as CI: compile, ABIs, typecheck, format, lint, layout, unit, build, contract tests, pack.             |
+| `npm run check`                                                                         | The full gate, same as CI: compile, ABIs, typecheck, format, lint, layout, env, unit, build, contract tests, pack.        |
 | `npm run hardhat:compile`                                                               | tron-solc 0.8.26, optimizer 200, Cancun, `viaIR`, plus typechain typings.                                                 |
 | `npm run hardhat:test`                                                                  | Contract tests on a local TRON node (TRE) in Docker.                                                                      |
 | `npm run abi:generate`                                                                  | Writes `src/abi/` from the artifacts and `deployments/*.json`.                                                            |
@@ -495,21 +510,21 @@ Docker must be running for `hardhat:test`, `migrate:up` and `check`. When `udawg
 
 ## ✅ 8. Quality Gate
 
-`npm run check` runs the same ten steps as CI, in this order, and stops at the first failure.
+`npm run check` runs the same eleven steps as CI, in this order, and stops at the first failure.
 
 ```mermaid
 %%{init: {"theme": "base"}}%%
 flowchart LR
   s1["1 🧱 hardhat:compile"] --> s2["2 📜 abi:generate"] --> s3["3 🔎 tsc:typecheck"] --> s4["4 🎨 prettier:check"] --> s5["5 🧹 eslint:lint"]
-  s5 --> s6["6 📐 layout:check"] --> s7["7 🧪 vitest:run"] --> s8["8 🏗️ tsc:build"] --> s9["9 ⛓️ hardhat:test"] --> s10["10 📦 npm:pack:smoke"]
+  s5 --> s6["6 📐 layout:check"] --> s7["7 🔐 env:check"] --> s8["8 🧪 vitest:run"] --> s9["9 🏗️ tsc:build"] --> s10["10 ⛓️ hardhat:test"] --> s11["11 📦 npm:pack:smoke"]
   classDef purple fill:#6d28d9,stroke:#4c1d95,color:#ffffff
   classDef sky fill:#38bdf8,stroke:#0369a1,color:#0c1a2b
   classDef amber fill:#f59e0b,stroke:#b45309,color:#1c1917
   classDef green fill:#22c55e,stroke:#15803d,color:#052e16
   class s1,s2 purple
-  class s3,s4,s5,s6 sky
-  class s7,s8 amber
-  class s9,s10 green
+  class s3,s4,s5,s6,s7 sky
+  class s8,s9 amber
+  class s10,s11 green
 ```
 
 ## 🚀 9. Release Flow

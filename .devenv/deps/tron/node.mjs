@@ -27,9 +27,12 @@
  */
 
 import { spawnSync } from "node:child_process";
+import { loadEnv } from "../../lib/load-env.mjs";
 import { boxBanner, boxDone, logError, logOk, sleep } from "../../lib/tool-lib.mjs";
 
-const IMAGE = process.env.TRE_IMAGE ?? "tronbox/tre:dev";
+loadEnv();
+
+const IMAGE = process.env.TRE_IMAGE || "tronbox/tre:dev";
 const NAME = "udawg-tre";
 const URL = "http://127.0.0.1:9090";
 const action = process.argv[2];

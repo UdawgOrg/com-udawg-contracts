@@ -28,7 +28,10 @@
  * @module contracts-energy
  */
 
+import { loadEnv } from "../../lib/load-env.mjs";
 import { forwardedArgs, logError, runTool } from "../../lib/tool-lib.mjs";
+
+loadEnv();
 
 const [command = "", ...rest] = forwardedArgs();
 if (command !== "propose" && command !== "estimate") {
