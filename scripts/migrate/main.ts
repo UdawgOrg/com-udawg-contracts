@@ -7,10 +7,10 @@
  * `hardhat run` would.
  *
  * HOW TO RUN:
- *   npm run migrate:status  -- tre|nile|mainnet
+ *   npm run migrate:status  -- tre|shasta|mainnet
  *   npm run migrate:up      -- tre [--to 004]
- *   npm run migrate:propose -- nile|mainnet [--to 003]
- *   npm run migrate:record  -- nile|mainnet 001 UdawgV2=T...
+ *   npm run migrate:propose -- shasta|mainnet [--to 003]
+ *   npm run migrate:record  -- shasta|mainnet 001 UdawgV2=T...
  *
  * ---------------------------------------------------------------
  * Copyright 2026 Astitv Singh <https://github.com/astitvsingh>.

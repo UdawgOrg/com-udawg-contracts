@@ -10,4 +10,4 @@
  * ============================================================== */
 
 /** A network in deployments/. */
-export type Network = "mainnet" | "nile";
+export type Network = "mainnet" | "shasta";

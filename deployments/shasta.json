@@ -1,8 +1,8 @@
 {
-  "network": "nile",
-  "chainId": "0xcd8690dc",
+  "network": "shasta",
+  "chainId": "0x94a9059e",
   "contracts": {
-    "UdawgV1": null,
+    "UdawgV1": "TBLUAJ22D6TagPUXjqi5UmqEYx9RdfkiAX",
     "UdawgV2": null,
     "TronStakeV2": null,
     "TRC20Stakeable": null

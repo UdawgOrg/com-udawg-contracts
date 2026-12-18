@@ -13,7 +13,7 @@
  * ============================================================== */
 
 /** Where a migration runs. tre is the local node in Docker. */
-export type MigrationNetwork = "tre" | "nile" | "mainnet";
+export type MigrationNetwork = "tre" | "shasta" | "mainnet";
 
 /**
  * live sends transactions from a local key (tre only).

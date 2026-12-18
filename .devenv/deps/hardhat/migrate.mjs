@@ -11,13 +11,13 @@
  *
  * migrate:up on tre needs the local node: start it with
  * `npm run tron:node:start` and watch it in Docker Desktop as
- * udawg-tre.
+ * com-udawg-tre.
  *
  * HOW TO RUN:
- *   npm run migrate:status  -- tre|nile|mainnet
+ *   npm run migrate:status  -- tre|shasta|mainnet
  *   npm run migrate:up      -- tre [--to 004]
- *   npm run migrate:propose -- nile|mainnet [--to 003]
- *   npm run migrate:record  -- nile|mainnet 001 UdawgV2=T...
+ *   npm run migrate:propose -- shasta|mainnet [--to 003]
+ *   npm run migrate:record  -- shasta|mainnet 001 UdawgV2=T...
  *
  * ---------------------------------------------------------------
  * Copyright 2026 Astitv Singh <https://github.com/astitvsingh>.
@@ -31,7 +31,10 @@
  * @module hardhat-migrate
  */
 
+import { loadEnv } from "../../lib/load-env.mjs";
 import { logError, runTool } from "../../lib/tool-lib.mjs";
+
+loadEnv();
 
 const COMMANDS = ["status", "up", "propose", "record"];
 const command = process.argv[2] ?? "";
@@ -53,7 +56,7 @@ for (let index = 0; index < rest.length; index += 1) {
 }
 
 if (command === "up" && network === "tre") {
-  const url = process.env.TRE_URL ?? "http://127.0.0.1:9090/jsonrpc";
+  const url = process.env.TRE_URL || "http://127.0.0.1:8090/jsonrpc";
   const reachable = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

@@ -5,7 +5,7 @@
  * The 0.1% tax applies to the opening mint too (D17). §7 step 5.
  *
  * Applied migrations are history: never edit this file after it
- * ran on nile or mainnet. Add a new numbered migration instead.
+ * ran on shasta or mainnet. Add a new numbered migration instead.
  *
  * ---------------------------------------------------------------
  * Copyright 2026 Astitv Singh <https://github.com/astitvsingh>.

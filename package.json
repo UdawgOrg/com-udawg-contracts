@@ -1,7 +1,7 @@
 {
   "name": "@udawgorg/contracts",
   "description": "UpDawg TRON contracts: every suite (UdawgV2, TronStakeV2, TRC20Stakeable, and the ones after) for tron-solc 0.8.26, deployed in order by numbered migrations, plus the @udawgorg/contracts package (typed ABIs, address book, bigint reads, unsigned transaction builders)",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "Astitv Singh",
     "url": "https://github.com/astitvsingh"
@@ -73,6 +73,8 @@
     "eslint:lint": "node .devenv/deps/eslint/lint.mjs",
     "eslint:fix": "node .devenv/deps/eslint/fix.mjs",
     "layout:check": "node .devenv/deps/layout/check.mjs",
+    "env:init": "node .devenv/tools/env/init.mjs",
+    "env:check": "node .devenv/tools/env/check.mjs",
     "vitest": "node .devenv/deps/vitest/watch.mjs",
     "vitest:run": "node .devenv/deps/vitest/run.mjs",
     "vitest:coverage": "node .devenv/deps/vitest/coverage.mjs",
@@ -167,7 +169,9 @@
     "contracts:verify": "npm run hardhat:compile && node .devenv/tools/contracts/verify.mjs",
     "contracts:verify:check": "node .devenv/tools/contracts/verify-check.mjs",
     "tron:node:start": "node .devenv/deps/tron/node.mjs start",
-    "tron:node:stop": "node .devenv/deps/tron/node.mjs stop"
+    "tron:node:stop": "node .devenv/deps/tron/node.mjs stop",
+    "tron:local:fund": "node .devenv/tools/tron/local/fund.mjs",
+    "tron:local:udawg-v1": "node .devenv/tools/tron/local/udawg-v1.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
@@ -182,7 +186,7 @@
     "@typechain/hardhat": "^9.1.0",
     "@types/chai": "^4.3.20",
     "@types/mocha": "^10.0.10",
-    "@types/node": "^26.6.5",
+    "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
     "chai": "^4.5.0",
     "eslint": "^10.16.0",
@@ -191,7 +195,7 @@
     "ethers": "^6.17.0",
     "hardhat": "^2.30.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.3",
+    "lint-staged": "^17.7.0",
     "prettier": "^3.10.2",
     "prettier-plugin-solidity": "^2.5.0",
     "tronweb": "^6.5.2",
@@ -199,7 +203,7 @@
     "typechain": "^8.3.2",
     "typedoc": "^0.28.20",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.71.1",
+    "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2"
   },
   "overrides": {

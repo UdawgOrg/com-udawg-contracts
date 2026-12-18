@@ -4,7 +4,7 @@
  * Deploys the UDAWG staking locker over UdawgV2. §7 step 2.
  *
  * Applied migrations are history: never edit this file after it
- * ran on nile or mainnet. Add a new numbered migration instead.
+ * ran on shasta or mainnet. Add a new numbered migration instead.
  *
  * ---------------------------------------------------------------
  * Copyright 2026 Astitv Singh <https://github.com/astitvsingh>.

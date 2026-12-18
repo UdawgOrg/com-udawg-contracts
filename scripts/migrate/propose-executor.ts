@@ -69,7 +69,7 @@ export const proposeExecutor = (
   account(name, spec) {
     if (!isBase58(spec)) {
       return Promise.reject(
-        new Error(`params account "${name}" must be a base58 address on nile and mainnet`),
+        new Error(`params account "${name}" must be a base58 address on shasta and mainnet`),
       );
     }
     return Promise.resolve(spec);

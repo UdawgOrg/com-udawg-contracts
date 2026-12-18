@@ -41,7 +41,7 @@ export const sponsorship = {
       },
     },
   },
-  nile: {
+  shasta: {
     sponsorAccount: null,
     dailyBudgetEnergy: "0",
     contracts: {

@@ -11,7 +11,7 @@
  *
  * HOW TO RUN:
  *   npm run contracts:verify:check -- mainnet
- *   npm run contracts:verify:check -- nile
+ *   npm run contracts:verify:check -- shasta
  *   TRON_PRO_API_KEY=... npm run contracts:verify:check -- mainnet
  *
  * ---------------------------------------------------------------
@@ -39,12 +39,13 @@ import {
   repoRoot,
   sleep,
 } from "../../lib/tool-lib.mjs";
+import { loadEnv } from "../../lib/load-env.mjs";
 import { networkArg, writeStableJson } from "./lib.mjs";
 
 /** Tronscan's contract API per network. */
 export const TRONSCAN_API = {
   mainnet: "https://apilist.tronscanapi.com/api/contract",
-  nile: "https://nileapi.tronscan.org/api/contract",
+  shasta: "https://shastapi.tronscan.org/api/contract",
 };
 
 /** Tronscan's `verify_status` for a contract whose source is verified. */
@@ -53,7 +54,7 @@ export const VERIFIED_STATUS = 2;
 /**
  * The Tronscan contract API URL for an address.
  *
- * @param {string} network - `nile` or `mainnet`.
+ * @param {string} network - `shasta` or `mainnet`.
  * @param {string} address - Base58 contract address.
  * @returns {string} The request URL.
  */
@@ -118,6 +119,7 @@ async function fetchWithBackoff(url) {
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
+  loadEnv();
   const network = networkArg();
   boxBanner(`✅ contracts:verify:check — ${network}`);
   const book = JSON.parse(

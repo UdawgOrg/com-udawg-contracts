@@ -11,9 +11,9 @@
  * passes through this script. Runs scripts/proposal/main.ts.
  *
  * HOW TO RUN:
- *   npm run contracts:proposal:sign -- nile proposals/nile/001-udawg-v2-token.json --from T...
+ *   npm run contracts:proposal:sign -- shasta proposals/shasta/001-udawg-v2-token.json --from T...
  *   npm run contracts:proposal:sign -- mainnet <file> --permission-id 2
- *   npm run contracts:proposal:broadcast -- nile proposals/nile/001-udawg-v2-token.json
+ *   npm run contracts:proposal:broadcast -- shasta proposals/shasta/001-udawg-v2-token.json
  *
  * ---------------------------------------------------------------
  * Copyright 2026 Astitv Singh <https://github.com/astitvsingh>.
@@ -26,7 +26,10 @@
  * @module contracts-proposal
  */
 
+import { loadEnv } from "../../lib/load-env.mjs";
 import { forwardedArgs, logError, runTool } from "../../lib/tool-lib.mjs";
+
+loadEnv();
 
 const command = process.argv[2] ?? "";
 if (command !== "sign" && command !== "broadcast") {

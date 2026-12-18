@@ -12,7 +12,7 @@
  * arguments from the executed migration proposal.
  *
  * HOW TO RUN:
- *   npm run contracts:verify -- nile
+ *   npm run contracts:verify -- shasta
  *   npm run contracts:verify -- mainnet
  *
  * ---------------------------------------------------------------

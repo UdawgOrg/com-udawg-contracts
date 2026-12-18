@@ -12,8 +12,12 @@
  *
  * Sources live in one folder per suite (contracts/<suite>/), and
  * the numbered files in migrations/ deploy them in order. The
- * local node runs as the udawg-tre container, so a node started
+ * local node runs as the com-udawg-tre container, so a node started
  * with `npm run tron:node:start` is reused by the tests.
+ *
+ * It loads `.envs/` first (see `.envs/.env.sample`): TRE_URL,
+ * TRE_IMAGE and TRE_PRIVATE_KEY apply to the local node only, and
+ * TRE_PRIVATE_KEY stays empty in every sample.
  *
  * HOW TO RUN:
  *   npm run hardhat:compile
@@ -26,12 +30,16 @@
  * SPDX-License-Identifier: Apache-2.0
  * ============================================================== */
 
+// 📥 Load .envs/ first (Node's built-in process.loadEnvFile, no dotenv).
+// A value already set in the shell wins. Empty values fall back below.
+require("./.devenv/lib/load-env.mjs").loadEnv();
+
 require("@nomicfoundation/hardhat-ethers");
 require("@nomicfoundation/hardhat-chai-matchers");
 require("@openzeppelin/hardhat-tron");
 require("@typechain/hardhat");
 
-/** Well-known TRE dev key. Local node only: never fund it on Nile or mainnet. */
+/** Well-known TRE dev key. Local node only: never fund it on Shasta or mainnet. */
 const TRE_DEV_KEY = "0xdd23ca549a97cb330b011aebb674730df8b14acaee42d211ab45692699ab8ba5";
 
 /** @type {import("hardhat/config").HardhatUserConfig} */
@@ -47,16 +55,19 @@ module.exports = {
   },
   tre: {
     autoStart: true,
-    image: process.env.TRE_IMAGE ?? "tronbox/tre:dev",
-    containerName: "udawg-tre",
+    image: process.env.TRE_IMAGE || "tronbox/tre:dev",
+    containerName: "com-udawg-tre",
+    // Host port 8090 (ARCHITECTURE D23); the container always listens on 9090.
+    port: 8090,
     compiler: { target: "tron", exclude: ["contracts/udawg-v1/**"] },
   },
   defaultNetwork: "tre",
   networks: {
     tre: {
-      url: process.env.TRE_URL ?? "http://127.0.0.1:9090/jsonrpc",
+      url: process.env.TRE_URL || "http://127.0.0.1:8090/jsonrpc",
       tron: true,
-      accounts: [process.env.TRE_PRIVATE_KEY ?? TRE_DEV_KEY],
+      // TRE only. Shasta and mainnet deploy through the timelocked multisig proposal.
+      accounts: [process.env.TRE_PRIVATE_KEY || TRE_DEV_KEY],
     },
   },
   paths: {

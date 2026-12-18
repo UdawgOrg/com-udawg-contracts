@@ -189,8 +189,8 @@ describe("signatures", () => {
 
 describe("broadcast", () => {
   const proposal = (): ProposalFile => ({
-    network: "nile",
-    chainId: "0xcd8690dc",
+    network: "shasta",
+    chainId: "0x94a9059e",
     migration: { id: "001", name: "udawg-v2-token" },
     steps: [deployStep, { kind: "call", address: FROM, signature: "batch()", args: [] }],
     signing: {

@@ -8,7 +8,7 @@
  *   live (tre):            sends each step, then records the
  *                          migration before starting the next one,
  *                          so a failed run resumes where it stopped.
- *   propose (nile/mainnet): writes proposals/<network>/NNN-name.json
+ *   propose (shasta/mainnet): writes proposals/<network>/NNN-name.json
  *                          with the unsigned steps. Nothing is
  *                          recorded until migrate:record runs after
  *                          the multisig has executed them.
@@ -298,7 +298,7 @@ export interface RecordOptions {
 }
 
 /**
- * Marks the next pending migration as applied on nile or mainnet,
+ * Marks the next pending migration as applied on shasta or mainnet,
  * after the multisig executed its proposal. The addresses must be
  * exactly the contracts that migration deploys.
  */

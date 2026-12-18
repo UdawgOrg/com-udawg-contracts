@@ -103,6 +103,12 @@ lib-cov
 # ✅ !.env.example: allow a committed sample env file
 !.env.example
 
+# 🔐 .envs/*: real env files, created by npm run env:init (never committed)
+.envs/*
+
+# ✅ !.envs/*.sample: the committed, documented samples
+!.envs/*.sample
+
 # 📝 *.log: npm, Yarn, pnpm, and Lerna logs
 *.log
 

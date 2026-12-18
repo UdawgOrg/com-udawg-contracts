@@ -4,7 +4,7 @@
  * The numbered files in migrations/ and the runner: strict file
  * order, live runs on tre that record each step and resume, the
  * refusal to go on after an applied file was edited, the
- * deterministic multisig proposals for nile and mainnet, and
+ * deterministic multisig proposals for shasta and mainnet, and
  * migrate:record.
  *
  * HOW TO RUN:
@@ -82,8 +82,8 @@ describe("Migrations", () => {
       expect(params.amounts.openingTrxSun).to.equal(OPENING_TRX.toString());
     });
 
-    it("leaves nile and mainnet params undecided until they are set on purpose", () => {
-      for (const network of ["nile", "mainnet"] as const) {
+    it("leaves shasta and mainnet params undecided until they are set on purpose", () => {
+      for (const network of ["shasta", "mainnet"] as const) {
         const params = loadParams(ROOT, network);
         expect(params.accounts.timelock).to.equal(null);
       }
@@ -181,7 +181,7 @@ describe("Migrations", () => {
       expect(result.ran).to.deep.equal(["001"]);
     });
 
-    it("never runs live against nile or mainnet", async () => {
+    it("never runs live against shasta or mainnet", async () => {
       let message = "";
       await runMigrations({ network: "mainnet", mode: "live", hre, bookFile: null }).catch(
         (error: unknown) => {

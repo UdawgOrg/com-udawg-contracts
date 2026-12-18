@@ -22,7 +22,7 @@ Use **`npm clean-install`** for lockfile installs (same command as the old `npm 
   - [✨ How do I finish a feature or bugfix?](#-how-do-i-finish-a-feature-or-bugfix)
   - [📦 How do I cut a release?](#-how-do-i-cut-a-release)
   - [🧱 How do I add a contract and its migration?](#-how-do-i-add-a-contract-and-its-migration)
-  - [🔐 How do I deploy to Nile or mainnet?](#-how-do-i-deploy-to-nile-or-mainnet)
+  - [🔐 How do I deploy to Shasta or mainnet?](#-how-do-i-deploy-to-shasta-or-mainnet)
   - [🚑 How do I finish a hotfix?](#-how-do-i-finish-a-hotfix)
   - [🛟 When do I use a support branch?](#-when-do-i-use-a-support-branch)
   - [📝 What is `changeset:add` vs `CHANGELOG.md`?](#-what-is-changesetadd-vs-changelogmd)
@@ -65,7 +65,7 @@ npm -v
 
 Node must match `.nvmrc` (this repo uses Node 26).
 
-Install Docker Desktop and keep it running. The contract tests, `migrate:up` and `npm run check` use the `udawg-tre` TRON node in Docker (`npm run tron:node:start`).
+Install Docker Desktop and keep it running. The contract tests, `migrate:up` and `npm run check` use the `com-udawg-tre` TRON node in Docker (`npm run tron:node:start`).
 
 ```bash
 git flow version
@@ -558,7 +558,7 @@ flowchart LR
 ```
 
 1. Put the contract in `contracts/<suite>/` (a new suite gets a new folder; test harnesses go in `contracts/<suite>/mocks/`).
-2. Write the next numbered migration. Never renumber or edit one that already ran on Nile or mainnet.
+2. Write the next numbered migration. Never renumber or edit one that already ran on Shasta or mainnet.
 
 ```bash
 npm run migrate:new -- <suite>-<step>
@@ -578,7 +578,7 @@ npm run migrate:up -- tre
 5. Add tests under `tests/hardhat/` and run `npm run hardhat:test`. The tests deploy through the same migrations.
 6. Add a changeset with `npm run changeset:add`.
 
-## 🔐 How do I deploy to Nile or mainnet?
+## 🔐 How do I deploy to Shasta or mainnet?
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"actorBkg": "#6d28d9", "actorTextColor": "#ffffff", "actorBorder": "#4c1d95", "signalColor": "#0ea5e9", "signalTextColor": "#1e1b4b", "noteBkgColor": "#f59e0b", "noteTextColor": "#1c1917", "noteBorderColor": "#b45309"}}}%%

@@ -19,12 +19,12 @@ import { parseTronscanContract, tronscanUrl } from "../../.devenv/tools/contract
 const V1 = "TFLBD1LgA9aqeJqiiUnHAd9q3CUpqvop3k";
 
 describe("tronscanUrl", () => {
-  it("picks the mainnet and nile APIs", () => {
+  it("picks the mainnet and shasta APIs", () => {
     expect(tronscanUrl("mainnet", V1)).toBe(
       `https://apilist.tronscanapi.com/api/contract?contract=${V1}`,
     );
-    expect(tronscanUrl("nile", V1)).toBe(
-      `https://nileapi.tronscan.org/api/contract?contract=${V1}`,
+    expect(tronscanUrl("shasta", V1)).toBe(
+      `https://shastapi.tronscan.org/api/contract?contract=${V1}`,
     );
   });
 

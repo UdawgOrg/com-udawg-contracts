@@ -61,6 +61,20 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@vitest/coverage-v8"
         update-types: ["version-update:semver-major"]
+      # 📌 Hardhat 2 pin: Hardhat 3 is blocked until @openzeppelin/hardhat-tron
+      #    supports it (0.1.0 peers on hardhat ^2.22). Hardhat 2 gets security
+      #    fixes until Hegota or 2027-06-01. chai 5+ is ESM-only and needs
+      #    hardhat-chai-matchers 3, which needs Hardhat 3. I recheck monthly.
+      - dependency-name: hardhat
+        versions: [">=3"]
+      - dependency-name: "@nomicfoundation/hardhat-ethers"
+        versions: [">=4"]
+      - dependency-name: "@nomicfoundation/hardhat-chai-matchers"
+        versions: [">=3"]
+      - dependency-name: chai
+        versions: [">=5"]
+      - dependency-name: "@types/chai"
+        versions: [">=5"]
     # 🏷️ labels: replaces the default "dependencies" label and the ecosystem
     #    label "npm". Semver labels are not added; this repo has no major,
     #    minor, or patch labels. The name must already exist on the repository.

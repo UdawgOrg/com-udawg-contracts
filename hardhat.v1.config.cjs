@@ -8,7 +8,7 @@
  * in its own artifacts and cache folders, and hardhat.config.cjs
  * leaves that folder out of the 0.8.26 build.
  *
- * Both configs share the udawg-tre node, so v1 and v2 tests talk
+ * Both configs share the com-udawg-tre node, so v1 and v2 tests talk
  * to the same local chain.
  *
  * HOW TO RUN:

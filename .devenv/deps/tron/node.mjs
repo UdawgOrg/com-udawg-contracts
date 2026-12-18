@@ -3,7 +3,7 @@
 /** ==============================================================
  * ⛓️ Local TRON node
  * ---------------------------------------------------------------
- * Starts tronbox/tre in Docker as udawg-tre on 127.0.0.1:9090,
+ * Starts tronbox/tre in Docker as com-udawg-tre on 127.0.0.1:8090,
  * the same name and settings the Hardhat plugin uses, waits until
  * it answers, and mines one block past genesis (a deploy at block
  * 0 fails). Leave it running to watch migrate:up and
@@ -27,11 +27,14 @@
  */
 
 import { spawnSync } from "node:child_process";
+import { loadEnv } from "../../lib/load-env.mjs";
 import { boxBanner, boxDone, logError, logOk, sleep } from "../../lib/tool-lib.mjs";
 
-const IMAGE = process.env.TRE_IMAGE ?? "tronbox/tre:dev";
-const NAME = "udawg-tre";
-const URL = "http://127.0.0.1:9090";
+loadEnv();
+
+const IMAGE = process.env.TRE_IMAGE || "tronbox/tre:dev";
+const NAME = "com-udawg-tre";
+const URL = "http://127.0.0.1:8090";
 const action = process.argv[2];
 
 const rpc = async (route, method) => {
@@ -67,7 +70,7 @@ if (action === "stop") {
     JAVA_TOOL_OPTIONS:
       "-XX:+UseG1GC -XX:MaxGCPauseMillis=20 -Xmx2g -Xms512m -XX:+AlwaysPreTouch -XX:+TieredCompilation",
   };
-  const args = ["run", "-d", "--name", NAME, "-p", "127.0.0.1:9090:9090"];
+  const args = ["run", "-d", "--name", NAME, "-p", "127.0.0.1:8090:9090"];
   for (const [key, value] of Object.entries(env)) args.push("-e", `${key}=${value}`);
   args.push("--restart", "no", IMAGE);
   if (docker(args) !== 0) {
