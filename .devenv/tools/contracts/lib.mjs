@@ -61,7 +61,7 @@ export function deployableContracts() {
   );
 }
 
-export const NETWORKS = ["nile", "mainnet"];
+export const NETWORKS = ["shasta", "mainnet"];
 
 /** The four locked compiler settings (D17). */
 export const COMPILER = {
@@ -74,7 +74,7 @@ export const COMPILER = {
 /**
  * Reads and validates the network argument.
  *
- * @returns {string} `nile` or `mainnet`.
+ * @returns {string} `shasta` or `mainnet`.
  */
 export function networkArg() {
   const network = process.argv[2];

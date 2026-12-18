@@ -7,7 +7,7 @@
 
 This repo holds every UpDawg TRON contract and publishes `@udawgorg/contracts`. I made it from the GitHub template [`com-udawg-tpl-contracts`](https://github.com/UdawgOrg/com-udawg-tpl-contracts) (`npm run git:template:sync` brings later template changes in), which comes from [`itsaorg/ts-blueprint`](https://github.com/itsaorg/ts-blueprint) and keeps its `.devenv`, Husky, Changesets, Git Flow scripts and `npm run check`. It has two outputs from one repo:
 
-1. **Contracts.** Every UpDawg contract, current and future, lives here: one folder per suite under `contracts/`. The numbered files in `migrations/` deploy them in order, tronbox-style. On the local node they run live; on Nile and mainnet they become unsigned proposals that the timelocked multisig executes after the tests pass and the audit is done.
+1. **Contracts.** Every UpDawg contract, current and future, lives here: one folder per suite under `contracts/`. The numbered files in `migrations/` deploy them in order, tronbox-style. On the local node they run live; on Shasta and mainnet they become unsigned proposals that the timelocked multisig executes after the tests pass and the audit is done.
 2. **npm package.** The same repo publishes `@udawgorg/contracts`: typed ABIs, the per-network address book, `bigint` reads, and unsigned transaction builders. It holds no key and signs nothing.
 
 ```mermaid
@@ -16,8 +16,8 @@ flowchart LR
   repo["⛓️ com-udawg-contracts"]
   suite["🧱 contracts/&lt;suite&gt;"]
   mig["🚚 migrations/NNN-*.ts"]
-  tre["🐳 udawg-tre (local node)"]
-  msig["🔐 timelocked multisig (Nile, mainnet)"]
+  tre["🐳 com-udawg-tre (local node)"]
+  msig["🔐 timelocked multisig (Shasta, mainnet)"]
   pkg["📦 @udawgorg/contracts"]
   dapps["🌐 dapps"]
   repo --> suite --> mig
@@ -113,7 +113,7 @@ v1 has no migration: it is already live, and `deployments/mainnet.json` records 
 ### 🧱 1.2 UDAWG v2 (D17 locked, not deployed)
 
 > [!WARNING]
-> D17 locks the v2 design, but these contracts are not deployed. CONTRACTS-03 finishes their tests and CONTRACTS-02 audits them before the multisig proposal. Nothing here proposes v2 to Nile or mainnet while the params are `null`, no v2 contract has a pause function (D22, locked), and `EpochSettlement` stays unbuilt until D16 is locked.
+> D17 locks the v2 design, but these contracts are not deployed. CONTRACTS-03 finishes their tests and CONTRACTS-02 audits them before the multisig proposal. Nothing here proposes v2 to Shasta or mainnet while the params are `null`, no v2 contract has a pause function (D22, locked), and `EpochSettlement` stays unbuilt until D16 is locked.
 
 Three addresses carry v2. Each holds one asset and talks to the others through a small interface. Dependencies are constructor arguments, never hardcoded addresses.
 
@@ -180,7 +180,7 @@ flowchart LR
   class abi gen
 ```
 
-`npm run hardhat:test` runs `tests/hardhat/` under the first profile and `tests/hardhat-v1/` under the second, on the same `udawg-tre` node.
+`npm run hardhat:test` runs `tests/hardhat/` under the first profile and `tests/hardhat-v1/` under the second, on the same `com-udawg-tre` node.
 
 ## 💸 2. Money Flows
 
@@ -262,7 +262,7 @@ flowchart LR
 - The tax, liquid floor, `neverMintBps` (at least 10%), `bountyBps` (at most 2%), `bountyCapSun` and `rentBpsPerDay` change only through the timelock.
 - A reentrancy guard covers every function that moves TRX or tokens. `buy(minOut)` and `sell(amount, minTrxOut)` revert past the caller's limit. Custom errors name the failing check.
 - TRON lets anyone send plain TRX to any contract without running its code. On `TronStakeV2` that is a donation that only lifts the price. `TRC20Stakeable` has no payable function, so no call carrying TRX can succeed.
-- Nothing reaches Nile or mainnet from a single key.
+- Nothing reaches Shasta or mainnet from a single key.
 
 ## 🚚 4. Migrations
 
@@ -281,10 +281,10 @@ flowchart LR
   class m6 lilac
 ```
 
-| Network           | How migrations run                                                                                                                                                                               |
-| :---------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tre`             | Live, from the TRE dev key, on the `udawg-tre` container. Each migration is recorded in `deployments/tre.json` (git-ignored) before the next one starts.                                         |
-| `nile`, `mainnet` | `migrate:propose` writes `proposals/<network>/NNN-name.json` with unsigned steps and bytecode hashes. After the multisig executes one, `migrate:record` adds it to `deployments/<network>.json`. |
+| Network             | How migrations run                                                                                                                                                                               |
+| :------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tre`               | Live, from the TRE dev key, on the `com-udawg-tre` container. Each migration is recorded in `deployments/tre.json` (git-ignored) before the next one starts.                                     |
+| `shasta`, `mainnet` | `migrate:propose` writes `proposals/<network>/NNN-name.json` with unsigned steps and bytecode hashes. After the multisig executes one, `migrate:record` adds it to `deployments/<network>.json`. |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"actorBkg": "#0ea5e9", "actorTextColor": "#ffffff", "actorBorder": "#0369a1", "signalColor": "#6d28d9", "signalTextColor": "#1e1b4b", "noteBkgColor": "#f59e0b", "noteTextColor": "#1c1917", "noteBorderColor": "#b45309"}}}%%
@@ -304,10 +304,10 @@ sequenceDiagram
 
 I sign a proposal in the TronLink browser extension. No key ever reaches a script or this repo.
 
-1. `npm run contracts:proposal:sign -- nile proposals/nile/001-udawg-v2-token.json --from T...` builds the unsigned transactions once and stores them in the file under `signing`. `<Contract>` placeholders come from `deployments/<network>.json`. A deploy is refused when this build's bytecode sha256 differs from the proposal's. Each transaction gets 12 hours to collect signatures (`--expire-hours`, at most 23).
+1. `npm run contracts:proposal:sign -- shasta proposals/shasta/001-udawg-v2-token.json --from T...` builds the unsigned transactions once and stores them in the file under `signing`. `<Contract>` placeholders come from `deployments/<network>.json`. A deploy is refused when this build's bytecode sha256 differs from the proposal's. Each transaction gets 12 hours to collect signatures (`--expire-hours`, at most 23).
 2. The script prints a `127.0.0.1` link with a one-time token. I open it in the browser that has TronLink, check every step, and press **Sign in TronLink**. TronLink calls `multiSign` with the proposal's permission (`--permission-id`: 0 for the owner, 2 for an active multisig permission).
 3. Each signed transaction goes back to the script. The script stores it only if it has the same txID and raw data and keeps every earlier signature. Every other signer runs the same command on the committed file, and the signatures add up.
-4. `npm run contracts:proposal:broadcast -- nile <file>` checks each transaction's weight against the threshold, sends them in order, and waits for each receipt. For a migration proposal it then runs the same check as `migrate:record`, with the deployed addresses. It saves progress after each transaction, so a stopped run picks up where it left off.
+4. `npm run contracts:proposal:broadcast -- shasta <file>` checks each transaction's weight against the threshold, sends them in order, and waits for each receipt. For a migration proposal it then runs the same check as `migrate:record`, with the deployed addresses. It saves progress after each transaction, so a stopped run picks up where it left off.
 
 When the transactions expire before every signer is done, I run sign again with `--rebuild`, and everyone signs the new transactions.
 
@@ -335,7 +335,7 @@ To add a contract: put it in `contracts/<suite>/` (test harnesses in `contracts/
 ```mermaid
 %%{init: {"theme": "base"}}%%
 flowchart LR
-  start["▶️ npm run tron:node:start"] --> node["🐳 udawg-tre&lt;br/&gt;port 9090"]
+  start["▶️ npm run tron:node:start"] --> node["🐳 com-udawg-tre&lt;br/&gt;port 8090"]
   node --> up["🚚 migrate:up -- tre"]
   node --> test["🧪 hardhat:test"]
   node --> check["✅ check"]
@@ -350,7 +350,7 @@ flowchart LR
   class stop red
 ```
 
-The node runs as the `udawg-tre` container, so I can watch its logs in Docker Desktop. `hardhat:test`, `migrate:up` and `check` reuse it while it is up; without it, `hardhat:test` starts its own node and removes it after the run. The runner notices a reset node (its local book no longer matches the chain) and starts again from migration 001.
+The node runs as the `com-udawg-tre` container, so I can watch its logs in Docker Desktop. `hardhat:test`, `migrate:up` and `check` reuse it while it is up; without it, `hardhat:test` starts its own node and removes it after the run. The runner notices a reset node (its local book no longer matches the chain) and starts again from migration 001.
 
 ### 🔐 5.1 Env Files
 
@@ -364,7 +364,7 @@ I run `npm run setup`, then `npm run tron:node:start` and `npm run hardhat:test`
 | `TRON_PRO_API_KEY`                  | Optional TronGrid rate-limit key, set only in `.envs/.env.local`.        |
 | `NPM_DIST_TAG`                      | Optional dist-tag override for `npm:release`.                            |
 
-No sample ever holds a private key or mnemonic: contracts deploy to nile and mainnet only through the timelocked multisig proposal, and keys never live in a file on a server.
+No sample ever holds a private key or mnemonic: contracts deploy to shasta and mainnet only through the timelocked multisig proposal, and keys never live in a file on a server.
 
 ## 📦 6. Package
 
@@ -484,29 +484,31 @@ mindmap
       tron:node:stop
 ```
 
-| Script                                                                                  | What it does                                                                                                              |
-| :-------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------ |
-| `npm run setup`                                                                         | `npm clean-install`, hooks and Git Flow.                                                                                  |
-| `npm run check`                                                                         | The full gate, same as CI: compile, ABIs, typecheck, format, lint, layout, env, unit, build, contract tests, pack.        |
-| `npm run hardhat:compile`                                                               | tron-solc 0.8.26, optimizer 200, Cancun, `viaIR`, plus typechain typings.                                                 |
-| `npm run hardhat:test`                                                                  | Contract tests on a local TRON node (TRE) in Docker.                                                                      |
-| `npm run abi:generate`                                                                  | Writes `src/abi/` from the artifacts and `deployments/*.json`.                                                            |
-| `npm run migrate:status -- <network>`                                                   | Lists each migration as applied or pending on `tre`, `nile` or `mainnet`.                                                 |
-| `npm run migrate:up -- tre [--to NNN]`                                                  | Runs the pending migrations on the local node, in order.                                                                  |
-| `npm run migrate:propose -- <nile\|mainnet>`                                            | Writes the pending migrations as unsigned proposals. Same bytes every run.                                                |
-| `npm run migrate:record -- <network> NNN Name=T...`                                     | Records an executed proposal and the addresses it deployed.                                                               |
-| `npm run contracts:deploy -- <nile\|mainnet>`                                           | The same as `migrate:propose`: writes the pending migrations as unsigned proposals.                                       |
-| `npm run contracts:proposal:sign -- <network> <file> [--from T...] [--permission-id N]` | Builds the proposal's transactions once and serves a page on 127.0.0.1 where TronLink signs them.                         |
-| `npm run contracts:proposal:broadcast -- <network> <file>`                              | Sends the signed transactions once they reach the threshold, waits for receipts, and records the migration.               |
-| `npm run migrate:new -- <name>`                                                         | Writes the next numbered migration file.                                                                                  |
-| `npm run contracts:verify -- <nile\|mainnet>`                                           | Compiles, then writes the Tronscan bundle to `verification/<network>/<Contract>/`.                                        |
-| `npm run contracts:verify:check -- <nile\|mainnet>`                                     | Fails unless Tronscan shows every deployed contract as verified; writes `result.json` (mainnet needs `TRON_PRO_API_KEY`). |
-| `npm run contracts:energy -- <Contract> <network>`                                      | Writes the unsigned energy settings proposal for the contract's owner from `energy/sponsorship.json`.                     |
-| `npm run contracts:energy:udawg-v1`                                                     | The same for UDAWG v1 on mainnet, signed by the creator key.                                                              |
-| `npm run contracts:energy:estimate -- <network> [--from T...]`                          | Measures energy per method on `nile` or `mainnet` and writes `energy/estimate.json`.                                      |
-| `npm run tron:node:start` / `tron:node:stop`                                            | Starts or removes the `udawg-tre` node on port 9090. Leave it up to watch it in Docker Desktop.                           |
+| Script                                                                                  | What it does                                                                                                                                           |
+| :-------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run setup`                                                                         | `npm clean-install`, hooks and Git Flow.                                                                                                               |
+| `npm run check`                                                                         | The full gate, same as CI: compile, ABIs, typecheck, format, lint, layout, env, unit, build, contract tests, pack.                                     |
+| `npm run hardhat:compile`                                                               | tron-solc 0.8.26, optimizer 200, Cancun, `viaIR`, plus typechain typings.                                                                              |
+| `npm run hardhat:test`                                                                  | Contract tests on a local TRON node (TRE) in Docker.                                                                                                   |
+| `npm run abi:generate`                                                                  | Writes `src/abi/` from the artifacts and `deployments/*.json`.                                                                                         |
+| `npm run migrate:status -- <network>`                                                   | Lists each migration as applied or pending on `tre`, `shasta` or `mainnet`.                                                                            |
+| `npm run migrate:up -- tre [--to NNN]`                                                  | Runs the pending migrations on the local node, in order.                                                                                               |
+| `npm run migrate:propose -- <shasta\|mainnet>`                                          | Writes the pending migrations as unsigned proposals. Same bytes every run.                                                                             |
+| `npm run migrate:record -- <network> NNN Name=T...`                                     | Records an executed proposal and the addresses it deployed.                                                                                            |
+| `npm run contracts:deploy -- <shasta\|mainnet>`                                         | The same as `migrate:propose`: writes the pending migrations as unsigned proposals.                                                                    |
+| `npm run contracts:proposal:sign -- <network> <file> [--from T...] [--permission-id N]` | Builds the proposal's transactions once and serves a page on 127.0.0.1 where TronLink signs them.                                                      |
+| `npm run contracts:proposal:broadcast -- <network> <file>`                              | Sends the signed transactions once they reach the threshold, waits for receipts, and records the migration.                                            |
+| `npm run migrate:new -- <name>`                                                         | Writes the next numbered migration file.                                                                                                               |
+| `npm run contracts:verify -- <shasta\|mainnet>`                                         | Compiles, then writes the Tronscan bundle to `verification/<network>/<Contract>/`.                                                                     |
+| `npm run contracts:verify:check -- <shasta\|mainnet>`                                   | Fails unless Tronscan shows every deployed contract as verified; writes `result.json` (mainnet needs `TRON_PRO_API_KEY`).                              |
+| `npm run contracts:energy -- <Contract> <network>`                                      | Writes the unsigned energy settings proposal for the contract's owner from `energy/sponsorship.json`.                                                  |
+| `npm run contracts:energy:udawg-v1`                                                     | The same for UDAWG v1 on mainnet, signed by the creator key.                                                                                           |
+| `npm run contracts:energy:estimate -- <network> [--from T...]`                          | Measures energy per method on `shasta` or `mainnet` and writes `energy/estimate.json`.                                                                 |
+| `npm run tron:node:start` / `tron:node:stop`                                            | Starts or removes the `com-udawg-tre` node on port 8090. Leave it up to watch it in Docker Desktop.                                                    |
+| `npm run tron:local:udawg-v1 [-- --supply <udawg> --reserve-trx <trx>]`                 | Deploys a UDAWG v1 copy on the local node and prints the address for `UDAWG_V1_ADDRESS` with `TRON_NETWORK=local`. Run it again after each node start. |
+| `npm run tron:local:fund -- <address> [trx]`                                            | Sends local test TRX from the node's funded account to a wallet. Local node only; the TRX is worthless.                                                |
 
-Docker must be running for `hardhat:test`, `migrate:up` and `check`. When `udawg-tre` is already up, `hardhat:test` reuses it instead of starting its own.
+Docker must be running for `hardhat:test`, `migrate:up` and `check`. When `com-udawg-tre` is already up, `hardhat:test` reuses it instead of starting its own.
 
 ## ✅ 8. Quality Gate
 
@@ -589,7 +591,7 @@ contracts/            # Solidity, one folder per suite, shipped in the package
     └── mocks/        # test harnesses only: never deployed, never shipped
 migrations/           # NNN-suite-step.ts, run in order; params/<network>.json
 scripts/migrate/      # the migration runner (catalog, book, live and propose executors)
-deployments/          # nile.json and mainnet.json: addresses and applied migrations; null means not deployed
+deployments/          # shasta.json and mainnet.json: addresses and applied migrations; null means not deployed
 proposals/            # unsigned multisig steps written by migrate:propose
 energy/               # sponsorship.json (the single source for energy settings, D15) and estimate.json
 src/                  # @udawgorg/contracts: abi/, addresses, reads, builders, units, udawg-v1/

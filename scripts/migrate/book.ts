@@ -4,7 +4,7 @@
  * deployments/<network>.json holds the address of each contract
  * and, like tronbox's Migrations contract, the list of migrations
  * already applied there, in order, with the sha256 each file had
- * when it ran. nile.json and mainnet.json are committed and ship
+ * when it ran. shasta.json and mainnet.json are committed and ship
  * in the package; tre.json is local and git-ignored, because the
  * local node starts empty every time.
  *
@@ -23,14 +23,14 @@ export const NETWORKS: Readonly<
   Record<MigrationNetwork, { readonly chainId: string; readonly mode: MigrationMode }>
 > = {
   tre: { chainId: "local", mode: "live" },
-  nile: { chainId: "0xcd8690dc", mode: "propose" },
+  shasta: { chainId: "0x94a9059e", mode: "propose" },
   mainnet: { chainId: "0x2b6653dc", mode: "propose" },
 };
 
 /** Validates a network argument. */
 export const asNetwork = (value: string | undefined): MigrationNetwork => {
-  if (value === "tre" || value === "nile" || value === "mainnet") return value;
-  throw new Error(`unknown network "${value ?? ""}": use tre, nile or mainnet`);
+  if (value === "tre" || value === "shasta" || value === "mainnet") return value;
+  throw new Error(`unknown network "${value ?? ""}": use tre, shasta or mainnet`);
 };
 
 /** The book path of a network. */

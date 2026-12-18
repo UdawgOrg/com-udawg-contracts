@@ -54,7 +54,7 @@ const SHIPPED = [
   ],
 ];
 
-const NETWORKS = ["mainnet", "nile"];
+const NETWORKS = ["mainnet", "shasta"];
 
 const header = (what) => `/** ==============================================================
  * 🧬 ${what}

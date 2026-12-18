@@ -22,10 +22,15 @@ export const deployments = {
     },
     migrations: [],
   },
-  nile: {
-    network: "nile",
-    chainId: "0xcd8690dc",
-    contracts: { UdawgV1: null, UdawgV2: null, TronStakeV2: null, TRC20Stakeable: null },
+  shasta: {
+    network: "shasta",
+    chainId: "0x94a9059e",
+    contracts: {
+      UdawgV1: "TBLUAJ22D6TagPUXjqi5UmqEYx9RdfkiAX",
+      UdawgV2: null,
+      TronStakeV2: null,
+      TRC20Stakeable: null,
+    },
     migrations: [],
   },
 } as const;
