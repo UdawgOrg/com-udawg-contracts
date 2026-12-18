@@ -10,8 +10,8 @@
  * PROPOSAL_ARGS from .devenv/tools/contracts/proposal.mjs.
  *
  * HOW TO RUN:
- *   npm run contracts:proposal:sign -- nile proposals/nile/001-udawg-v2-token.json --from T...
- *   npm run contracts:proposal:broadcast -- nile proposals/nile/001-udawg-v2-token.json
+ *   npm run contracts:proposal:sign -- shasta proposals/shasta/001-udawg-v2-token.json --from T...
+ *   npm run contracts:proposal:broadcast -- shasta proposals/shasta/001-udawg-v2-token.json
  *
  * ---------------------------------------------------------------
  * Copyright 2026 Astitv Singh <https://github.com/astitvsingh>.
@@ -35,7 +35,7 @@ import type { BuildArtifact, BuilderNode, ProposalFile } from "./types.js";
 const ROOT = process.cwd();
 const HOSTS = {
   mainnet: process.env.TRON_MAINNET_URL ?? "https://api.trongrid.io",
-  nile: process.env.TRON_NILE_URL ?? "https://nile.trongrid.io",
+  shasta: process.env.TRON_NILE_URL ?? "https://api.shasta.trongrid.io",
 } as const;
 
 const [command = "", networkArg = "", fileArg = "", ...flags] = JSON.parse(
@@ -46,7 +46,7 @@ const flag = (name: string): string | undefined => {
   return index === -1 ? undefined : flags[index + 1];
 };
 
-const tronWebFor = (network: "nile" | "mainnet"): TronWeb => {
+const tronWebFor = (network: "shasta" | "mainnet"): TronWeb => {
   const apiKey = process.env.TRON_PRO_API_KEY;
   return new TronWeb({
     fullHost: HOSTS[network],
@@ -77,7 +77,7 @@ const signerOf = (proposal: ProposalFile): string => {
   return from;
 };
 
-const sign = async (network: "nile" | "mainnet", file: string): Promise<void> => {
+const sign = async (network: "shasta" | "mainnet", file: string): Promise<void> => {
   let proposal = readProposal(file, network);
   if (proposal.signing === undefined || flags.includes("--rebuild")) {
     const tronWeb = tronWebFor(network);
@@ -119,7 +119,7 @@ const sign = async (network: "nile" | "mainnet", file: string): Promise<void> =>
   console.log(`✅ ${String(stored)} signature(s) stored in ${file}`);
 };
 
-const broadcast = async (network: "nile" | "mainnet", file: string): Promise<void> => {
+const broadcast = async (network: "shasta" | "mainnet", file: string): Promise<void> => {
   const proposal = readProposal(file, network);
   const tronWeb = tronWebFor(network);
   // The methods are called on the object itself, so `this` stays tronWeb.trx.

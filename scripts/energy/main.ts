@@ -39,7 +39,7 @@ import { writeEnergyProposal } from "./proposal.js";
 const ROOT = process.cwd();
 const HOSTS: Readonly<Record<Network, string>> = {
   mainnet: process.env.TRON_MAINNET_URL ?? "https://api.trongrid.io",
-  nile: process.env.TRON_NILE_URL ?? "https://nile.trongrid.io",
+  shasta: process.env.TRON_NILE_URL ?? "https://api.shasta.trongrid.io",
 };
 const CONTRACTS = Object.keys(ESTIMATE_CATALOG) as ContractName[];
 
@@ -51,8 +51,8 @@ const flag = (name: string): string | undefined => {
 const positional = rest.filter((arg, i) => !arg.startsWith("--") && !rest[i - 1]?.startsWith("--"));
 
 const asNetwork = (value: string | undefined): Network => {
-  if (value === "mainnet" || value === "nile") return value;
-  throw new Error(`unknown network "${value ?? ""}": use nile or mainnet`);
+  if (value === "mainnet" || value === "shasta") return value;
+  throw new Error(`unknown network "${value ?? ""}": use shasta or mainnet`);
 };
 
 const asContract = (value: string | undefined): ContractName => {

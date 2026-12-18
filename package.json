@@ -169,7 +169,9 @@
     "contracts:verify": "npm run hardhat:compile && node .devenv/tools/contracts/verify.mjs",
     "contracts:verify:check": "node .devenv/tools/contracts/verify-check.mjs",
     "tron:node:start": "node .devenv/deps/tron/node.mjs start",
-    "tron:node:stop": "node .devenv/deps/tron/node.mjs stop"
+    "tron:node:stop": "node .devenv/deps/tron/node.mjs stop",
+    "tron:local:fund": "node .devenv/tools/tron/local/fund.mjs",
+    "tron:local:udawg-v1": "node .devenv/tools/tron/local/udawg-v1.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^3.1.0",

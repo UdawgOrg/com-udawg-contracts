@@ -16,7 +16,7 @@
  *   npm run contracts:energy -- TronStakeV2 mainnet
  *   npm run contracts:energy:udawg-v1
  *   npm run contracts:energy:estimate -- mainnet
- *   npm run contracts:energy:estimate -- nile --from T...
+ *   npm run contracts:energy:estimate -- shasta --from T...
  *
  * ---------------------------------------------------------------
  * Copyright 2026 Astitv Singh <https://github.com/astitvsingh>.

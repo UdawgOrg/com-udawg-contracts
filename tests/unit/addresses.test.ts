@@ -23,7 +23,7 @@ const json = (network: string): unknown =>
 describe("addresses", () => {
   it("mirrors deployments/*.json exactly", () => {
     expect(addressBook("mainnet")).toEqual(json("mainnet"));
-    expect(addressBook("nile")).toEqual(json("nile"));
+    expect(addressBook("shasta")).toEqual(json("shasta"));
   });
 
   it("returns the live UDAWG v1 address on mainnet", () => {
@@ -32,6 +32,6 @@ describe("addresses", () => {
 
   it("throws NotDeployedError for a contract with no address", () => {
     expect(() => addressOf("mainnet", "TronStakeV2")).toThrow(NotDeployedError);
-    expect(() => addressOf("nile", "UdawgV2")).toThrow("UdawgV2 is not deployed on nile");
+    expect(() => addressOf("shasta", "UdawgV2")).toThrow("UdawgV2 is not deployed on shasta");
   });
 });

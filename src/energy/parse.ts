@@ -22,7 +22,7 @@ import type { Network } from "../types/network.js";
 import type { NetworkSponsorship } from "../types/network-sponsorship.js";
 import type { SponsorshipConfig } from "../types/sponsorship-config.js";
 
-const NETWORKS: readonly Network[] = ["mainnet", "nile"];
+const NETWORKS: readonly Network[] = ["mainnet", "shasta"];
 const CONTRACTS: readonly ContractName[] = ["UdawgV1", "UdawgV2", "TronStakeV2", "TRC20Stakeable"];
 const BASE58 = /^T[1-9A-HJ-NP-Za-km-z]{33}$/;
 const DECIMAL = /^(0|[1-9][0-9]*)$/;

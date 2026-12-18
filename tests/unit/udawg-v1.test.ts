@@ -182,9 +182,9 @@ describe("v1 reads and builders", () => {
     expect(new Set(calls.map((call) => call.contract))).toEqual(new Set([V1]));
   });
 
-  it("refuses an undeployed network", async () => {
-    const { tronWeb } = fake({});
-    await expect(api.readUdawgV1State(tronWeb, "nile")).rejects.toThrow(api.NotDeployedError);
+  it("reads the Shasta copy of UDAWG v1 from the book (D25)", () => {
+    expect(api.addressBook("shasta").contracts.UdawgV1).toBe("TBLUAJ22D6TagPUXjqi5UmqEYx9RdfkiAX");
+    expect(api.addressBook("shasta").contracts.UdawgV2).toBeNull();
   });
 
   it("builds every v1 write, attaching TRX only to buy", async () => {

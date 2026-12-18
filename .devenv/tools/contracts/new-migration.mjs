@@ -50,7 +50,7 @@ fs.writeFileSync(
  * TODO: one paragraph on what this migration deploys or calls.
  *
  * Applied migrations are history: never edit this file after it
- * ran on nile or mainnet. Add a new numbered migration instead.
+ * ran on shasta or mainnet. Add a new numbered migration instead.
  *
  * ---------------------------------------------------------------
  * Copyright 2026 Astitv Singh <https://github.com/astitvsingh>.

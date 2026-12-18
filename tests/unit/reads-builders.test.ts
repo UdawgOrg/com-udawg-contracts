@@ -31,9 +31,9 @@ vi.mock("../../src/abi/deployments.js", () => ({
       },
       migrations: [],
     },
-    nile: {
-      network: "nile",
-      chainId: "0xcd8690dc",
+    shasta: {
+      network: "shasta",
+      chainId: "0x94a9059e",
       contracts: { UdawgV1: null, UdawgV2: null, TronStakeV2: null, TRC20Stakeable: null },
       migrations: [],
     },
@@ -133,7 +133,7 @@ describe("reads", () => {
     await expect(api.readBalance(tronWeb, "mainnet", "TAlice")).rejects.toThrow(
       api.ContractCallError,
     );
-    await expect(api.readReserve(tronWeb, "nile")).rejects.toThrow(api.NotDeployedError);
+    await expect(api.readReserve(tronWeb, "shasta")).rejects.toThrow(api.NotDeployedError);
   });
 });
 

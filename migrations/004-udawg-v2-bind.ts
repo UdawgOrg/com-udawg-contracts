@@ -5,7 +5,7 @@
  * bindStake works once, from the deployer. §7 step 4.
  *
  * Applied migrations are history: never edit this file after it
- * ran on nile or mainnet. Add a new numbered migration instead.
+ * ran on shasta or mainnet. Add a new numbered migration instead.
  *
  * ---------------------------------------------------------------
  * Copyright 2026 Astitv Singh <https://github.com/astitvsingh>.

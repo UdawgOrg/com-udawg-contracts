@@ -75,13 +75,13 @@ describe("energy/sponsorship.json", () => {
       originEnergyLimit: 0n,
     });
     expect(config.mainnet?.dailyBudgetEnergy).toBe(0n);
-    expect(config.nile?.contracts.UdawgV1).toBeUndefined();
+    expect(config.shasta?.contracts.UdawgV1).toBeUndefined();
     expect(parseSponsorship(sponsorship)).toEqual(config);
   });
 
   it("agrees with the address book on every network", () => {
     const config = parseSponsorship();
-    for (const network of ["mainnet", "nile"] as const) {
+    for (const network of ["mainnet", "shasta"] as const) {
       for (const [name, setting] of Object.entries(config[network]?.contracts ?? {})) {
         const booked = addressBook(network).contracts[name as ContractName];
         expect(setting.address, `${network}.${name}`).toBe(booked);
