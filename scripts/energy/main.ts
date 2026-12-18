@@ -39,7 +39,7 @@ import { writeEnergyProposal } from "./proposal.js";
 const ROOT = process.cwd();
 const HOSTS: Readonly<Record<Network, string>> = {
   mainnet: process.env.TRON_MAINNET_URL ?? "https://api.trongrid.io",
-  shasta: process.env.TRON_NILE_URL ?? "https://api.shasta.trongrid.io",
+  shasta: process.env.TRON_SHASTA_URL ?? "https://api.shasta.trongrid.io",
 };
 const CONTRACTS = Object.keys(ESTIMATE_CATALOG) as ContractName[];
 

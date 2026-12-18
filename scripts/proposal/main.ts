@@ -35,7 +35,7 @@ import type { BuildArtifact, BuilderNode, ProposalFile } from "./types.js";
 const ROOT = process.cwd();
 const HOSTS = {
   mainnet: process.env.TRON_MAINNET_URL ?? "https://api.trongrid.io",
-  shasta: process.env.TRON_NILE_URL ?? "https://api.shasta.trongrid.io",
+  shasta: process.env.TRON_SHASTA_URL ?? "https://api.shasta.trongrid.io",
 } as const;
 
 const [command = "", networkArg = "", fileArg = "", ...flags] = JSON.parse(
