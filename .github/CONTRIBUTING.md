@@ -17,6 +17,7 @@
   - [🏷️ Labels](#️-labels)
   - [🔀 Open a pull request](#-open-a-pull-request)
   - [✅ Required check](#-required-check)
+  - [🧭 Repo guide](#-repo-guide)
   - [📘 How-to FAQ](#-how-to-faq)
 
 ```mermaid
@@ -571,6 +572,10 @@ That command compiles the contracts, generates the ABIs, typechecks, checks form
 ```bash
 npm run vitest:coverage
 ```
+
+## 🧭 Repo guide
+
+The contracts, money flows, security boundaries, migrations, the local `com-udawg-tre` node, every script, the quality gate, the release flow and the layout are in [REPO-GUIDE.md](REPO-GUIDE.md). Read it before changing a contract.
 
 ## 📘 How-to FAQ
 
