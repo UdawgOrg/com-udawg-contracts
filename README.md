@@ -19,8 +19,6 @@ Add [UpDawg](https://udawg.com) to your TRON app. This package gives you:
 
 It holds no key and signs nothing: your user's TronLink does that.
 
-> 🤝 Want to help build it? See [CONTRIBUTING](https://github.com/UdawgOrg/com-udawg-contracts/blob/main/.github/CONTRIBUTING.md).
-
 ## 🗂️ Table Of Contents
 
 - [⛓️ @udawgorg/contracts](#️-udawgorgcontracts)
@@ -40,17 +38,7 @@ It holds no key and signs nothing: your user's TronLink does that.
 
 ## 📦 Install
 
-```mermaid
-%%{init: {"theme": "base"}}%%
-flowchart LR
-  npm["📦 npm install @udawgorg/contracts tronweb"] --> esm["🧩 import from '@udawgorg/contracts'"] --> app["🌐 your dapp, bot or server"]
-  classDef violet fill:#6d28d9,stroke:#4c1d95,color:#ffffff
-  classDef sky fill:#38bdf8,stroke:#0369a1,color:#0c1a2b
-  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
-  class npm violet
-  class esm sky
-  class app green
-```
+<img src="https://raw.githubusercontent.com/UdawgOrg/com-udawg-contracts/main/.github/readme/install.png" width="766" alt="Run npm install @udawgorg/contracts tronweb, import from the package, and use it in your dapp, bot or server.">
 
 ```bash
 npm install @udawgorg/contracts tronweb
@@ -60,25 +48,15 @@ It is an ES module, and its TypeScript types are included. Every function takes 
 
 ## 🧭 How It Works
 
-```mermaid
-%%{init: {"theme": "base"}}%%
-flowchart LR
-  app["🌐 your app"] --> reads["📖 reads (bigint)"]
-  app --> quotes["💱 quotes (exact maths)"]
-  app --> builders["🛠️ builders (unsigned tx)"]
-  book["📒 address book"] --> reads
-  book --> builders
-  reads --> tw["⚙️ TronWeb"]
-  builders --> tw
-  tw --> tl["👛 TronLink signs and sends"]
-  classDef violet fill:#6d28d9,stroke:#4c1d95,color:#ffffff
-  classDef sky fill:#38bdf8,stroke:#0369a1,color:#0c1a2b
-  classDef amber fill:#f59e0b,stroke:#b45309,color:#1c1917
-  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
-  class app violet
-  class reads,quotes,builders sky
-  class book amber
-  class tw,tl green
+<img src="https://raw.githubusercontent.com/UdawgOrg/com-udawg-contracts/main/.github/readme/how-it-works.png" width="921" alt="Your app uses reads, quotes and builders. Reads and builders use the address book and go through TronWeb, and TronLink signs and sends.">
+
+```ts
+import { buildUdawgV1Buy, readUdawgV1State, udawgV1QuoteBuy } from "@udawgorg/contracts";
+
+const state = await readUdawgV1State(tronWeb, "shasta"); // 1. read
+const { out } = udawgV1QuoteBuy(state, 25_000_000n); // 2. quote 25 TRX
+const unsigned = await buildUdawgV1Buy(tronWeb, "shasta", from, 25_000_000n); // 3. build
+const signed = await tronWeb.trx.sign(unsigned); // 4. the wallet signs
 ```
 
 1. **Read** the contract state as `bigint`.
@@ -88,21 +66,7 @@ flowchart LR
 
 ## 📒 Address Book
 
-```mermaid
-%%{init: {"theme": "base"}}%%
-flowchart LR
-  addressOf["📒 addressOf(network, name)"] --> main["🌐 mainnet · UdawgV1 TFLBD1…"]
-  addressOf --> shasta["🧪 shasta · UdawgV1 TBLUAJ…"]
-  addressOf -. "not deployed yet" .-> err["🚨 NotDeployedError"]
-  classDef violet fill:#6d28d9,stroke:#4c1d95,color:#ffffff
-  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
-  classDef amber fill:#f59e0b,stroke:#b45309,color:#1c1917
-  classDef red fill:#ef4444,stroke:#b91c1c,color:#ffffff
-  class addressOf violet
-  class main green
-  class shasta amber
-  class err red
-```
+<img src="https://raw.githubusercontent.com/UdawgOrg/com-udawg-contracts/main/.github/readme/address-book.png" width="634" alt="addressOf returns the UDAWG v1 address on mainnet or shasta, and throws NotDeployedError for a contract that is not deployed yet.">
 
 | Contract  | `mainnet`                            | `shasta`                             |
 | :-------- | :----------------------------------- | :----------------------------------- |
@@ -121,18 +85,7 @@ Build and test on `shasta` with free test TRX, then switch to `mainnet`. The raw
 
 ## 📖 Read UDAWG v1
 
-```mermaid
-%%{init: {"theme": "base"}}%%
-sequenceDiagram
-  autonumber
-  participant App as 🌐 Your app
-  participant Pkg as ⛓️ @udawgorg/contracts
-  participant Node as 🛰️ TRON node
-  App->>Pkg: readUdawgV1State(tronWeb, "mainnet")
-  Pkg->>Node: reserve(), totalSupply(), fees, pool…
-  Node-->>Pkg: uint256 words
-  Pkg-->>App: UdawgV1State (bigint)
-```
+<img src="https://raw.githubusercontent.com/UdawgOrg/com-udawg-contracts/main/.github/readme/read-udawg-v1.png" width="966" alt="Your app calls readUdawgV1State, the package asks a TRON node for the reserve, supply and fees, and returns them as bigint.">
 
 ```ts
 import { readUdawgV1Account, readUdawgV1State } from "@udawgorg/contracts";
@@ -145,22 +98,7 @@ The reads use constant calls only, so they cost nothing and need no signature.
 
 ## 💱 Quote a Trade
 
-```mermaid
-%%{init: {"theme": "base"}}%%
-flowchart LR
-  state["🧾 state + account"] --> claim["🎁 udawgV1SupplyAfterClaim"] --> buy["🟢 udawgV1QuoteBuy"]
-  claim --> sell["🔴 udawgV1QuoteSell"]
-  buy --> out["📤 out · tax"]
-  sell --> out
-  classDef sky fill:#38bdf8,stroke:#0369a1,color:#0c1a2b
-  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
-  classDef red fill:#ef4444,stroke:#b91c1c,color:#ffffff
-  classDef amber fill:#f59e0b,stroke:#b45309,color:#1c1917
-  class state,claim sky
-  class buy green
-  class sell red
-  class out amber
-```
+<img src="https://raw.githubusercontent.com/UdawgOrg/com-udawg-contracts/main/.github/readme/quote-a-trade.png" width="1007" alt="The state and the account go through udawgV1SupplyAfterClaim, then udawgV1QuoteBuy or udawgV1QuoteSell, which return out and tax.">
 
 ```ts
 import { udawgV1QuoteBuy, udawgV1SupplyAfterClaim } from "@udawgorg/contracts";
@@ -174,19 +112,7 @@ The quotes repeat the v1 contract's integer maths, so they are exact to the base
 
 ## ✍️ Build and Sign
 
-```mermaid
-%%{init: {"theme": "base"}}%%
-sequenceDiagram
-  autonumber
-  participant App as 🌐 Your app
-  participant Pkg as ⛓️ @udawgorg/contracts
-  participant TL as 👛 TronLink
-  App->>Pkg: buildUdawgV1Buy(tronWeb, "mainnet", from, trxSun)
-  Pkg-->>App: unsigned transaction
-  App->>TL: tronWeb.trx.sign(unsigned)
-  TL-->>App: signed transaction
-  App->>TL: tronWeb.trx.sendRawTransaction(signed)
-```
+<img src="https://raw.githubusercontent.com/UdawgOrg/com-udawg-contracts/main/.github/readme/build-and-sign.png" width="953" alt="The package builds an unsigned transaction, TronLink signs it, and your app sends the signed transaction.">
 
 ```ts
 import { buildUdawgV1Buy } from "@udawgorg/contracts";
@@ -207,21 +133,13 @@ TronWeb takes `callValue` as a JavaScript `number`, so `toCallValue` refuses any
 
 ## 🐶 UDAWG v1 at a Glance
 
-```mermaid
-%%{init: {"theme": "base"}}%%
-flowchart LR
-  holder(["👤 holder"]) -- "buy() + TRX" --> token["🪙 UDAWG v1"]
-  holder -- "sell · claimReward · burn" --> token
-  token --- reserve["🏦 TRX reserve backs the price"]
-  token --- pool["🎁 holder reward pool"]
-  classDef violet fill:#6d28d9,stroke:#4c1d95,color:#ffffff
-  classDef amber fill:#f59e0b,stroke:#b45309,color:#1c1917
-  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
-  classDef sky fill:#38bdf8,stroke:#0369a1,color:#0c1a2b
-  class token violet
-  class reserve amber
-  class pool green
-  class holder sky
+<img src="https://raw.githubusercontent.com/UdawgOrg/com-udawg-contracts/main/.github/readme/udawg-v1-at-a-glance.png" width="866" alt="A holder buys UDAWG v1 with TRX, or sells, claims rewards and burns. The TRX reserve backs the price, and a pool pays holder rewards.">
+
+```ts
+import { udawgV1FeeTier } from "@udawgorg/contracts";
+
+udawgV1FeeTier(500_000n); // { buyFee: 100n, sellFee: 1000n }: 1% and 10% under 1 TRX
+udawgV1FeeTier(1_000_000_000_000_000n); // { buyFee: 9n, sellFee: 90n }: 0.09% and 0.9%
 ```
 
 UDAWG v1 (`TFLBD1LgA9aqeJqiiUnHAd9q3CUpqvop3k`, 6 decimals) is live and immutable. Here is how it works:
@@ -236,31 +154,46 @@ The exact source ships in this package, and Tronscan verified it.
 
 ## 🧱 UDAWG v2 Preview
 
-```mermaid
-%%{init: {"theme": "base"}}%%
-flowchart LR
-  token["🪙 UdawgV2"] --- reserve["🏦 TronStakeV2"] --- locker["🔒 TRC20Stakeable"]
-  classDef lilac fill:#a78bfa,stroke:#6d28d9,color:#1e1b4b
-  class token,reserve,locker lilac
+<img src="https://raw.githubusercontent.com/UdawgOrg/com-udawg-contracts/main/.github/readme/udawg-v2-preview.png" width="690" alt="The three UDAWG v2 contracts: the UdawgV2 token, the TronStakeV2 reserve and the TRC20Stakeable locker.">
+
+```ts
+import { NotDeployedError, readReserve } from "@udawgorg/contracts";
+
+try {
+  await readReserve(tronWeb, "mainnet");
+} catch (error) {
+  if (error instanceof NotDeployedError) console.log("UDAWG v2 is not live yet");
+}
 ```
 
 The UDAWG v2 contracts, typed ABIs, reads and builders ship ahead of deployment, so you can build against them. They have no address yet, and their reads and builders throw `NotDeployedError` until a release of this package records one.
 
 ## ⚡ Energy Sponsorship
 
-```mermaid
-%%{init: {"theme": "base"}}%%
-flowchart LR
-  tw["⚙️ TronWeb"] --> metrics["⚡ readEnergyMetrics(tronWeb, network)"] --> gauges["📊 limit · used · share per account"]
-  classDef sky fill:#38bdf8,stroke:#0369a1,color:#0c1a2b
-  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
-  class tw,metrics sky
-  class gauges green
+<img src="https://raw.githubusercontent.com/UdawgOrg/com-udawg-contracts/main/.github/readme/energy-sponsorship.png" width="773" alt="readEnergyMetrics reads the energy limit, use and share of each paying account through TronWeb.">
+
+```ts
+import { readEnergyMetrics } from "@udawgorg/contracts";
+
+for (const { name, labels, value } of await readEnergyMetrics(tronWeb, "mainnet")) {
+  console.log(name, labels, value); // value is a decimal string
+}
 ```
 
-UpDawg sponsors part of the energy its contracts burn, so your users pay less. `readEnergyMetrics` reads each paying account's energy limit, its use, and each contract's on-chain percent and cap. Amounts are decimal strings.
+On TRON, a contract owner can pay part of the energy that each call uses. `udawg_contract_consume_user_resource_percent` is the share the caller pays: 100 means the caller pays all of it, which is the UDAWG v1 setting on mainnet as of December 2026. `readEnergyMetrics` reads each paying account's energy limit, its use, and each contract's on-chain percent and cap. Amounts are decimal strings.
 
 ## 🧬 ABIs and Sources
+
+<img src="https://raw.githubusercontent.com/UdawgOrg/com-udawg-contracts/main/.github/readme/abis-and-sources.png" width="772" alt="The package ships typed ABIs and the deployments JSON for tronWeb.contract, and the Solidity sources so you can verify them yourself.">
+
+```ts
+import { addressOf, udawgV1Abi } from "@udawgorg/contracts";
+import book from "@udawgorg/contracts/deployments/shasta.json" with { type: "json" };
+
+book.contracts.UdawgV1 === addressOf("shasta", "UdawgV1"); // true
+const token = tronWeb.contract(udawgV1Abi, book.contracts.UdawgV1);
+const supply = await token.totalSupply().call();
+```
 
 | Import                                                                                 | What you get                        |
 | :------------------------------------------------------------------------------------- | :---------------------------------- |
@@ -270,19 +203,17 @@ UpDawg sponsors part of the energy its contracts burn, so your users pay less. `
 
 ## 🚨 Errors
 
-```mermaid
-%%{init: {"theme": "base"}}%%
-flowchart LR
-  call["📞 a read or a builder"] --> ok["✅ bigint or unsigned tx"]
-  call -.-> nd["🚨 NotDeployedError: no address on that network"]
-  call -.-> cc["🚨 ContractCallError: the node refused the call"]
-  call -.-> sp["🚨 SponsorshipConfigError: a bad energy config"]
-  classDef sky fill:#38bdf8,stroke:#0369a1,color:#0c1a2b
-  classDef green fill:#22c55e,stroke:#15803d,color:#052e16
-  classDef red fill:#ef4444,stroke:#b91c1c,color:#ffffff
-  class call sky
-  class ok green
-  class nd,cc,sp red
+<img src="https://raw.githubusercontent.com/UdawgOrg/com-udawg-contracts/main/.github/readme/errors.png" width="517" alt="A read or a builder returns a bigint or an unsigned transaction, or throws NotDeployedError, ContractCallError or SponsorshipConfigError.">
+
+```ts
+import { addressOf, ContractCallError, NotDeployedError } from "@udawgorg/contracts";
+
+try {
+  addressOf("mainnet", "UdawgV2");
+} catch (error) {
+  if (error instanceof NotDeployedError) console.log(error.contract, error.network);
+  if (error instanceof ContractCallError) console.log(error.method);
+}
 ```
 
 The package never guesses an address or rounds an amount. When it cannot be exact, it throws.

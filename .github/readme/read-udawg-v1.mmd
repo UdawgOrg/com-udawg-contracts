@@ -1,0 +1,10 @@
+%%{init: {"theme": "base"}}%%
+sequenceDiagram
+  autonumber
+  participant App as 🌐 Your app
+  participant Pkg as ⛓️ @udawgorg/contracts
+  participant Node as 🛰️ TRON node
+  App->>Pkg: readUdawgV1State(tronWeb, "mainnet")
+  Pkg->>Node: reserve(), totalSupply(), fees, pool…
+  Node-->>Pkg: uint256 words
+  Pkg-->>App: UdawgV1State (bigint)
