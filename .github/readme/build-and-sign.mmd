@@ -1,0 +1,11 @@
+%%{init: {"theme": "base"}}%%
+sequenceDiagram
+  autonumber
+  participant App as 🌐 Your app
+  participant Pkg as ⛓️ @udawgorg/contracts
+  participant TL as 👛 TronLink
+  App->>Pkg: buildUdawgV1Buy(tronWeb, "mainnet", from, trxSun)
+  Pkg-->>App: unsigned transaction
+  App->>TL: tronWeb.trx.sign(unsigned)
+  TL-->>App: signed transaction
+  App->>TL: tronWeb.trx.sendRawTransaction(signed)

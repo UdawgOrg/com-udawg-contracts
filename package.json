@@ -1,7 +1,7 @@
 {
   "name": "@udawgorg/contracts",
   "description": "UpDawg TRON contracts: every suite (UdawgV2, TronStakeV2, TRC20Stakeable, and the ones after) for tron-solc 0.8.26, deployed in order by numbered migrations, plus the @udawgorg/contracts package (typed ABIs, address book, bigint reads, unsigned transaction builders)",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": {
     "name": "Astitv Singh",
     "url": "https://github.com/astitvsingh"
@@ -73,6 +73,7 @@
     "eslint:lint": "node .devenv/deps/eslint/lint.mjs",
     "eslint:fix": "node .devenv/deps/eslint/fix.mjs",
     "layout:check": "node .devenv/deps/layout/check.mjs",
+    "readme:diagrams:render": "node .devenv/tools/readme/diagrams/render.mjs",
     "env:init": "node .devenv/tools/env/init.mjs",
     "env:check": "node .devenv/tools/env/check.mjs",
     "vitest": "node .devenv/deps/vitest/watch.mjs",
@@ -196,6 +197,7 @@
     "hardhat": "^2.30.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
+    "mermaid": "^13.0.0",
     "prettier": "^3.10.2",
     "prettier-plugin-solidity": "^2.5.0",
     "tronweb": "^6.5.2",
@@ -226,8 +228,8 @@
     }
   },
   "peerDependencies": {
-    "tronweb": "^6.0.0",
-    "@openzeppelin/tron-contracts": "5.6.0"
+    "@openzeppelin/tron-contracts": "5.6.0",
+    "tronweb": "^6.0.0"
   },
   "peerDependenciesMeta": {
     "@openzeppelin/tron-contracts": {

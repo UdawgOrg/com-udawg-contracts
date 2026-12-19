@@ -1,0 +1,46 @@
+{
+  "abis-and-sources": {
+    "sha256": "9e49a044133b7979d57486d5d1832f128f35a21988774ac8409113d4604f0ea5",
+    "width": 772
+  },
+  "address-book": {
+    "sha256": "97693f02e36168813869c0f9cb81ba9494474171633544dcd013a918597da7e5",
+    "width": 634
+  },
+  "build-and-sign": {
+    "sha256": "7a1069f61b1c05feb10a06d0e77eef058a813dd99499ef7d16f7d7e579ce5ade",
+    "width": 953
+  },
+  "energy-sponsorship": {
+    "sha256": "f3255e984cf7298f20080be3d286e681d858a432d3f021d591b7df02aac57d3d",
+    "width": 773
+  },
+  "errors": {
+    "sha256": "fa4f6ceef680562d48b07d6ee3b2c7ded854c7b935055f6e2856e0f0406a1f0f",
+    "width": 517
+  },
+  "how-it-works": {
+    "sha256": "dca05c33865762924318a1a5bf8179cb7b5381156a655fcf7430d8e1d423039a",
+    "width": 921
+  },
+  "install": {
+    "sha256": "a5aabdb5995cd237de91aedaf6e2161f04d81d69f24f69eb3fb7fb2ceaa7f660",
+    "width": 766
+  },
+  "quote-a-trade": {
+    "sha256": "c9f776e949a0749d4a1a5947c29583f54d5815cccf87c5a06debfcc5857371e9",
+    "width": 1007
+  },
+  "read-udawg-v1": {
+    "sha256": "38502acdd711437659b6f9d6d1be7ad9ec7af7ccf6c4a0a5f5cc2a881c74b7a7",
+    "width": 966
+  },
+  "udawg-v1-at-a-glance": {
+    "sha256": "36a10deea59bd267428234504ea8c23183e4dafbb270824994ab2e3c79718e72",
+    "width": 866
+  },
+  "udawg-v2-preview": {
+    "sha256": "b1febc18306801aad60e5b67bfb12bd274019d4b9649de52f25904b525e1cb9a",
+    "width": 690
+  }
+}
