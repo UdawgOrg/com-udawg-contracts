@@ -39,6 +39,19 @@ export function mergedPull(pulls, branch) {
   return pulls.find((pull) => pull.merged_at && pull.base.ref === branch)?.number;
 }
 
+/**
+ * Turns the lookup attempts into the job's result, so an API outage is
+ * not reported as a push that skipped the pull request.
+ *
+ * @param {number | undefined} found - Merged pull request number, if any.
+ * @param {boolean} answered - Whether at least one attempt got a reply from GitHub.
+ * @returns {"merged" | "direct" | "unchecked"} `merged` passes; `direct` and `unchecked` fail.
+ */
+export function guardVerdict(found, answered) {
+  if (found !== undefined) return "merged";
+  return answered ? "direct" : "unchecked";
+}
+
 const isMain = process.argv[1]?.replace(/\\/g, "/").endsWith("gh/branch/guard.mjs");
 if (isMain) {
   const { GITHUB_REPOSITORY: repo, GITHUB_REF_NAME: branch, GITHUB_SHA: sha } = process.env;
@@ -59,17 +72,29 @@ if (isMain) {
     process.exit(1);
   }
   // GitHub can link a fresh merge commit to its pull request a little late.
+  const ATTEMPTS = 5;
   let found;
-  for (let attempt = 1; attempt <= 5 && found === undefined; attempt += 1) {
+  let answered = false;
+  let lastError = "";
+  for (let attempt = 1; attempt <= ATTEMPTS && found === undefined; attempt += 1) {
     if (attempt > 1) await sleep(5000);
     try {
       const pulls = run(`gh api repos/${repo}/commits/${sha}/pulls`, { inherit: false });
       found = mergedPull(JSON.parse(pulls), branch);
+      answered = true;
     } catch (error) {
-      logInfo(`Attempt ${attempt} failed: ${error instanceof Error ? error.message : error}`);
+      lastError = error instanceof Error ? error.message : String(error);
+      logInfo(`Attempt ${attempt} failed: ${lastError}`);
     }
   }
-  if (found === undefined) {
+  const verdict = guardVerdict(found, answered);
+  if (verdict === "unchecked") {
+    logError(`Could not check ${sha} on ${branch}: all ${ATTEMPTS} GitHub API calls failed.`);
+    logInfo(`Last error: ${lastError}`);
+    logInfo("This is not a finding about the push. Re-run the job once the API answers.");
+    process.exit(1);
+  }
+  if (verdict === "direct") {
     logError(`${sha} reached ${branch} without a merged pull request.`);
     logInfo("Check who pushed it, then revert it through a pull request if it doesn't belong.");
     process.exit(1);
