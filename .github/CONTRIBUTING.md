@@ -18,6 +18,7 @@
   - [🔀 Open a pull request](#-open-a-pull-request)
   - [✅ Required check](#-required-check)
   - [🧭 Repo guide](#-repo-guide)
+  - [🖼️ README diagrams](#️-readme-diagrams)
   - [📘 How-to FAQ](#-how-to-faq)
 
 ```mermaid
@@ -576,6 +577,16 @@ npm run vitest:coverage
 ## 🧭 Repo guide
 
 The contracts, money flows, security boundaries, migrations, the local `com-udawg-tre` node, every script, the quality gate, the release flow and the layout are in [REPO-GUIDE.md](REPO-GUIDE.md). Read it before changing a contract.
+
+## 🖼️ README diagrams
+
+npmjs.com does not draw Mermaid, so the README shows images. Each diagram has its source in `.github/readme/<name>.mmd` and its image next to it.
+
+1. Edit the `.mmd` file.
+2. Run `npm run readme:diagrams:render`. It draws the changed diagrams with a headless Edge, Chrome or Brave (`BROWSER_BIN` names another browser).
+3. Commit the source, the image and `manifest.json` together. `npm run check` fails when an image is older than its source.
+
+The README loads the images from `main`, so a new image shows up on GitHub and npm after the release merge.
 
 ## 📘 How-to FAQ
 
