@@ -1,0 +1,33 @@
+# =============================================================================
+# 🚨 branch-guard — report pushes to main and develop that skipped the pull request
+# =============================================================================
+# 📌 Purpose: GitHub Free doesn't enforce rulesets on private repositories. This
+#    run fails after a direct or forced push, so the person who pushed is told.
+# ▶️ Example trigger: a commit lands on `develop`.
+# -----------------------------------------------------------------------------
+# Copyright 2026 Astitv Singh <https://github.com/astitvsingh>.
+# SPDX-License-Identifier: Apache-2.0
+# =============================================================================
+
+name: branch-guard
+
+on:
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  branch-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check that the push came from a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH_CREATED: ${{ github.event.created }}
+          BRANCH_DELETED: ${{ github.event.deleted }}
+          BRANCH_FORCED: ${{ github.event.forced }}
+        run: node .devenv/tools/gh/branch/guard.mjs

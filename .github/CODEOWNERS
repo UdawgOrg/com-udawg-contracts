@@ -1,3 +1,7 @@
-# Default owners for this template repository.
-# Clones should replace these with their own org/team handles.
-* @astitvsingh
+# Code owners of com-udawg-contracts. The last matching line wins.
+*             @UdawgOrg/contracts
+contracts/    @UdawgOrg/contracts @UdawgOrg/contracts-reviewers
+migrations/   @UdawgOrg/contracts @UdawgOrg/contracts-reviewers
+deployments/  @UdawgOrg/contracts @UdawgOrg/contracts-reviewers
+.github/      @UdawgOrg/devops @UdawgOrg/security
+.devenv/      @UdawgOrg/devops @UdawgOrg/security

@@ -36,6 +36,13 @@ HUSKY_DIR="$(CDPATH= cd -- "$(dirname "$0")" && pwd)"
 # 🏷️ print hook banner with dynamic package identity
 log_hook_banner "pre-push"
 
+# 🚧 git:push:guard: refuse a direct push to main or develop before the slow gate
+# 🔤 git writes the refs being pushed to this hook on stdin
+if ! node "$REPO_ROOT/.devenv/tools/git/push-guard.mjs"; then
+  log_err "pre-push failed (push guard)"
+  exit 1
+fi
+
 # ▶️ announce the full CI gate (same as Actions `npm run check`)
 log_go "npm run check"
 
