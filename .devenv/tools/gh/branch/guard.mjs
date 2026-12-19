@@ -9,7 +9,7 @@
  * pushed. It runs after the push and can't undo it: on private
  * repositories of GitHub Free this is the alarm, not the lock.
  * Reads `GITHUB_REPOSITORY`, `GITHUB_REF_NAME`, `GITHUB_SHA`,
- * `BRANCH_CREATED` and `BRANCH_FORCED`.
+ * `BRANCH_CREATED`, `BRANCH_DELETED` and `BRANCH_FORCED`.
  *
  * HOW TO RUN:
  *   npm run gh:branch:guard
@@ -50,6 +50,10 @@ if (isMain) {
     logSkip(`${branch} was just created.`);
     process.exit(0);
   }
+  if (process.env.BRANCH_DELETED === "true") {
+    logError(`${branch} was deleted. Restore it from its last commit.`);
+    process.exit(1);
+  }
   if (process.env.BRANCH_FORCED === "true") {
     logError(`${branch} was force-pushed to ${sha}.`);
     process.exit(1);
@@ -58,8 +62,12 @@ if (isMain) {
   let found;
   for (let attempt = 1; attempt <= 5 && found === undefined; attempt += 1) {
     if (attempt > 1) await sleep(5000);
-    const pulls = run(`gh api repos/${repo}/commits/${sha}/pulls`, { inherit: false });
-    found = mergedPull(JSON.parse(pulls), branch);
+    try {
+      const pulls = run(`gh api repos/${repo}/commits/${sha}/pulls`, { inherit: false });
+      found = mergedPull(JSON.parse(pulls), branch);
+    } catch (error) {
+      logInfo(`Attempt ${attempt} failed: ${error instanceof Error ? error.message : error}`);
+    }
   }
   if (found === undefined) {
     logError(`${sha} reached ${branch} without a merged pull request.`);

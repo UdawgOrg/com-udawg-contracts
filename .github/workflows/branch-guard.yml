@@ -28,5 +28,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH_CREATED: ${{ github.event.created }}
+          BRANCH_DELETED: ${{ github.event.deleted }}
           BRANCH_FORCED: ${{ github.event.forced }}
         run: node .devenv/tools/gh/branch/guard.mjs
