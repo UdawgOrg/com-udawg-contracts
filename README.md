@@ -166,7 +166,7 @@ try {
 }
 ```
 
-The UDAWG v2 contracts, typed ABIs, reads and builders ship ahead of deployment, so you can build against them. They have no address yet, and their reads and builders throw `NotDeployedError` until a release of this package records one.
+The UDAWG v2 contracts, typed ABIs, reads and builders ship ahead of deployment, so you can build against them. They have no address yet, and their reads and builders throw `NotDeployedError` until a release of this package records one. Run `npm run contracts:audit:check` (after `npm run hardhat:compile`) to verify the compiled v2 artifacts against the D17 compiler settings, D22 non-pausability, zero fund-sweep invariants, and numbered `001`–`005` migration sequence ahead of external audit and hardware-wallet/multisig deployment.
 
 ## ⚡ Energy Sponsorship
 
