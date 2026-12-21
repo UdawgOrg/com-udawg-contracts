@@ -180,7 +180,7 @@
     "tron:local:udawg-v1": "node .devenv/tools/tron/local/udawg-v1.mjs"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.1.0",
+    "@changesets/cli": "^3.2.0",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
