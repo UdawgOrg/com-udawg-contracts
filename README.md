@@ -34,6 +34,7 @@ It holds no key and signs nothing: your user's TronLink does that.
   - [⚡ Energy Sponsorship](#-energy-sponsorship)
   - [🧬 ABIs and Sources](#-abis-and-sources)
   - [🚨 Errors](#-errors)
+  - [Audit status](#audit-status)
   - [🔗 Links](#-links)
 
 ## 📦 Install
@@ -217,6 +218,10 @@ try {
 ```
 
 The package never guesses an address or rounds an amount. When it cannot be exact, it throws.
+
+## Audit status
+
+UDAWG v2 (`UdawgV2`, `TronStakeV2`, and `TRC20Stakeable`) is **not externally audited yet**. An independent external security audit is planned once the platform earns revenue; until a report is published and linked here, every automated invariant and static-analysis check runs through `npm run contracts:audit:check` and `npm run contracts:static:check` (see [docs/static-analysis.md](docs/static-analysis.md)).
 
 ## 🔗 Links
 
