@@ -18,10 +18,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  DEFAULT_SLITHER_IMAGE,
   HIGH_ALLOWLIST,
   summarizeSlitherJson,
   unacceptedHighFindings,
 } from "../../.devenv/tools/contracts/static-check.mjs";
+import { pickRepoDigest } from "../../.devenv/tools/contracts/static-digest.mjs";
 
 describe("contracts:static:check analyzer and disclosures", () => {
   it("counts Slither detector severities and marks failed runs", () => {
@@ -94,5 +96,28 @@ describe("contracts:static:check analyzer and disclosures", () => {
     expect(readme).toMatch(/^## Audit status$/m);
     expect(readme).toContain("(#audit-status)");
     expect(readme).toContain("not externally audited yet");
+  });
+
+  it("pins the default Slither image to a sha256 digest, never a moving tag", () => {
+    expect(DEFAULT_SLITHER_IMAGE).toMatch(
+      /^trailofbits\/eth-security-toolbox@sha256:[0-9a-f]{64}$/,
+    );
+    const doc = fs.readFileSync(path.resolve("docs/static-analysis.md"), "utf8");
+    expect(doc).toContain("contracts:static:digest");
+    expect(doc).not.toContain("eth-security-toolbox:latest");
+  });
+
+  it("picks the matching sha256 repo digest for a pulled tag", () => {
+    const sha = "a".repeat(64);
+    const tag = "trailofbits/eth-security-toolbox:latest";
+    expect(pickRepoDigest([`trailofbits/eth-security-toolbox@sha256:${sha}`], tag)).toBe(
+      `trailofbits/eth-security-toolbox@sha256:${sha}`,
+    );
+    expect(pickRepoDigest([`docker.io/trailofbits/eth-security-toolbox@sha256:${sha}`], tag)).toBe(
+      `trailofbits/eth-security-toolbox@sha256:${sha}`,
+    );
+    expect(pickRepoDigest([`other/image@sha256:${sha}`], tag)).toBeNull();
+    expect(pickRepoDigest(["trailofbits/eth-security-toolbox@sha256:short"], tag)).toBeNull();
+    expect(pickRepoDigest([], tag)).toBeNull();
   });
 });

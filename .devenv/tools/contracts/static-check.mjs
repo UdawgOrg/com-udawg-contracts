@@ -3,8 +3,9 @@
 /** ==============================================================
  * 🛡️ Static analysis check (`contracts:static:check`)
  * ---------------------------------------------------------------
- * Runs Slither in Docker (`SLITHER_IMAGE`, defaulting to
- * `trailofbits/eth-security-toolbox:latest`) against Hardhat's
+ * Runs Slither in Docker (`SLITHER_IMAGE`, defaulting to the
+ * digest-pinned `DEFAULT_SLITHER_IMAGE`; bump it with
+ * `npm run contracts:static:digest`) against Hardhat's
  * compiled `artifacts/` build-info (`--compile-force-framework
  * hardhat --hardhat-ignore-compile`, excluding `node_modules/`,
  * `mocks/`, and legacy immutable `udawg-v1/`). Optionally runs
@@ -30,6 +31,8 @@
  * @module contracts-static-check
  */
 
+// `spawnSync` stays only for `docker run` and `aderyn`: they need the exit code
+// and an argument array, so a repo path with spaces is passed without shell quoting.
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -42,10 +45,16 @@ import {
   logOk,
   logSkip,
   repoRoot,
+  run,
 } from "../../lib/tool-lib.mjs";
 
-/** Default Docker image providing Slither. */
-export const DEFAULT_SLITHER_IMAGE = "trailofbits/eth-security-toolbox:latest";
+/**
+ * Default Docker image providing Slither, pinned to a digest so the same
+ * commit always runs the same detectors. `SLITHER_IMAGE` overrides it.
+ * Bump it with `npm run contracts:static:digest` (see `docs/static-analysis.md`).
+ */
+export const DEFAULT_SLITHER_IMAGE =
+  "trailofbits/eth-security-toolbox@sha256:ba14bb9cd7c820e661467092cc06578bfa630d41ab545774afc1db417868f378";
 
 /** Optional Aderyn Docker image (empty by default; upstream repo is retired). */
 export const DEFAULT_ADERYN_IMAGE = "";
@@ -134,13 +143,18 @@ export function unacceptedHighFindings(findings, allowlist = HIGH_ALLOWLIST) {
 }
 
 /**
- * Checks whether a Docker daemon is reachable.
+ * Checks whether a command runs cleanly, through `tool-lib.mjs` `run()`.
  *
- * @returns {boolean} True when `docker info` exits 0.
+ * @param {string} command - Full command line with no user input.
+ * @returns {boolean} True when the command exits 0.
  */
-function dockerAvailable() {
-  const res = spawnSync("docker", ["info"], { stdio: "ignore" });
-  return res.status === 0;
+function succeeds(command) {
+  try {
+    run(command, { inherit: false });
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -283,8 +297,7 @@ function runAderyn(rootDir) {
     );
     return res.status ?? 1;
   }
-  const local = spawnSync("aderyn", ["--version"], { stdio: "ignore" });
-  if (local.status === 0) {
+  if (succeeds("aderyn --version")) {
     const res = spawnSync(
       "aderyn",
       [".", "--src", "contracts/udawg-v2", "--path-excludes", "mocks", "--highs-only"],
@@ -301,7 +314,7 @@ function runAderyn(rootDir) {
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   boxBanner("🛡️  contracts:static:check");
-  if (!dockerAvailable()) {
+  if (!succeeds("docker info")) {
     logError("Docker is not reachable: start Docker Desktop to run Slither.");
     process.exit(1);
   }

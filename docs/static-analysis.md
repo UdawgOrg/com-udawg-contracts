@@ -9,10 +9,17 @@ Automated static analysis for UDAWG v2 (`contracts/udawg-v2/`) runs through `npm
 
 ## 🔧 Tooling & Scope
 
-- **Slither (`trailofbits/eth-security-toolbox:latest`):** runs against Hardhat's precompiled `artifacts/build-info/` AST bundle (`--compile-force-framework hardhat --hardhat-ignore-compile --hardhat-artifacts-directory artifacts --filter-paths 'node_modules|mocks|udawg-v1'`). Using the Hardhat `tron-solc 0.8.26` build-info allows Slither to inspect `UdawgV2.sol`, `TRC20Stakeable.sol`, and the EVM-compatible paths of `TronStakeV2.sol` without modifying production contract sources.
+- **Slither (`trailofbits/eth-security-toolbox`, pinned by digest):** runs against Hardhat's precompiled `artifacts/build-info/` AST bundle (`--compile-force-framework hardhat --hardhat-ignore-compile --hardhat-artifacts-directory artifacts --filter-paths 'node_modules|mocks|udawg-v1'`). Using the Hardhat `tron-solc 0.8.26` build-info allows Slither to inspect `UdawgV2.sol`, `TRC20Stakeable.sol`, and the EVM-compatible paths of `TronStakeV2.sol` without modifying production contract sources.
 - **Excluded paths:** `node_modules/`, test-only `contracts/**/mocks/`, and legacy immutable `contracts/udawg-v1/` (compiled with `tron-solc 0.5.18` and already deployed on TRON mainnet at `TFLBD1LgA9aqeJqiiUnHAd9q3CUpqvop3k`).
 - **Aderyn:** `Cyfrin/aderyn` has been retired and archived upstream with official distribution channels withdrawn. `contracts:static:check` runs Aderyn automatically if a local `aderyn` binary or `ADERYN_IMAGE` container image is configured, and skips cleanly otherwise.
+- **Pinned image:** `DEFAULT_SLITHER_IMAGE` in `static-check.mjs` is `trailofbits/eth-security-toolbox@sha256:ba14bb9c…f378`, so the same commit always runs the same Slither and detectors. `SLITHER_IMAGE` overrides it for one run.
 - **Gate behavior:** fails on incomplete Slither runs or any `High`-severity finding not explicitly listed in `HIGH_ALLOWLIST`.
+
+## 📌 Bumping the Slither image
+
+1. I run `npm run contracts:static:digest` (or `-- <image>:<tag>` for another tag). It pulls the tag and prints `trailofbits/eth-security-toolbox@sha256:…`.
+2. I try the new digest once with `SLITHER_IMAGE=<digest>` set for `npm run contracts:static:check`.
+3. When it passes with the same allowlisted `High` findings, I put the digest in `DEFAULT_SLITHER_IMAGE`, update the line above and the recorded findings below, and ship it through an issue and pull request like any other change. A new `High` finding gets fixed or justified here first.
 
 ## 🔍 TRON TVM / SlithIR Limitation
 
