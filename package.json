@@ -171,6 +171,7 @@
     "contracts:energy:estimate": "node .devenv/tools/contracts/energy.mjs estimate",
     "contracts:verify": "npm run hardhat:compile && node .devenv/tools/contracts/verify.mjs",
     "contracts:verify:check": "node .devenv/tools/contracts/verify-check.mjs",
+    "contracts:audit:check": "npm run hardhat:compile && node .devenv/tools/contracts/audit-check.mjs",
     "tron:node:start": "node .devenv/deps/tron/node.mjs start",
     "tron:node:stop": "node .devenv/deps/tron/node.mjs stop",
     "tron:local:fund": "node .devenv/tools/tron/local/fund.mjs",
