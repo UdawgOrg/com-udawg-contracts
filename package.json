@@ -205,7 +205,7 @@
     "mermaid": "^13.0.0",
     "prettier": "^3.10.3",
     "prettier-plugin-solidity": "^2.5.0",
-    "tronweb": "^6.5.2",
+    "tronweb": "^6.5.3",
     "tsx": "^4.23.16",
     "typechain": "^8.3.2",
     "typedoc": "^0.28.20",
