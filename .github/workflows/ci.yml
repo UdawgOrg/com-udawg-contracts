@@ -20,12 +20,21 @@ on:
     # 🌿 branches: base branches that receive the PR
     branches: [main, develop]
 
+# 🚦 concurrency: a new push to a pull request cancels its older run;
+#    runs on main and develop always finish
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 # 🧩 jobs: named work units
 jobs:
   # 🆔 ci: job id
   ci:
-    # 🖥️ runs-on: GitHub-hosted runner image
-    runs-on: ubuntu-latest
+    # 🖥️ runs-on: the 1-vCPU container runner, a third of the ubuntu-latest
+    #    price per minute; it has no Docker daemon and stops a job at 15 minutes
+    runs-on: ubuntu-slim
+    # ⏱️ timeout-minutes: the ubuntu-slim limit, stated so a slow run fails clearly
+    timeout-minutes: 15
     # 📋 steps: ordered actions and shell commands
     steps:
       # ⬇️ checkout: clone this repo into the runner workspace

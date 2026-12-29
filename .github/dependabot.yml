@@ -7,7 +7,7 @@
 #    schema cached on 2026-10-16 only allows separator, so this modeline binds
 #    the current SchemaStore file instead of that cache.
 # =============================================================================
-# 📌 Purpose: weekly PRs for npm deps and GitHub Actions versions.
+# 📌 Purpose: one combined PR every two weeks for npm deps and GitHub Actions versions.
 # ⚠️ Path is REQUIRED: `.github/dependabot.yml` (or `.yaml`).
 #    Do NOT move this under `.github/workflows/` — GitHub will ignore it there.
 # ▶️ Example: Dependabot opens a PR bumping eslint; CI runs on that PR.
@@ -20,8 +20,7 @@
 #    cooldown — version updates already wait 3 days. Security updates ignore it.
 #    directories, exclude-paths, top-level registries — one directory: / covers
 #      the root manifest and the workflows.
-#    groups, multi-ecosystem-groups — would invalidate the solo branch template
-#      and mix unrelated bumps into one pull request.
+#    groups — every ecosystem joins the one multi-ecosystem group instead.
 #    insecure-external-code-execution, per-ecosystem registries — private
 #      registries only. This repo uses the public npm registry.
 #    rebase-strategy — the default already rebases. disabled is the only
@@ -33,23 +32,36 @@
 # 🔢 version: Dependabot config schema version (always 2 today)
 version: 2
 
+# 🧺 multi-ecosystem-groups: npm, GitHub Actions and Docker bumps arrive as one
+#    pull request on one branch every two weeks, so CI runs once for all of them.
+#    Majors are included unless an ignore rule below skips them. Security
+#    updates still open on their own as soon as an advisory lands.
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: cron
+      cronjob: "0 9 1,15 * *"
+      timezone: "Etc/UTC"
+    labels:
+      - "🔗 Dependencies"
 # 📦 updates: list of ecosystems to monitor. Shared keys are repeated because
 #    this file has no shared block.
 updates:
   # 📗 npm ecosystem (package.json / package-lock.json)
   - package-ecosystem: npm
+    # 🧺 multi-ecosystem-group: every update lands in one combined PR
+    multi-ecosystem-group: "all-dependencies"
+    patterns: ["*"]
     # 📁 directory: repo-relative path containing the manifest ("/" = root)
     directory: /
     # 🌿 target-branch: Git Flow integration branch (never main)
     target-branch: "develop"
-    # 🗓️ schedule: how often Dependabot checks
+    # 🗓️ schedule: must match the group's; the group decides when the PR opens
     schedule:
-      # ⏱️ interval: weekly | daily | monthly | quarterly | semiannually | yearly | cron
-      interval: weekly
-      # 📅 day: weekday for a weekly interval
-      day: "monday"
-      # 🕐 time: hh:mm, interpreted in timezone
-      time: "09:00"
+      # ⏱️ interval: cron, because Dependabot has no two-week interval
+      interval: cron
+      # 📅 cronjob: 09:00 on the 1st and the 15th, about every two weeks
+      cronjob: "0 9 1,15 * *"
       # 🌍 timezone: IANA name. Etc/UTC stays portable when this file is copied.
       timezone: "Etc/UTC"
     # 🚫 ignore: skip noisy major bumps for selected packages
@@ -80,9 +92,9 @@ updates:
     #    minor, or patch labels. The name must already exist on the repository.
     labels:
       - "🔗 Dependencies"
-    # 🌿 pull-request-branch-name: solo updates only. No {group_name}.
-    #    prefix, max-length, word-separator, branch-name-case, and template are
-    #    valid. A schema that only lists separator is the 2026-10-16 cache.
+    # 🌿 pull-request-branch-name: grouped and solo updates use the default
+    #    name shape under these settings.
+    #    A schema that only lists separator is the 2026-10-16 cache.
     pull-request-branch-name:
       # ➗ separator: character between segments. "/" stays off Git Flow prefixes.
       separator: "/"
@@ -94,8 +106,6 @@ updates:
       word-separator: "-"
       # 🔤 branch-name-case: lowercase | uppercase, applied after the prefix
       branch-name-case: "lowercase"
-      # 🧩 template: placeholders allowed for solo updates
-      template: "{prefix}/{package_manager}/{dependency}-{version}"
     # 💬 commit-message: also becomes the pull request title
     commit-message:
       # 🏷️ prefix: conventional type. A colon is inserted after a letter.
@@ -111,27 +121,28 @@ updates:
     versioning-strategy: "auto"
   # ⚙️ github-actions ecosystem (uses: actions/* in workflows)
   - package-ecosystem: github-actions
+    # 🧺 multi-ecosystem-group: every update lands in one combined PR
+    multi-ecosystem-group: "all-dependencies"
+    patterns: ["*"]
     # 📁 directory: "/" scans all workflow files under .github/workflows
     directory: /
     # 🌿 target-branch: Git Flow integration branch (never main)
     target-branch: "develop"
-    # 🗓️ schedule: same weekly slot as npm
+    # 🗓️ schedule: same two-week cron as npm
     schedule:
-      interval: weekly
-      day: "monday"
-      time: "09:00"
+      interval: cron
+      cronjob: "0 9 1,15 * *"
       timezone: "Etc/UTC"
     # 🏷️ labels: replaces the default "dependencies" label and "github_actions"
     labels:
       - "🔗 Dependencies"
-    # 🌿 pull-request-branch-name: same solo template as npm
+    # 🌿 pull-request-branch-name: same settings as npm
     pull-request-branch-name:
       separator: "/"
       prefix: "dependabot"
       max-length: 100
       word-separator: "-"
       branch-name-case: "lowercase"
-      template: "{prefix}/{package_manager}/{dependency}-{version}"
     # 💬 commit-message: github-actions has no devDependency prefix
     commit-message:
       prefix: "chore"

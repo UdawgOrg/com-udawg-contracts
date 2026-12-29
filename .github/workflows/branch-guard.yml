@@ -21,7 +21,9 @@ permissions:
 
 jobs:
   branch-guard:
-    runs-on: ubuntu-latest
+    # ubuntu-slim: one API call, so the cheapest runner is enough
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
       - name: Check that the push came from a pull request
