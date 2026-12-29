@@ -38,14 +38,46 @@ version: 2
 #    updates still open on their own as soon as an advisory lands.
 multi-ecosystem-groups:
   all-dependencies:
+    # 🗓️ schedule: the group decides when the one PR opens. The updates
+    #    entries below set no schedule of their own.
     schedule:
+      # ⏱️ interval: cron, because Dependabot has no two-week interval
       interval: cron
+      # 📅 cronjob: 09:00 on the 1st and the 15th, about every two weeks
       cronjob: "0 9 1,15 * *"
+      # 🌍 timezone: IANA name. Etc/UTC stays portable when this file is copied.
       timezone: "Etc/UTC"
+    # 🌿 target-branch: Git Flow integration branch (never main)
+    target-branch: "develop"
+    # 🏷️ labels: replaces the default "dependencies" label and the ecosystem
+    #    labels. The name must already exist on the repository.
     labels:
       - "🔗 Dependencies"
-# 📦 updates: list of ecosystems to monitor. Shared keys are repeated because
-#    this file has no shared block.
+    # 🌿 pull-request-branch-name: the group's branch shape.
+    #    A schema that only lists separator is the 2026-10-16 cache.
+    pull-request-branch-name:
+      # ➗ separator: character between segments. "/" stays off Git Flow prefixes.
+      separator: "/"
+      # 🏷️ prefix: first segment. Must not be feature, bugfix, hotfix, release, or support.
+      prefix: "dependabot"
+      # 📏 max-length: 20–244. Extra characters are truncated with a hash suffix.
+      max-length: 100
+      # ➖ word-separator: replaces "_" after the prefix. Quote the hyphen.
+      word-separator: "-"
+      # 🔤 branch-name-case: lowercase | uppercase, applied after the prefix
+      branch-name-case: "lowercase"
+    # 💬 commit-message: also becomes the pull request title
+    commit-message:
+      # 🏷️ prefix: conventional type. A colon is inserted after a letter.
+      prefix: "chore"
+      # 🎯 include: "scope" adds (deps) or (deps-dev)
+      include: "scope"
+    # 🔢 open-pull-requests-limit: cap on open version-update PRs.
+    #    Security updates have a separate fixed cap of 10 that this key cannot change.
+    open-pull-requests-limit: 5
+# 📦 updates: list of ecosystems to monitor. target-branch, schedule, labels,
+#    pull-request-branch-name, commit-message and open-pull-requests-limit live
+#    on the group only; Dependabot rejects them on an entry in the group.
 updates:
   # 📗 npm ecosystem (package.json / package-lock.json)
   - package-ecosystem: npm
@@ -54,16 +86,6 @@ updates:
     patterns: ["*"]
     # 📁 directory: repo-relative path containing the manifest ("/" = root)
     directory: /
-    # 🌿 target-branch: Git Flow integration branch (never main)
-    target-branch: "develop"
-    # 🗓️ schedule: must match the group's; the group decides when the PR opens
-    schedule:
-      # ⏱️ interval: cron, because Dependabot has no two-week interval
-      interval: cron
-      # 📅 cronjob: 09:00 on the 1st and the 15th, about every two weeks
-      cronjob: "0 9 1,15 * *"
-      # 🌍 timezone: IANA name. Etc/UTC stays portable when this file is copied.
-      timezone: "Etc/UTC"
     # 🚫 ignore: skip noisy major bumps for selected packages
     ignore:
       - dependency-name: typescript
@@ -87,36 +109,6 @@ updates:
         versions: [">=5"]
       - dependency-name: "@types/chai"
         versions: [">=5"]
-    # 🏷️ labels: replaces the default "dependencies" label and the ecosystem
-    #    label "npm". Semver labels are not added; this repo has no major,
-    #    minor, or patch labels. The name must already exist on the repository.
-    labels:
-      - "🔗 Dependencies"
-    # 🌿 pull-request-branch-name: grouped and solo updates use the default
-    #    name shape under these settings.
-    #    A schema that only lists separator is the 2026-10-16 cache.
-    pull-request-branch-name:
-      # ➗ separator: character between segments. "/" stays off Git Flow prefixes.
-      separator: "/"
-      # 🏷️ prefix: first segment. Must not be feature, bugfix, hotfix, release, or support.
-      prefix: "dependabot"
-      # 📏 max-length: 20–244. Extra characters are truncated with a hash suffix.
-      max-length: 100
-      # ➖ word-separator: replaces "_" after the prefix. Quote the hyphen.
-      word-separator: "-"
-      # 🔤 branch-name-case: lowercase | uppercase, applied after the prefix
-      branch-name-case: "lowercase"
-    # 💬 commit-message: also becomes the pull request title
-    commit-message:
-      # 🏷️ prefix: conventional type. A colon is inserted after a letter.
-      prefix: "chore"
-      # 🧪 prefix-development: npm devDependencies. github-actions cannot set this.
-      prefix-development: "chore"
-      # 🎯 include: "scope" adds (deps) or (deps-dev)
-      include: "scope"
-    # 🔢 open-pull-requests-limit: cap on open version-update PRs.
-    #    Security updates have a separate fixed cap of 10 that this key cannot change.
-    open-pull-requests-limit: 5
     # 📐 versioning-strategy: auto widens ranges for a library. npm only.
     versioning-strategy: "auto"
   # ⚙️ github-actions ecosystem (uses: actions/* in workflows)
@@ -126,26 +118,3 @@ updates:
     patterns: ["*"]
     # 📁 directory: "/" scans all workflow files under .github/workflows
     directory: /
-    # 🌿 target-branch: Git Flow integration branch (never main)
-    target-branch: "develop"
-    # 🗓️ schedule: same two-week cron as npm
-    schedule:
-      interval: cron
-      cronjob: "0 9 1,15 * *"
-      timezone: "Etc/UTC"
-    # 🏷️ labels: replaces the default "dependencies" label and "github_actions"
-    labels:
-      - "🔗 Dependencies"
-    # 🌿 pull-request-branch-name: same settings as npm
-    pull-request-branch-name:
-      separator: "/"
-      prefix: "dependabot"
-      max-length: 100
-      word-separator: "-"
-      branch-name-case: "lowercase"
-    # 💬 commit-message: github-actions has no devDependency prefix
-    commit-message:
-      prefix: "chore"
-      include: "scope"
-    # 🔢 open-pull-requests-limit: version-update cap. Security cap stays 10.
-    open-pull-requests-limit: 5

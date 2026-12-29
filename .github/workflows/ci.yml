@@ -30,11 +30,11 @@ concurrency:
 jobs:
   # 🆔 ci: job id
   ci:
-    # 🖥️ runs-on: the 1-vCPU container runner, a third of the ubuntu-latest
-    #    price per minute; it has no Docker daemon and stops a job at 15 minutes
-    runs-on: ubuntu-slim
-    # ⏱️ timeout-minutes: the ubuntu-slim limit, stated so a slow run fails clearly
-    timeout-minutes: 15
+    # 🖥️ runs-on: a full VM, because hardhat:test starts the tronbox/tre:dev
+    #    node in Docker, and ubuntu-slim has no Docker daemon
+    runs-on: ubuntu-latest
+    # ⏱️ timeout-minutes: a hung build stops here instead of after 6 hours
+    timeout-minutes: 20
     # 📋 steps: ordered actions and shell commands
     steps:
       # ⬇️ checkout: clone this repo into the runner workspace
