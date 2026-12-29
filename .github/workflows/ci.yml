@@ -20,12 +20,21 @@ on:
     # 🌿 branches: base branches that receive the PR
     branches: [main, develop]
 
+# 🚦 concurrency: a new push to a pull request cancels its older run;
+#    runs on main and develop always finish
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 # 🧩 jobs: named work units
 jobs:
   # 🆔 ci: job id
   ci:
-    # 🖥️ runs-on: GitHub-hosted runner image
+    # 🖥️ runs-on: a full VM, because hardhat:test starts the tronbox/tre:dev
+    #    node in Docker, and ubuntu-slim has no Docker daemon
     runs-on: ubuntu-latest
+    # ⏱️ timeout-minutes: a hung build stops here instead of after 6 hours
+    timeout-minutes: 20
     # 📋 steps: ordered actions and shell commands
     steps:
       # ⬇️ checkout: clone this repo into the runner workspace
